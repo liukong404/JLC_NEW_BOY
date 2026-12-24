@@ -803,5 +803,161 @@
       ]
     },
     "combined_idea": "TrustBoard(暂名) = IntentAlign(--spec 需求↔网表) + NetDrift(--baseline/--runs 多 run 漂移)，共用网表解析/对齐引擎"
+  },
+  "comprehensive_review_2026-12-25": {
+    "note": "纳入工程师价值/硬核权重后的综合再评估",
+    "rubric": {
+      "official_fit": 20,
+      "duplication_win": 20,
+      "completion_7w": 20,
+      "verifiability_demo": 15,
+      "engineer_value": 15,
+      "depth": 10
+    },
+    "scores": [
+      {
+        "code": "NetDrift",
+        "official": 9,
+        "duplication": 5.5,
+        "completion": 9.5,
+        "verify": 9,
+        "engineer": 6,
+        "depth": 7,
+        "total": 77.5,
+        "verdict": "官方+完成度最优；M0 已验证"
+      },
+      {
+        "code": "CreepGuard",
+        "official": 6,
+        "duplication": 8,
+        "completion": 7,
+        "verify": 9,
+        "engineer": 8.5,
+        "depth": 8.5,
+        "total": 76.75,
+        "verdict": "user-rejected"
+      },
+      {
+        "code": "FlexGuard",
+        "official": 6.5,
+        "duplication": 9,
+        "completion": 7,
+        "verify": 8.5,
+        "engineer": 7.5,
+        "depth": 7.5,
+        "total": 76.5,
+        "verdict": "零专做；需造 FPC 夹具"
+      },
+      {
+        "code": "PanelSmith",
+        "official": 7.5,
+        "duplication": 8,
+        "completion": 9,
+        "verify": 8,
+        "engineer": 6,
+        "depth": 5.5,
+        "total": 75.5,
+        "verdict": "完成度高；深度弱"
+      },
+      {
+        "code": "MotorGuard",
+        "official": 6,
+        "duplication": 8.5,
+        "completion": 6,
+        "verify": 8,
+        "engineer": 8.5,
+        "depth": 8.5,
+        "total": 74.25,
+        "verdict": "硬核/零专做；数据(值/器件卡)风险"
+      },
+      {
+        "code": "BringupPlan",
+        "official": 8,
+        "duplication": 5.5,
+        "completion": 6.5,
+        "verify": 7,
+        "engineer": 7.5,
+        "depth": 6.5,
+        "total": 68.25
+      },
+      {
+        "code": "FmeaAgent",
+        "official": 6.5,
+        "duplication": 9,
+        "completion": 6,
+        "verify": 5,
+        "engineer": 7,
+        "depth": 6,
+        "total": 67.0
+      },
+      {
+        "code": "JLCGate",
+        "official": 9,
+        "duplication": 2,
+        "completion": 8,
+        "verify": 8,
+        "engineer": 6.5,
+        "depth": 6.5,
+        "total": 66.25
+      },
+      {
+        "code": "MultiBoard",
+        "official": 6,
+        "duplication": 6.5,
+        "completion": 6.5,
+        "verify": 7,
+        "engineer": 7,
+        "depth": 6.5,
+        "total": 65.5
+      },
+      {
+        "code": "LcedaBench",
+        "official": 8.5,
+        "duplication": 5,
+        "completion": 6,
+        "verify": 8,
+        "engineer": 4.5,
+        "depth": 6.5,
+        "total": 64.25
+      },
+      {
+        "code": "IntentAlign",
+        "official": 9,
+        "duplication": 3,
+        "completion": 5.5,
+        "verify": 7,
+        "engineer": 7.5,
+        "depth": 7,
+        "total": 63.75
+      },
+      {
+        "code": "MechFatigue",
+        "official": 5,
+        "duplication": 9,
+        "completion": 4,
+        "verify": 5,
+        "engineer": 7.5,
+        "depth": 8,
+        "total": 62.75
+      }
+    ],
+    "sensitivity": {
+      "official_weight_30": "NetDrift 明显第一",
+      "engineer_weight_30_official_10": "FlexGuard 77 ≈ MotorGuard 77 > NetDrift 73"
+    },
+    "conclusion": "按赛事+官方+完成度：维持 NetDrift；按工程师硬核价值：MotorGuard/FlexGuard 反超，但各有 M0 风险",
+    "m0_evidence": {
+      "ref_board": "board/rev3-4layer (294 parts, 4-layer, P1.esch2 7.6MB)",
+      "netlist_via_cli": {
+        "parts": 335,
+        "pins": 758,
+        "nets": 98,
+        "named": 74,
+        "unnamed": 24,
+        "seconds": "3-6"
+      },
+      "format_validate": "strict: ok=false, 7 SCHEMA_REQUIRED (TEXT.strikeout) + CRLF warning; lenient ok for legacy",
+      "llm_api_keys": "none in env"
+    }
   }
 }
