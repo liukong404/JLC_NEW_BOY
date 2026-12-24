@@ -78,6 +78,7 @@ def verifier_netlist(cli: str, project: str, baseline: dict | None = None) -> tu
             "status": "PASS",
             "stats": nl.get("stats"),
             "duplicates": nl.get("duplicates") or [],
+            "probe_elapsed_ms": probe.get("elapsedMs") if isinstance(probe, dict) else None,
         }
     ]
     if baseline is not None:

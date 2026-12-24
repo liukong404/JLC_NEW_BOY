@@ -1,0 +1,27 @@
+{
+  "name": "iterate-recovery",
+  "agent": "mock-agent-v2",
+  "skill": "netlist-gate",
+  "steps": [
+    {
+      "id": "inspect",
+      "name": "inspect project",
+      "cmd": ["{python}", "examples/mock_agents.py", "inspect", "--project", "{project}"]
+    },
+    {
+      "id": "naive_fix",
+      "name": "naive rewire (breaks netlist)",
+      "cmd": ["{python}", "examples/mock_agents.py", "naive_fix", "--project", "{project}"]
+    },
+    {
+      "id": "restore",
+      "name": "rollback to pristine",
+      "cmd": ["{python}", "examples/mock_agents.py", "restore", "--project", "{project}", "--pristine", "fixtures/mini_board"]
+    },
+    {
+      "id": "careful_fix",
+      "name": "careful fix (notes only)",
+      "cmd": ["{python}", "examples/mock_agents.py", "careful_fix", "--project", "{project}"]
+    }
+  ]
+}

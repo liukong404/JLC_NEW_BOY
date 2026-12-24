@@ -3,6 +3,7 @@
 // Netflag/netport components provide names only; they are not counted as component pins.
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const EPS = 0.51;
+const PROBE_T0 = Date.now();
 
 const pages = (await eda.dmt_Schematic.getAllSchematicPagesInfo()) || [];
 const outPages = [];
@@ -149,4 +150,4 @@ for (let pi = 0; pi < pages.length; pi++) {
   });
 }
 
-return { pageCount: outPages.length, pages: outPages };
+return { elapsedMs: Date.now() - PROBE_T0, pageCount: outPages.length, pages: outPages };

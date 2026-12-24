@@ -6,7 +6,13 @@ import shutil
 import subprocess
 import time
 
-DEFAULT_CLI_PATHS = [r"E:\AI\lceda-pro\lceda-pro.exe"]
+DEFAULT_CLI_PATHS = [
+    r"E:\AI\lceda-pro\lceda-pro.exe",
+    r"C:\Program Files\lceda-pro\lceda-pro.exe",
+    r"C:\Program Files\easyeda-pro\easyeda-pro.exe",
+    r"C:\Program Files (x86)\lceda-pro\lceda-pro.exe",
+    r"C:\Program Files (x86)\easyeda-pro\easyeda-pro.exe",
+]
 
 
 class LcedaError(RuntimeError):
@@ -137,7 +143,7 @@ def wait_for_project(cli: str, sid: str, timeout: float = 45.0) -> dict:
                 return v
         except Exception as exc:  # project not ready yet
             last = exc
-        time.sleep(1.0)
+        time.sleep(0.4)
     raise LcedaError(f"project not ready after {timeout}s: {last}")
 
 

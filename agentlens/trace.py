@@ -6,6 +6,7 @@ import os
 import time
 
 IGNORED_DIRS = {".git", "node_modules", "__pycache__", ".pytest_cache", ".venv"}
+TRACE_SCHEMA = "agentlens-trace-v1"
 
 
 def now_iso() -> str:
@@ -18,6 +19,15 @@ def sha256_file(path: str) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_text(text: str) -> str:
+    return hashlib.sha256((text or "").encode("utf-8")).hexdigest()
+
+
+def sha256_json(obj) -> str:
+    payload = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return sha256_text(payload)
 
 
 def snapshot_project(path: str) -> dict[str, dict]:
@@ -72,3 +82,13 @@ def read_trace(run_dir: str) -> list[dict]:
             except Exception as exc:
                 raise ValueError(f"bad trace line {i}: {exc}") from exc
     return events
+
+
+def write_trace(run_dir: str, events: list[dict]) -> str:
+    """Write a trace.jsonl from events (used by tests and tooling)."""
+    os.makedirs(run_dir, exist_ok=True)
+    path = os.path.join(os.path.abspath(run_dir), "trace.jsonl")
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        for e in events:
+            fh.write(json.dumps(e, ensure_ascii=False, sort_keys=True) + "\n")
+    return path
