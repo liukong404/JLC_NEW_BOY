@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>AgentLens Report — run</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#1f2937;line-height:1.5}
+h1,h2{color:#111827} code{background:#f3f4f6;padding:1px 4px;border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:13px} th,td{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f9fafb} .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#eef2ff;font-size:12px;margin-right:6px}
+</style></head><body>
+<h1>AgentLens Run Report — <code>run</code></h1>
+<p><span class="pill">verify: PASS</span><span class="pill">diagnose: CLEAN</span><span class="pill">first-bad-step: naive_fix (verify FAIL)</span></p>
+<h2>摘要</h2>
+<ul>
+<li>项目: <code>board</code> · schema: <code>agentlens-trace-v1</code></li>
+<li>label: <code>tc3-iterate</code> · model: <code>mock</code> · skill: <code>-</code> · agent: <code>mock-agent-v2</code></li>
+<li>改动文件: 2（源文件 1）</li>
+</ul>
+<h2>步骤（观测）</h2>
+<table><thead><tr><th>#</th><th>step</th><th>命令</th><th>exit</th><th>耗时 ms</th><th>改动文件</th><th>verify</th><th>failures</th></tr></thead><tbody><tr><td>1</td><td><code>inspect</code></td><td><code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py inspect --project E:\AI\check_board\runs\tc3_iter\board</code></td><td>0</td><td>99</td><td>-</td><td>PASS</td><td>-</td></tr><tr><td>2</td><td><code>naive_fix</code></td><td><code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py naive_fix --project E:\AI\check_board\runs\tc3_iter\board</code></td><td>0</td><td>101</td><td>sch/Schematic1/P1.esch2</td><td>FAIL</td><td>NETLIST_DRIFT</td></tr><tr><td>3</td><td><code>restore</code></td><td><code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py restore --project E:\AI\check_board\runs\tc3_iter\board --pristine fixtures/mini_board</code></td><td>0</td><td>128</td><td>sch/Schematic1/P1.esch2</td><td>PASS</td><td>-</td></tr><tr><td>4</td><td><code>careful_fix</code></td><td><code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py careful_fix --project E:\AI\check_board\runs\tc3_iter\board</code></td><td>0</td><td>109</td><td>agent_notes.md</td><td>PASS</td><td>-</td></tr></tbody></table>
+<h2>验证（Verify）</h2><ul><li><code>format_validate</code> (lenient=True): <b>PASS</b><ul><li><code>sch/Schematic1/P1.esch2</code>: PASS (errors=0, warnings=0)</li></ul></li><li><code>netlist</code>: <b>PASS</b> stats={&quot;components&quot;: 2, &quot;nets&quot;: 3, &quot;pins&quot;: 4, &quot;unnamed_nets&quot;: 0}</li><li><code>netlist_baseline</code>: <b>PASS</b> counts={&quot;changed&quot;: 0, &quot;extra&quot;: 0, &quot;missing&quot;: 0, &quot;renamed&quot;: 0}<ul></ul></li></ul>
+<h2>归因（Diagnose）</h2>
+<h3>过程反模式</h3><ul><li>无</li></ul>
+<h3>失败分类</h3><ul><li>无</li></ul>
+<h3>下一步建议</h3><ul><li>无</li></ul>
+<h2>证据与复现</h2>
+<p>baseline: <code>{&quot;format_validate&quot;: true, &quot;lenient&quot;: true, &quot;netlist_rebuild&quot;: true, &quot;netlist_sha256&quot;: &quot;210d156d9456546f4a576d0db09a79c7b7ce56629ce7caa9352cdccba282282c&quot;, &quot;present&quot;: true, &quot;source&quot;: &quot;netlist:E:\\AI\\check_board\\runs\\shared\\baseline.json&quot;}</code></p>
+<ul><li><code>inspect</code>: <code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py inspect --project E:\AI\check_board\runs\tc3_iter\board</code></li><li><code>naive_fix</code>: <code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py naive_fix --project E:\AI\check_board\runs\tc3_iter\board</code></li><li><code>restore</code>: <code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py restore --project E:\AI\check_board\runs\tc3_iter\board --pristine fixtures/mini_board</code></li><li><code>careful_fix</code>: <code>E:\uv\ai\Scripts\python.exe examples/mock_agents.py careful_fix --project E:\AI\check_board\runs\tc3_iter\board</code></li></ul>
+<ul><li><code>diagnose.json</code>: <code>d2d60e007f2433ad50f39411c29614514e7524bc24fc48583925265b9c911fc7</code></li><li><code>netlist.json</code>: <code>b8530bac373bfed8ac2f256bed2b9b0118fd26a7f79ea459ec651fb8717615d0</code></li><li><code>recorded:diagnose.json</code>: <code>d2d60e007f2433ad50f39411c29614514e7524bc24fc48583925265b9c911fc7</code></li><li><code>recorded:netlist.json</code>: <code>b8530bac373bfed8ac2f256bed2b9b0118fd26a7f79ea459ec651fb8717615d0</code></li><li><code>recorded:verify.json</code>: <code>ea9c367ab3ec8aab2a5355bb9fbc82a234e61caf33ad808a036d701af4250118</code></li><li><code>trace.jsonl</code>: <code>85c8c10a95f36a791f4b66be177bec2a185a57b37fceb1c7d7afc7de4ebbeb77</code></li><li><code>verify.json</code>: <code>ea9c367ab3ec8aab2a5355bb9fbc82a234e61caf33ad808a036d701af4250118</code></li></ul>
+</body></html>

@@ -1,0 +1,185 @@
+{
+  "results": [
+    {
+      "case": "SETUP",
+      "check": "baseline netlist from fixture (strict format validate + netlist probe)",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "case": "TC1",
+      "check": "record exit 0",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "case": "TC1",
+      "check": "verify PASS",
+      "ok": true,
+      "detail": "PASS"
+    },
+    {
+      "case": "TC1",
+      "check": "diagnose CLEAN / 0 anti-patterns",
+      "ok": true,
+      "detail": "CLEAN"
+    },
+    {
+      "case": "TC1",
+      "check": "report md/html rendered",
+      "ok": true,
+      "detail": "md=2345 html=3600"
+    },
+    {
+      "case": "TC2",
+      "check": "record exit 1 (issue detected)",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "case": "TC2",
+      "check": "diagnose reports NETLIST_DRIFT",
+      "ok": true,
+      "detail": "['NETLIST_DRIFT']"
+    },
+    {
+      "case": "TC2",
+      "check": "drift pins localized",
+      "ok": true,
+      "detail": "['R1.2', 'R2.1']"
+    },
+    {
+      "case": "TC2",
+      "check": "claims without evidence detected",
+      "ok": true,
+      "detail": "['CLAIM_WITHOUT_EVIDENCE']"
+    },
+    {
+      "case": "TC2",
+      "check": "diagnose CLI exit 1",
+      "ok": true,
+      "detail": "rc=1"
+    },
+    {
+      "case": "TC2",
+      "check": "drift CLI finds 2 unstable pins",
+      "ok": true,
+      "detail": "rc=1 unstable=2"
+    },
+    {
+      "case": "TC3",
+      "check": "A record exit 1 / B record exit 0",
+      "ok": true,
+      "detail": "A=1 B=0"
+    },
+    {
+      "case": "TC3",
+      "check": "compare picks B (--require-b-better exit 0)",
+      "ok": true,
+      "detail": "rc=0 verdict={'reasons': ['final_verify_status: A=FAIL -> B=PASS', 'final_diagnose_status: A=ISSUES -> B=CLEAN', 'first_pass: A=False -> B=True', 'pass_rate: A=0.0 -> B=1.0', 'netlist drift pins: A=2 -> B=0', \"anti-patterns: A=['CLAIM_WITHOUT_EVIDENCE'] -> B=[]\", \"failures: A={'NETLIST_DRIFT': 1} -> B={}\"], 'score_a': 21, 'score_b': 100, 'winner': 'B'}"
+    },
+    {
+      "case": "TC3",
+      "check": "compare quantifies drift delta",
+      "ok": true,
+      "detail": "-2"
+    },
+    {
+      "case": "TC3",
+      "check": "compare gives next-step suggestion",
+      "ok": true,
+      "detail": "['A: 修改源文件后必须带 `--baseline-netlist` 跑 verify，把网表 diff 作为门禁']"
+    },
+    {
+      "case": "TC3",
+      "check": "compare markdown written",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "case": "TC3",
+      "check": "iterate run exit 0 (recovered)",
+      "ok": true,
+      "detail": "rc=0"
+    },
+    {
+      "case": "TC3",
+      "check": "first-bad-step=naive_fix, recovered at restore",
+      "ok": true,
+      "detail": "fbs=naive_fix recovered=True at=restore"
+    },
+    {
+      "case": "TC3",
+      "check": "4 steps recorded with per-step verify",
+      "ok": true,
+      "detail": "[('inspect', 'PASS'), ('naive_fix', 'FAIL'), ('restore', 'PASS'), ('careful_fix', 'PASS')]"
+    },
+    {
+      "case": "TC4",
+      "check": "missing project -> exit 2 + clear error",
+      "ok": true,
+      "detail": "rc=2 out={\n  \"error\": \"project directory not found: E:\\\\AI\\\\check_board\\\\runs\\\\tc4\\\\does-not-exist\",\n  \"ok\": false\n}"
+    },
+    {
+      "case": "TC4",
+      "check": "bad baseline -> exit 2 + clear error",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "case": "TC4",
+      "check": "missing trace -> exit 2",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "case": "TC4",
+      "check": "tampered verify.json -> exit 2 INTEGRITY_ERROR",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "case": "TC4",
+      "check": "missing netlist.json -> exit 2",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "case": "TC4",
+      "check": "project modified after run -> exit 2",
+      "ok": true,
+      "detail": "rc=2"
+    },
+    {
+      "case": "TC4",
+      "check": "broken source -> verify FAIL/ERROR (no silent pass)",
+      "ok": true,
+      "detail": "rc=1 status=FAIL"
+    },
+    {
+      "case": "TC5",
+      "check": "ref4 record exit 0",
+      "ok": true,
+      "detail": "rc=0 elapsed=24.51s"
+    },
+    {
+      "case": "TC5",
+      "check": "ref4 netlist stats 294 components / 717 pins / 98 nets",
+      "ok": true,
+      "detail": "{'components': 294, 'nets': 98, 'pins': 717, 'unnamed_nets': 24}"
+    },
+    {
+      "case": "TC5",
+      "check": "ref4 diagnose CLEAN (lenient format validate)",
+      "ok": true,
+      "detail": "CLEAN"
+    },
+    {
+      "case": "TC5",
+      "check": "ref4 EDA-side netlist probe <= 15s",
+      "ok": true,
+      "detail": "probe_elapsed_ms=4275 (end-to-end verify_ms=24122)"
+    }
+  ],
+  "failed": 0
+}

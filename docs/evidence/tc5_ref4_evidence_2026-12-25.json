@@ -1,0 +1,20 @@
+{
+  "artifacts": {
+    "diagnose.json": "b99d78d4410c5ffb067d898f3cccbdeb03fdda6449e0e2931dd3dac7799bebc9",
+    "netlist.json": "b39a27756982de0627afaf1abd3bc0ac6e09a92304ddd835a86f7fdd31848c63",
+    "verify.json": "102ca103548ab05b37592cc6782b3456f4de67966b0f571c4bb339974d3caeec"
+  },
+  "case": "TC5",
+  "diagnose_status": "CLEAN",
+  "netlist_stats": {
+    "components": 294,
+    "nets": 98,
+    "pins": 717,
+    "unnamed_nets": 24
+  },
+  "probe_elapsed_ms": 4275,
+  "project": "local 294-part reference board (not redistributed)",
+  "record_elapsed_s": 24.51,
+  "verify_duration_ms": 24122,
+  "verify_status": "PASS"
+}

@@ -19,3 +19,5 @@ fixtures/_work/
 Thumbs.db
 .idea/
 .vscode/
+
+runs/
