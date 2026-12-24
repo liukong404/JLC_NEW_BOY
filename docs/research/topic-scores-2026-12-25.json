@@ -1121,5 +1121,152 @@
         "ThermalAdvisor (68.25)"
       ]
     }
+  },
+  "new_directions_batch3_2026-12-25": {
+    "note": "第三批：放开想，不受检查器框架限制；综合分按 §9.1 rubric",
+    "agent": [
+      {
+        "code": "MagneticDesigner",
+        "title": "磁性元件设计助手（反激/LLC/共模电感：匝比/感量/磁芯/线径/匝数/损耗温升/BOM）",
+        "official": 7,
+        "dup": 8.5,
+        "completion": 5.5,
+        "verify": 6.5,
+        "engineer": 8.5,
+        "depth": 8.5,
+        "total": 73.0,
+        "evidence": "变压器/磁芯/反激/LLC/电感设计 仅 8 条无专做"
+      },
+      {
+        "code": "ReferenceScout",
+        "title": "开源硬件参考设计检索/移植 Agent",
+        "official": 8,
+        "dup": 6.5,
+        "completion": 6,
+        "verify": 7,
+        "engineer": 7.5,
+        "depth": 7,
+        "total": 69.75,
+        "evidence": "pcb-knowledge-agent 212★ 是规范KB; CircuitGraft/circuit-bricks 是移植/积木"
+      },
+      {
+        "code": "AssemblyVision",
+        "title": "实物板照片→BOM/极性/偏移/漏件核对",
+        "official": 7,
+        "dup": 7,
+        "completion": 5.5,
+        "verify": 6,
+        "engineer": 8,
+        "depth": 7,
+        "total": 67.0
+      },
+      {
+        "code": "BoardTutor",
+        "title": "从真实工程出题的交互式硬件导师",
+        "official": 6.5,
+        "dup": 8,
+        "completion": 7,
+        "verify": 6,
+        "engineer": 5.5,
+        "depth": 5.5,
+        "total": 65.75
+      },
+      {
+        "code": "Vision2Board",
+        "title": "原理图图片/PDF→可编辑 .eprj3（moonshot）",
+        "official": 8,
+        "dup": 6,
+        "completion": 4,
+        "verify": 5,
+        "engineer": 8,
+        "depth": 8,
+        "total": 63.5
+      }
+    ],
+    "cli_plugin": [
+      {
+        "code": "BoardMerge",
+        "title": ".eprj3 语义三路合并（base/ours/theirs）",
+        "official": 7.5,
+        "dup": 8,
+        "completion": 5.5,
+        "verify": 7,
+        "engineer": 8.5,
+        "depth": 8,
+        "total": 73.25,
+        "evidence": "diff/ECO 多，merge 无专做"
+      },
+      {
+        "code": "LayoutDrift",
+        "title": "多 run/多模型布局与布线稳定性审计",
+        "official": 7.5,
+        "dup": 6.5,
+        "completion": 7,
+        "verify": 7.5,
+        "engineer": 7.5,
+        "depth": 7,
+        "total": 71.5
+      },
+      {
+        "code": "SMTLinePrep",
+        "title": "SMT 产线准备：Feeder/贴装顺序/换线/托盘优化",
+        "official": 7.5,
+        "dup": 8.5,
+        "completion": 6,
+        "verify": 6.5,
+        "engineer": 7.5,
+        "depth": 6.5,
+        "total": 71.5,
+        "evidence": "feeder/换线/贴装顺序 仅 13 条无专做"
+      },
+      {
+        "code": "SessionDVR",
+        "title": "lceda-pro 会话录像/回放/审计/一键回滚",
+        "official": 7.5,
+        "dup": 6,
+        "completion": 7,
+        "verify": 7.5,
+        "engineer": 7,
+        "depth": 6.5,
+        "total": 69.25
+      },
+      {
+        "code": "OpenHWRepro",
+        "title": "开源硬件一键复现/可信徽章",
+        "official": 7.5,
+        "dup": 7,
+        "completion": 6.5,
+        "verify": 7,
+        "engineer": 6.5,
+        "depth": 6.5,
+        "total": 68.75
+      },
+      {
+        "code": "HardwareReleasePack",
+        "title": "工程→开源发布包（README/装配图/维修手册/BOM/许可证）",
+        "official": 6,
+        "dup": 7,
+        "completion": 8,
+        "verify": 6,
+        "engineer": 5,
+        "depth": 4,
+        "total": 62.5
+      }
+    ],
+    "top_by_track": {
+      "Agent": [
+        "MagneticDesigner (73.0)",
+        "ReferenceScout (69.75)",
+        "AssemblyVision (67.0)"
+      ],
+      "CLI/插件": [
+        "BoardMerge (73.25)",
+        "LayoutDrift (71.5)",
+        "SMTLinePrep (71.5)"
+      ]
+    },
+    "moonshot": [
+      "Vision2Board"
+    ]
   }
 }
