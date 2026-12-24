@@ -1,0 +1,13 @@
+{
+  "name": "agentlens-cli",
+  "version": "0.2.0",
+  "private": true,
+  "description": "AgentLens: observability, verification, diagnosis and iteration loop for AI hardware design runs (thin Node launcher; core is zero-dependency Python 3).",
+  "bin": {
+    "agentlens": "bin/agentlens.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentlens-cli"
+version = "0.2.0"
+description = "AgentLens: observability, verification, diagnosis and iteration loop for AI hardware design runs (EasyEDA Pro .eprj3 + lceda-pro CLI)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+agentlens = "agentlens.cli:main"
+
+[tool.setuptools]
+packages = ["agentlens"]
+
+[tool.setuptools.package-data]
+agentlens = ["js/*.js"]
