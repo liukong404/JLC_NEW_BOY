@@ -1405,5 +1405,47 @@
       "personal_style": "StyleBoard (70.75)",
       "beginner": "EduGrader (68.0) / FirstBoardPath (66.25)"
     }
+  },
+  "agentlens_synthesis_2026-12-25": {
+    "code": "AgentLens",
+    "title": "AI 硬件设计的可观测性与迭代闭环（黑匣子+裁判+归因+迭代教练）",
+    "track": "工具生态(CLI/插件; 可加 Agent Skill)",
+    "doc": "docs/research/agentlens-direction.md",
+    "rubric_scores": {
+      "official": 9,
+      "dup": 8,
+      "completion": 7.5,
+      "verify": 8.5,
+      "engineer": 8,
+      "depth": 7.5
+    },
+    "total": 81.25,
+    "loop": [
+      "observe",
+      "verify",
+      "diagnose",
+      "iterate"
+    ],
+    "absorbs": {
+      "NetDrift": "verifier: netlist drift",
+      "AgentLint": "diagnose: process anti-patterns",
+      "SessionDVR": "observe: trace recorder",
+      "StyleBoard/DesignDNA": "optional style verifier",
+      "CircuitTutor/teaching": "trace downstream teaching view",
+      "EDA-Bench": "adjacent benchmark (fixed tasks/leaderboard); AgentLens is per-project flight recorder + debugger + A/B"
+    },
+    "evidence": {
+      "verified_458_observability_mentions": 9,
+      "no_dedicated_process_observability_tool": true,
+      "m0_proven": "lceda-pro open+invoke netlist extraction on 294-part official ref board (758 pins / 98 nets)"
+    },
+    "tests_plan": [
+      "TC1 good run",
+      "TC2 silent rewire/skip diff/claimed DRC",
+      "TC3 A/B iteration",
+      "TC4 malformed trace",
+      "TC5 real recorded session"
+    ],
+    "note": "待用户确认后把仓库 ADR/README 从 NetDrift 切到 AgentLens，NetDrift 保留为 verifier 模块"
   }
 }
