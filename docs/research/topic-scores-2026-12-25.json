@@ -1,0 +1,807 @@
+{
+  "date": "2026-12-25",
+  "snapshot": "docs/research/contest-radar/contest-repos.json (458 verified, 2026-12-24 22:05 +0800)",
+  "rubric": {
+    "P": {
+      "name": "真实痛点与用户",
+      "max": 15
+    },
+    "D": {
+      "name": "数据可得性与EDA接入",
+      "max": 15
+    },
+    "X": {
+      "name": "差异化与撞车风险",
+      "max": 15
+    },
+    "F": {
+      "name": "7周做精可行性",
+      "max": 15
+    },
+    "V": {
+      "name": "可验证性与故障注入",
+      "max": 15
+    },
+    "M": {
+      "name": "演示与评审感知",
+      "max": 10
+    },
+    "I": {
+      "name": "灵感库/官方契合",
+      "max": 10
+    },
+    "T": {
+      "name": "赛道适配",
+      "max": 5,
+      "note": "工具生态=5; AI Agent(必须LLM)=3"
+    }
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "code": "FlexGuard",
+      "title": "FPC 柔板弯折区/补强/覆盖膜可制造性检查 + 修复复验",
+      "track": "工具生态",
+      "scores": {
+        "P": 12,
+        "D": 12,
+        "X": 14,
+        "F": 11,
+        "V": 13,
+        "M": 8,
+        "I": 7,
+        "T": 5
+      },
+      "total": 82
+    },
+    {
+      "rank": 2,
+      "code": "NetDrift",
+      "title": "AI 出图网表漂移回归（同提示词/多run/多模型连接差异核对）",
+      "track": "工具生态(可加LLM)",
+      "scores": {
+        "P": 11,
+        "D": 13,
+        "X": 10,
+        "F": 13,
+        "V": 13,
+        "M": 8,
+        "I": 7,
+        "T": 5
+      },
+      "total": 80
+    },
+    {
+      "rank": 3,
+      "code": "PanelSmith",
+      "title": "拼板方案求解 + PANELIZE 生成",
+      "track": "工具生态",
+      "scores": {
+        "P": 10,
+        "D": 11,
+        "X": 13,
+        "F": 12,
+        "V": 12,
+        "M": 8,
+        "I": 7,
+        "T": 5
+      },
+      "total": 78
+    },
+    {
+      "rank": 4,
+      "code": "MotorGuard",
+      "title": "FOC/BLDC 电机驱动功率级审查",
+      "track": "工具生态(可加LLM)",
+      "scores": {
+        "P": 12,
+        "D": 11,
+        "X": 11,
+        "F": 10,
+        "V": 12,
+        "M": 8,
+        "I": 7,
+        "T": 5
+      },
+      "total": 76
+    },
+    {
+      "rank": 5,
+      "code": "InrushGuard",
+      "title": "热插拔/浪涌电流/软启动设计评估",
+      "track": "工具生态",
+      "scores": {
+        "P": 10,
+        "D": 9,
+        "X": 12,
+        "F": 11,
+        "V": 11,
+        "M": 7,
+        "I": 7,
+        "T": 5
+      },
+      "total": 72
+    },
+    {
+      "rank": 6,
+      "code": "ClockGuard",
+      "title": "晶振/时钟/复位子系统审查",
+      "track": "工具生态",
+      "scores": {
+        "P": 9,
+        "D": 10,
+        "X": 10,
+        "F": 13,
+        "V": 12,
+        "M": 6,
+        "I": 6,
+        "T": 5
+      },
+      "total": 71
+    },
+    {
+      "rank": 7,
+      "code": "BmsGuard",
+      "title": "锂电保护/充电管理审查",
+      "track": "工具生态",
+      "scores": {
+        "P": 12,
+        "D": 9,
+        "X": 7,
+        "F": 11,
+        "V": 11,
+        "M": 7,
+        "I": 8,
+        "T": 5
+      },
+      "total": 70
+    },
+    {
+      "rank": 8,
+      "code": "RelayGuard",
+      "title": "继电器/感性负载/续流保护审查",
+      "track": "工具生态",
+      "scores": {
+        "P": 8,
+        "D": 9,
+        "X": 12,
+        "F": 12,
+        "V": 11,
+        "M": 6,
+        "I": 6,
+        "T": 5
+      },
+      "total": 69
+    },
+    {
+      "rank": 9,
+      "code": "IfGuard",
+      "title": "工业接口(CAN/RS485/以太网)端接与防护规则",
+      "track": "工具生态",
+      "scores": {
+        "P": 9,
+        "D": 9,
+        "X": 10,
+        "F": 10,
+        "V": 10,
+        "M": 6,
+        "I": 7,
+        "T": 5
+      },
+      "total": 66
+    },
+    {
+      "rank": 10,
+      "code": "Pin2FW",
+      "title": "原理图 → 引脚复用/BSP/外设固件骨架",
+      "track": "AI Agent",
+      "scores": {
+        "P": 11,
+        "D": 8,
+        "X": 6,
+        "F": 9,
+        "V": 10,
+        "M": 7,
+        "I": 9,
+        "T": 3
+      },
+      "total": 63
+    },
+    {
+      "rank": 11,
+      "code": "SpiceLoop",
+      "title": "原理图 → SPICE 模型补全/扫参/定位闭环",
+      "track": "工具生态",
+      "scores": {
+        "P": 10,
+        "D": 8,
+        "X": 3,
+        "F": 8,
+        "V": 9,
+        "M": 7,
+        "I": 9,
+        "T": 5
+      },
+      "total": 59
+    },
+    {
+      "rank": 11,
+      "code": "DftJig",
+      "title": "DFT 覆盖率 + 针床治具生成",
+      "track": "工具生态",
+      "scores": {
+        "P": 9,
+        "D": 10,
+        "X": 2,
+        "F": 7,
+        "V": 9,
+        "M": 8,
+        "I": 9,
+        "T": 5
+      },
+      "total": 59
+    },
+    {
+      "rank": 13,
+      "code": "PowerSeq",
+      "title": "电源树/上电时序/降额审查",
+      "track": "AI Agent",
+      "scores": {
+        "P": 11,
+        "D": 9,
+        "X": 2,
+        "F": 8,
+        "V": 9,
+        "M": 7,
+        "I": 9,
+        "T": 3
+      },
+      "total": 58
+    },
+    {
+      "rank": 13,
+      "code": "ThermoLens",
+      "title": "板级电—热快速求解（IR drop/温升/热过孔）",
+      "track": "工具生态",
+      "scores": {
+        "P": 10,
+        "D": 8,
+        "X": 3,
+        "F": 7,
+        "V": 8,
+        "M": 8,
+        "I": 9,
+        "T": 5
+      },
+      "total": 58
+    },
+    {
+      "rank": 15,
+      "code": "BomSlim",
+      "title": "BOM 降本/替代料/一板多版",
+      "track": "工具生态",
+      "scores": {
+        "P": 10,
+        "D": 5,
+        "X": 3,
+        "F": 8,
+        "V": 8,
+        "M": 6,
+        "I": 8,
+        "T": 5
+      },
+      "total": 53
+    },
+    {
+      "rank": 16,
+      "code": "BoardShell",
+      "title": "板壳协同/装配净空",
+      "track": "工具生态",
+      "scores": {
+        "P": 8,
+        "D": 5,
+        "X": 3,
+        "F": 5,
+        "V": 7,
+        "M": 8,
+        "I": 9,
+        "T": 5
+      },
+      "total": 50
+    }
+  ],
+  "rejected_reference": [
+    {
+      "code": "CreepGuard",
+      "title": "安规绝缘配合(IEC 60664-1)爬电/间隙 + 开槽闭环",
+      "track": "工具生态",
+      "scores": {
+        "P": 14,
+        "D": 13,
+        "X": 14,
+        "F": 11,
+        "V": 14,
+        "M": 8,
+        "I": 9,
+        "T": 5
+      },
+      "total": 88,
+      "status": "user-rejected 2026-12-25"
+    }
+  ],
+  "evidence_keyword_counts_verified_458": {
+    "FPC/柔性/弯折": 17,
+    "拼板/panelize/邮票孔/工艺边": 34,
+    "爬电/creepage": 13,
+    "IEC 60664": 1,
+    "热插拔/inrush": 9,
+    "FOC/电机/栅极驱动": 21,
+    "晶振/时钟/复位": 70,
+    "BMS/锂电/电池保护": 77,
+    "继电器/感性负载/续流": 22,
+    "CAN/RS485/以太网/HDMI": 65,
+    "电源树/上电时序": 45,
+    "SPICE/ngspice": 61,
+    "热仿真/结温/热分析/温升": 73,
+    "AI固件/pinmux": 25
+  },
+  "top4_m0_checks": {
+    "FlexGuard": [
+      "FPC_FILL 真实字段与出现率",
+      "能否造/找最小 FPC fixture",
+      "format validate 校验写入补强"
+    ],
+    "NetDrift": [
+      "esch2 网表重建路径",
+      "同提示词两次生成漂移是否真实可复现"
+    ],
+    "PanelSmith": [
+      "PANELIZE 读/写/校验闭环",
+      "拼板是同文档设置还是独立 panel 文档"
+    ],
+    "MotorGuard": [
+      "corpus 两块电机板网表/值/几何完整度",
+      "最小器件参数卡清单"
+    ]
+  },
+  "official_perspective_2026-12-25": {
+    "rubric": {
+      "O1_商业闭环": 20,
+      "O2_AI可信可交付瓶颈": 25,
+      "O3_平台绑定": 15,
+      "O4_生态复用": 15,
+      "O5_低门槛拉新": 10,
+      "O6_差异化竞争格局": 10,
+      "O7_技术深度演示": 5
+    },
+    "scores": [
+      {
+        "code": "NetDrift",
+        "O1": 14,
+        "O2": 23,
+        "O3": 13,
+        "O4": 13,
+        "O5": 7,
+        "O6": 8,
+        "O7": 4,
+        "total": 82,
+        "rank": 1
+      },
+      {
+        "code": "LcedaBench",
+        "title": "多模型/多 Agent 出图评测基准",
+        "O1": 12,
+        "O2": 22,
+        "O3": 13,
+        "O4": 15,
+        "O5": 6,
+        "O6": 7,
+        "O7": 4,
+        "total": 79,
+        "rank": 2
+      },
+      {
+        "code": "JLCGate",
+        "title": "AI 出图→可下单交付门(DFM+BOM有货+制造包)",
+        "O1": 20,
+        "O2": 20,
+        "O3": 12,
+        "O4": 12,
+        "O5": 6,
+        "O6": 3,
+        "O7": 4,
+        "total": 77,
+        "rank": 3
+      },
+      {
+        "code": "WishFullFlow",
+        "title": "许愿式全流程(对照)",
+        "O1": 18,
+        "O2": 16,
+        "O3": 12,
+        "O4": 10,
+        "O5": 9,
+        "O6": 1,
+        "O7": 4,
+        "total": 70,
+        "rank": 4
+      },
+      {
+        "code": "FlexGuard",
+        "O1": 18,
+        "O2": 6,
+        "O3": 12,
+        "O4": 8,
+        "O5": 6,
+        "O6": 9,
+        "O7": 4,
+        "total": 63,
+        "rank": 5
+      },
+      {
+        "code": "PanelSmith",
+        "O1": 19,
+        "O2": 6,
+        "O3": 11,
+        "O4": 8,
+        "O5": 6,
+        "O6": 8,
+        "O7": 3,
+        "total": 61,
+        "rank": 6
+      },
+      {
+        "code": "MotorGuard",
+        "O1": 14,
+        "O2": 8,
+        "O3": 12,
+        "O4": 8,
+        "O5": 6,
+        "O6": 8,
+        "O7": 4,
+        "total": 60,
+        "rank": 7
+      },
+      {
+        "code": "BomSlim",
+        "O1": 19,
+        "O2": 10,
+        "O3": 9,
+        "O4": 8,
+        "O5": 6,
+        "O6": 3,
+        "O7": 3,
+        "total": 58,
+        "rank": 8
+      },
+      {
+        "code": "CreepGuard",
+        "O1": 15,
+        "O2": 6,
+        "O3": 12,
+        "O4": 7,
+        "O5": 5,
+        "O6": 9,
+        "O7": 4,
+        "total": 58,
+        "rank": 8,
+        "note": "user-rejected"
+      },
+      {
+        "code": "PowerSeq",
+        "O1": 9,
+        "O2": 15,
+        "O3": 11,
+        "O4": 10,
+        "O5": 5,
+        "O6": 2,
+        "O7": 4,
+        "total": 56,
+        "rank": 10
+      },
+      {
+        "code": "Pin2FW",
+        "O1": 10,
+        "O2": 10,
+        "O3": 9,
+        "O4": 8,
+        "O5": 7,
+        "O6": 5,
+        "O7": 4,
+        "total": 53,
+        "rank": 11
+      },
+      {
+        "code": "DftJig",
+        "O1": 15,
+        "O2": 8,
+        "O3": 10,
+        "O4": 8,
+        "O5": 5,
+        "O6": 2,
+        "O7": 4,
+        "total": 52,
+        "rank": 12
+      },
+      {
+        "code": "SpiceLoop",
+        "O1": 8,
+        "O2": 10,
+        "O3": 11,
+        "O4": 9,
+        "O5": 5,
+        "O6": 3,
+        "O7": 4,
+        "total": 50,
+        "rank": 13
+      },
+      {
+        "code": "ThermoLens",
+        "O1": 8,
+        "O2": 10,
+        "O3": 11,
+        "O4": 9,
+        "O5": 5,
+        "O6": 2,
+        "O7": 4,
+        "total": 49,
+        "rank": 14
+      }
+    ],
+    "conclusion": {
+      "primary": "NetDrift",
+      "alternatives": [
+        "LcedaBench",
+        "JLCGate"
+      ],
+      "note": "官方最痛的是 AI 出图可信/可交付；纯 DFM 垂直工具（FPC/拼板/电机）在官方权重下分数明显下降。"
+    }
+  },
+  "new_directions_2026-12-25": {
+    "note": "Agent 方向 = AI Agent 赛道(必须接 LLM); CLI/插件方向 = 工具生态赛道",
+    "agent": [
+      {
+        "code": "IntentAlign",
+        "title": "需求/提示词→意图清单→与 .eprj3 实际网表逐项核对 + 澄清 + 多模型",
+        "O1": 14,
+        "O2": 24,
+        "O3": 13,
+        "O4": 13,
+        "O5": 7,
+        "O6": 8,
+        "O7": 4,
+        "official_total": 83
+      },
+      {
+        "code": "BringupPlan",
+        "title": "上电测试计划/探针点位/预期值/判据/异常处置生成",
+        "O1": 14,
+        "O2": 18,
+        "O3": 12,
+        "O4": 11,
+        "O5": 8,
+        "O6": 8,
+        "O7": 4,
+        "official_total": 75
+      },
+      {
+        "code": "ReproAgent",
+        "title": "规格 JSON → 确定性生成器 → .eprj3 可复现出图",
+        "O1": 14,
+        "O2": 19,
+        "O3": 12,
+        "O4": 11,
+        "O5": 8,
+        "O6": 3,
+        "O7": 4,
+        "official_total": 71
+      },
+      {
+        "code": "MultiModelReviewPanel",
+        "title": "多模型独立评审 + 分歧交叉验证 + 共识风险清单",
+        "O1": 12,
+        "O2": 20,
+        "O3": 12,
+        "O4": 12,
+        "O5": 5,
+        "O6": 4,
+        "O7": 4,
+        "official_total": 69
+      },
+      {
+        "code": "FmeaAgent",
+        "title": "从网表/拓扑生成 DFMEA/风险清单(3 个行业模板) + 可验证项",
+        "O1": 16,
+        "O2": 12,
+        "O3": 11,
+        "O4": 11,
+        "O5": 5,
+        "O6": 9,
+        "O7": 4,
+        "official_total": 68
+      },
+      {
+        "code": "TeachAgent",
+        "title": "原理图陪练:出题/找错/解释/预测改动影响(大学计划)",
+        "O1": 10,
+        "O2": 5,
+        "O3": 10,
+        "O4": 8,
+        "O5": 10,
+        "O6": 7,
+        "O7": 3,
+        "official_total": 53
+      }
+    ],
+    "cli_plugin": [
+      {
+        "code": "MultiBoard",
+        "title": "多板/背板/子板互连契约与一致性检查",
+        "O1": 12,
+        "O2": 9,
+        "O3": 11,
+        "O4": 9,
+        "O5": 5,
+        "O6": 7,
+        "O7": 4,
+        "official_total": 57
+      },
+      {
+        "code": "CapLife",
+        "title": "电解/固态电容寿命、温度/纹波/降额与热耦合评估",
+        "O1": 12,
+        "O2": 7,
+        "O3": 11,
+        "O4": 8,
+        "O5": 5,
+        "O6": 7,
+        "O7": 4,
+        "official_total": 54
+      },
+      {
+        "code": "MechFatigue",
+        "title": "热机械/焊点疲劳/过孔疲劳/拼板翘曲快速评估",
+        "O1": 12,
+        "O2": 5,
+        "O3": 11,
+        "O4": 8,
+        "O5": 4,
+        "O6": 9,
+        "O7": 4,
+        "official_total": 53
+      },
+      {
+        "code": "TestPoint",
+        "title": "测试点覆盖率/DFT 规则检查(不生成治具)",
+        "O1": 14,
+        "O2": 7,
+        "O3": 10,
+        "O4": 8,
+        "O5": 5,
+        "O6": 4,
+        "O7": 4,
+        "official_total": 52
+      },
+      {
+        "code": "DocPack",
+        "title": "装配图/丝印图/维修手册/测试文档包生成",
+        "O1": 14,
+        "O2": 6,
+        "O3": 9,
+        "O4": 8,
+        "O5": 6,
+        "O6": 6,
+        "O7": 3,
+        "official_total": 52
+      },
+      {
+        "code": "EnvGuard",
+        "title": "三防漆/CAF/潮湿/离子污染/环境可靠性设计规则",
+        "O1": 12,
+        "O2": 5,
+        "O3": 10,
+        "O4": 7,
+        "O5": 4,
+        "O6": 9,
+        "O7": 3,
+        "official_total": 50
+      }
+    ],
+    "track_map_existing": {
+      "NetDrift": {
+        "track": "CLI/插件(可加LLM->Agent)",
+        "official_total": 82
+      },
+      "LcedaBench": {
+        "track": "CLI/插件(评测基准)",
+        "official_total": 79
+      },
+      "JLCGate": {
+        "track": "CLI/插件",
+        "official_total": 77
+      },
+      "WishFullFlow": {
+        "track": "Agent",
+        "official_total": 70
+      },
+      "FlexGuard": {
+        "track": "CLI/插件",
+        "official_total": 63
+      },
+      "PanelSmith": {
+        "track": "CLI/插件",
+        "official_total": 61
+      },
+      "MotorGuard": {
+        "track": "CLI/插件(可加LLM)",
+        "official_total": 60
+      },
+      "BomSlim": {
+        "track": "CLI/插件",
+        "official_total": 58
+      },
+      "CreepGuard": {
+        "track": "CLI/插件",
+        "official_total": 58,
+        "note": "user-rejected"
+      },
+      "PowerSeq": {
+        "track": "Agent",
+        "official_total": 56
+      },
+      "Pin2FW": {
+        "track": "Agent",
+        "official_total": 53
+      },
+      "DftJig": {
+        "track": "CLI/插件",
+        "official_total": 52
+      },
+      "BmsGuard": {
+        "track": "CLI/插件",
+        "official_total": 52
+      },
+      "SpiceLoop": {
+        "track": "CLI/插件",
+        "official_total": 50
+      },
+      "InrushGuard": {
+        "track": "CLI/插件",
+        "official_total": 50
+      },
+      "ThermoLens": {
+        "track": "CLI/插件",
+        "official_total": 49
+      },
+      "IfGuard": {
+        "track": "CLI/插件",
+        "official_total": 47
+      },
+      "ClockGuard": {
+        "track": "CLI/插件",
+        "official_total": 46
+      },
+      "RelayGuard": {
+        "track": "CLI/插件",
+        "official_total": 46
+      },
+      "BoardShell": {
+        "track": "CLI/插件",
+        "official_total": 44
+      }
+    },
+    "top_by_track": {
+      "Agent": [
+        "IntentAlign (83)",
+        "BringupPlan (75)",
+        "ReproAgent (71)"
+      ],
+      "CLI/插件": [
+        "NetDrift (82)",
+        "LcedaBench (79)",
+        "JLCGate (77)"
+      ]
+    },
+    "combined_idea": "TrustBoard(暂名) = IntentAlign(--spec 需求↔网表) + NetDrift(--baseline/--runs 多 run 漂移)，共用网表解析/对齐引擎"
+  }
+}

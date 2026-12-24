@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘉立创EDA AI生态热身赛 · 参赛作品雷达</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c2330; --line:#2b3442;
+    --text:#e6edf3; --muted:#93a1b1; --gold:#f2c14e; --blue:#58a6ff;
+    --green:#3fb950; --purple:#bc8cff; --orange:#f0883e; --red:#ff7b72;
+  }
+  *{box-sizing:border-box}
+  html{font-size:16px}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  code{background:#21262d;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.9em}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 20px}
+  .hero{background:linear-gradient(135deg,#161b22 0%,#1b2533 55%,#2a1f12 100%);border-bottom:1px solid var(--line);padding:28px 0 22px}
+  .hero h1{margin:0 0 6px;font-size:1.75rem;letter-spacing:.5px}
+  .sub{margin:0;color:var(--muted);font-size:.95rem}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .stat{background:rgba(22,27,34,.75);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:110px}
+  .stat b{display:block;font-size:1.35rem;color:var(--gold);line-height:1.2}
+  .stat span{font-size:.82rem;color:var(--muted)}
+  main{padding:20px 0 40px}
+  .controls{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  #q{flex:1 1 340px;min-width:220px;font-size:1rem;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--text);outline:none}
+  #q:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(88,166,255,.18)}
+  select{font-size:.95rem;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--text);outline:none}
+  select:focus{border-color:var(--blue)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{font-size:.88rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0d1117;color:var(--muted);cursor:pointer;user-select:none}
+  .chip:hover{color:var(--text);border-color:#3d4a5c}
+  .chip.active{background:rgba(242,193,78,.14);border-color:var(--gold);color:var(--gold)}
+  .chip .n{opacity:.65;margin-left:4px}
+  .filter-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+  .filter-row label{display:flex;align-items:center;gap:6px;font-size:.9rem;color:var(--muted)}
+  #reset{font-size:.9rem;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0d1117;color:var(--text);cursor:pointer}
+  #reset:hover{border-color:var(--red);color:var(--red)}
+  .count{margin-left:auto;color:var(--muted);font-size:.92rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .card:hover{border-color:#3d4a5c}
+  .card-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .repo{font-weight:650;font-size:1.06rem;word-break:break-word;line-height:1.35}
+  .stars{white-space:nowrap;color:var(--gold);font-weight:600;font-size:.95rem}
+  .desc{margin:0;color:#c9d4df;font-size:.94rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .desc.empty{color:var(--muted);font-style:italic}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .badge,.tag{font-size:.78rem;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .badge.t-agent{background:rgba(188,140,255,.14);color:var(--purple);border:1px solid rgba(188,140,255,.35)}
+  .badge.t-tool{background:rgba(63,185,80,.12);color:var(--green);border:1px solid rgba(63,185,80,.32)}
+  .badge.t-none{background:#21262d;color:var(--muted);border:1px solid var(--line)}
+  .badge.t-both{background:rgba(240,136,62,.13);color:var(--orange);border:1px solid rgba(240,136,62,.35)}
+  .tag{background:#1c2330;color:#a8b6c6;border:1px solid var(--line)}
+  .card-foot{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--muted);font-size:.84rem;margin-top:auto;padding-top:4px}
+  .card-foot a{font-weight:600}
+  .card-foot .spacer{flex:1}
+  .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:22px}
+  .pager button{font-size:.92rem;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+  .pager button:hover:not(:disabled){border-color:var(--blue);color:var(--blue)}
+  .pager button.active{background:rgba(242,193,78,.14);border-color:var(--gold);color:var(--gold);font-weight:700}
+  .pager button:disabled{opacity:.38;cursor:not-allowed}
+  .pager .info{color:var(--muted);font-size:.9rem;padding:0 8px}
+  .empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0;font-size:1.05rem}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:.84rem;padding:16px 0 28px;text-align:center}
+  @media (max-width:640px){
+    .hero h1{font-size:1.3rem}
+    .grid{grid-template-columns:1fr}
+    .count{margin-left:0;width:100%}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>嘉立创EDA AI生态热身赛 · 参赛作品雷达</h1>
+    <p class="sub">扫描 GitHub 话题 <code>#嘉立创EDA AI生态热身赛</code> · 数据快照 <span id="scanned"></span> · 分类为启发式统计，仅供选方向参考</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="controls">
+    <div class="search-row">
+      <input id="q" type="search" placeholder="搜索仓库名 / 简介 / 分类 / topic…（空格分词，AND）" autocomplete="off" aria-label="搜索">
+      <select id="sort" aria-label="排序">
+        <option value="stars">排序：星标优先</option>
+        <option value="updated">排序：最近更新</option>
+        <option value="name">排序：名称 A→Z</option>
+      </select>
+    </div>
+    <div class="chips" id="catChips"></div>
+    <div class="filter-row">
+      <label>赛道 <select id="track"></select></label>
+      <label>星标 <select id="stars">
+        <option value="all">全部</option>
+        <option value="ge10">≥ 10 ★</option>
+        <option value="ge3">≥ 3 ★</option>
+        <option value="zero">0 ★</option>
+      </select></label>
+      <label>每页 <select id="pageSize">
+        <option value="24">24 条</option>
+        <option value="48">48 条</option>
+        <option value="96">96 条</option>
+      </select></label>
+      <button id="reset" type="button">重置筛选</button>
+      <span class="count" id="count"></span>
+    </div>
+  </section>
+  <section id="list" class="grid" aria-live="polite"></section>
+  <nav id="pager" class="pager" aria-label="分页"></nav>
+</main>
+<footer>
+  数据来自 GitHub 公开仓库信息 · 由 <code>tools/contest-radar</code> 生成 · 仅用于竞品调研
+</footer>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA = JSON.parse(document.getElementById('data').textContent || '{}');
+  var repos = (DATA.repos || []).map(function (r) {
+    var cats = Array.isArray(r.categories) ? r.categories : [];
+    var topics = Array.isArray(r.topics) ? r.topics : [];
+    return {
+      full_name: r.full_name || '',
+      url: String(r.html_url || ''),
+      desc: r.description || '',
+      stars: Number(r.stars || 0),
+      forks: Number(r.forks || 0),
+      track: r.track || '未标注',
+      cats: cats,
+      topics: topics,
+      pushed: String(r.pushed_at || '').slice(0, 10),
+      created: String(r.created_at || '').slice(0, 10),
+      homepage: String(r.homepage || ''),
+      license: r.license || '',
+      readmeChars: Number(r.readme_chars || 0),
+      search: [
+        r.full_name || '', r.description || '', r.track || '',
+        cats.join(' '), topics.join(' ')
+      ].join(' ').toLowerCase()
+    };
+  });
+
+  var state = { q: '', track: 'all', cat: 'all', stars: 'all', sort: 'stars', page: 1, pageSize: 24 };
+
+  var els = {
+    scanned: document.getElementById('scanned'),
+    stats: document.getElementById('stats'),
+    q: document.getElementById('q'),
+    sort: document.getElementById('sort'),
+    track: document.getElementById('track'),
+    stars: document.getElementById('stars'),
+    pageSize: document.getElementById('pageSize'),
+    reset: document.getElementById('reset'),
+    count: document.getElementById('count'),
+    list: document.getElementById('list'),
+    pager: document.getElementById('pager'),
+    catChips: document.getElementById('catChips')
+  };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    if (/^https?:\/\//i.test(u)) return u;
+    if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(u)) return 'https://' + u;
+    return '';
+  }
+  function trackClass(t) {
+    if (t === 'AI Agent') return 't-agent';
+    if (t === '工具生态') return 't-tool';
+    if (t === '两者提及') return 't-both';
+    return 't-none';
+  }
+  function countBy(list, fn) {
+    var m = {};
+    list.forEach(function (r) { var k = fn(r); if (k != null) m[k] = (m[k] || 0) + 1; });
+    return m;
+  }
+
+  /* ---------- header stats ---------- */
+  var trackCounts = countBy(repos, function (r) { return r.track; });
+  var star10 = repos.filter(function (r) { return r.stars >= 10; }).length;
+  var star3 = repos.filter(function (r) { return r.stars >= 3; }).length;
+  els.scanned.textContent = DATA.scanned_at || '';
+  els.stats.innerHTML = [
+    ['已验证参赛仓库', repos.length],
+    ['AI Agent 赛道', trackCounts['AI Agent'] || 0],
+    ['工具生态赛道', trackCounts['工具生态'] || 0],
+    ['未标注赛道', trackCounts['未标注'] || 0],
+    ['≥ 10 ★', star10],
+    ['≥ 3 ★', star3]
+  ].map(function (p) {
+    return '<div class="stat"><b>' + esc(p[1]) + '</b><span>' + esc(p[0]) + '</span></div>';
+  }).join('');
+
+  /* ---------- track select ---------- */
+  var trackOrder = ['all', 'AI Agent', '工具生态', '未标注', '两者提及'];
+  els.track.innerHTML = trackOrder.map(function (k) {
+    var label = k === 'all' ? '全部' : k;
+    var n = k === 'all' ? repos.length : (trackCounts[k] || 0);
+    if (k === 'all') return '<option value="all">全部（' + n + '）</option>';
+    if (!n) return '';
+    return '<option value="' + esc(k) + '">' + esc(label) + '（' + n + '）</option>';
+  }).join('');
+
+  /* ---------- category chips ---------- */
+  var catCounts = {};
+  repos.forEach(function (r) { r.cats.forEach(function (c) { catCounts[c] = (catCounts[c] || 0) + 1; }); });
+  var catList = Object.keys(catCounts).sort(function (a, b) { return catCounts[b] - catCounts[a] || a.localeCompare(b, 'zh'); });
+  function renderChips() {
+    var html = '<button type="button" class="chip' + (state.cat === 'all' ? ' active' : '') + '" data-cat="all">全部分类<span class="n">' + repos.length + '</span></button>';
+    catList.forEach(function (c) {
+      html += '<button type="button" class="chip' + (state.cat === c ? ' active' : '') + '" data-cat="' + esc(c) + '">' +
+        esc(c) + '<span class="n">' + catCounts[c] + '</span></button>';
+    });
+    els.catChips.innerHTML = html;
+  }
+
+  /* ---------- filtering ---------- */
+  function filtered() {
+    var terms = state.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    var out = repos.filter(function (r) {
+      if (state.track !== 'all' && r.track !== state.track) return false;
+      if (state.cat !== 'all' && r.cats.indexOf(state.cat) === -1) return false;
+      if (state.stars === 'ge10' && r.stars < 10) return false;
+      if (state.stars === 'ge3' && r.stars < 3) return false;
+      if (state.stars === 'zero' && r.stars !== 0) return false;
+      if (terms.length) {
+        for (var i = 0; i < terms.length; i++) {
+          if (r.search.indexOf(terms[i]) === -1) return false;
+        }
+      }
+      return true;
+    });
+    out.sort(function (a, b) {
+      if (state.sort === 'stars') return (b.stars - a.stars) || String(b.pushed).localeCompare(String(a.pushed)) || a.full_name.localeCompare(b.full_name);
+      if (state.sort === 'updated') return String(b.pushed).localeCompare(String(a.pushed)) || (b.stars - a.stars);
+      return a.full_name.localeCompare(b.full_name);
+    });
+    return out;
+  }
+
+  /* ---------- render ---------- */
+  function cardHtml(r) {
+    var gh = safeUrl(r.url) || ('https://github.com/' + r.full_name);
+    var home = safeUrl(r.homepage);
+    var tags = '<span class="badge ' + trackClass(r.track) + '">' + esc(r.track) + '</span>';
+    r.cats.forEach(function (c) { tags += '<span class="tag">' + esc(c) + '</span>'; });
+    r.topics.slice(0, 4).forEach(function (t) { tags += '<span class="tag">#' + esc(t) + '</span>'; });
+
+    var desc = r.desc
+      ? '<p class="desc" title="' + esc(r.desc) + '">' + esc(r.desc) + '</p>'
+      : '<p class="desc empty">（无简介，点开仓库看 README）</p>';
+
+    return '<article class="card">' +
+      '<div class="card-head">' +
+        '<a class="repo" href="' + esc(gh) + '" target="_blank" rel="noopener noreferrer">' + esc(r.full_name) + '</a>' +
+        '<span class="stars" title="Stars">★ ' + esc(r.stars) + '</span>' +
+      '</div>' +
+      desc +
+      '<div class="tags">' + tags + '</div>' +
+      '<div class="card-foot">' +
+        '<span>更新 ' + esc(r.pushed || '-') + '</span>' +
+        (r.license ? '<span>许可 ' + esc(r.license) + '</span>' : '') +
+        (r.readmeChars === 0 ? '<span>README 缺失</span>' : '') +
+        '<span class="spacer"></span>' +
+        (home ? '<a href="' + esc(home) + '" target="_blank" rel="noopener noreferrer">主页 ↗</a>' : '') +
+        '<a href="' + esc(gh) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var list = filtered();
+    var total = list.length;
+    var totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+
+    var start = (state.page - 1) * state.pageSize;
+    var pageItems = list.slice(start, start + state.pageSize);
+
+    els.count.textContent = '共 ' + total + ' 个作品' + (total !== repos.length ? '（已筛选 / 总 ' + repos.length + '）' : '');
+    els.list.innerHTML = pageItems.length
+      ? pageItems.map(cardHtml).join('')
+      : '<div class="empty-state">没有匹配的作品，换个关键词或点「重置筛选」试试。</div>';
+
+    renderChips();
+
+    /* pager */
+    var pager = [];
+    pager.push('<button type="button" data-page="1" ' + (state.page === 1 ? 'disabled' : '') + '>首页</button>');
+    pager.push('<button type="button" data-page="' + (state.page - 1) + '" ' + (state.page === 1 ? 'disabled' : '') + '>上一页</button>');
+
+    var pages = [];
+    if (totalPages <= 9) {
+      for (var i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      var win = 2;
+      var set = {};
+      [1, totalPages].forEach(function (n) { set[n] = true; });
+      for (var j = Math.max(1, state.page - win); j <= Math.min(totalPages, state.page + win); j++) set[j] = true;
+      var nums = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+      var prev = 0;
+      nums.forEach(function (n) {
+        if (n - prev > 1) pages.push('…');
+        pages.push(n);
+        prev = n;
+      });
+    }
+    pages.forEach(function (p) {
+      if (p === '…') { pager.push('<span class="info">…</span>'); return; }
+      pager.push('<button type="button" data-page="' + p + '" class="' + (p === state.page ? 'active' : '') + '">' + p + '</button>');
+    });
+
+    pager.push('<button type="button" data-page="' + (state.page + 1) + '" ' + (state.page === totalPages ? 'disabled' : '') + '>下一页</button>');
+    pager.push('<button type="button" data-page="' + totalPages + '" ' + (state.page === totalPages ? 'disabled' : '') + '>末页</button>');
+    pager.push('<span class="info">第 ' + state.page + ' / ' + totalPages + ' 页</span>');
+    els.pager.innerHTML = pager.join('');
+
+    /* back to top when page changes */
+    if (window.scrollY > 320) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  /* ---------- events ---------- */
+  var timer = null;
+  els.q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = els.q.value || '';
+      state.page = 1;
+      render();
+    }, 120);
+  });
+  els.sort.addEventListener('change', function () { state.sort = els.sort.value; state.page = 1; render(); });
+  els.track.addEventListener('change', function () { state.track = els.track.value; state.page = 1; render(); });
+  els.stars.addEventListener('change', function () { state.stars = els.stars.value; state.page = 1; render(); });
+  els.pageSize.addEventListener('change', function () { state.pageSize = Number(els.pageSize.value) || 24; state.page = 1; render(); });
+  els.reset.addEventListener('click', function () {
+    state = { q: '', track: 'all', cat: 'all', stars: 'all', sort: 'stars', page: 1, pageSize: Number(els.pageSize.value) || 24 };
+    els.q.value = '';
+    els.sort.value = 'stars';
+    els.track.value = 'all';
+    els.stars.value = 'all';
+    render();
+  });
+  els.catChips.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-cat]') : null;
+    if (!btn) return;
+    var c = btn.getAttribute('data-cat');
+    state.cat = (state.cat === c ? 'all' : c);
+    state.page = 1;
+    render();
+  });
+  els.pager.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-page]') : null;
+    if (!btn || btn.disabled) return;
+    var p = Number(btn.getAttribute('data-page'));
+    if (!isFinite(p) || p < 1) return;
+    state.page = p;
+    render();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === '/' && document.activeElement !== els.q && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || '')) {
+      e.preventDefault();
+      els.q.focus();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
