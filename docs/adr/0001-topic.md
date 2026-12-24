@@ -1,6 +1,6 @@
 # ADR 0001：选题 —— NetDrift（AI 出图网表漂移回归）
 
-- 状态：**已接受**（2026-12-25）
+- 状态：**已被 ADR 0002 取代（superseded）**（2026-12-25）；NetDrift 保留为 AgentLens 的 verifier 模块（netlist drift）。见 [0002-agentlens.md](./0002-agentlens.md)
 - 赛道：**工具生态**（CLI / CI 工具；确定性，不强制接 LLM；后续可加 Skill/LLM 解释）
 - 项目：**NetDrift** —— AI 出图网表漂移回归：让 AI 画的板可复核
 - 仓库：<https://github.com/liukong404/JLC_NEW_BOY>

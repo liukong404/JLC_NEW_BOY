@@ -1,91 +1,111 @@
-# NetDrift
+# AgentLens
 
-> **AI 出图网表漂移回归 —— 让 AI 画的板可复核**
+> **AI 硬件设计的可观测性与迭代闭环 —— 像黑匣子一样记录 AI 画板全过程：观测 → 验证 → 归因 → 迭代**
 
-`#嘉立创EDA AI生态热身赛` · 工具生态赛道（CLI / CI，确定性工具）· 中文
+`#嘉立创EDA AI生态热身赛` · 工具生态赛道（CLI / 插件；确定性内核，不依赖 LLM/API key）· 中文
 
 ---
 
-## 1. 解决什么问题
+## 1. 为什么是 AgentLens
 
-官方教程《用 AI 调用嘉立创EDA专业版 CLI 设计 PCB》在「已知问题」第一条写明：
+GPT-Astra / Gemini / Claude 等强模型已经能画板，**“生成”不再稀缺**；真正稀缺的是：
 
-> **AI 生成的原理图需要人工检查。请人工核对网表是否正确；每次生成的网表和 BOM 可能不一样。**
+- **验证**：它说的“DRC 0 / 接对了”真的对吗？
+- **过程可信**：它有没有跳过检查、静默改网表、同错重试、切模型不设基线？
+- **迭代优化**：上一版为什么失败？改了什么有效？怎么证明改完变好了？
+- **风格化 / 教学闭环**：个人风格如何稳定复现？如何用同一条轨迹讲清“为什么错、下次怎么改”？
 
-同一提示词多次生成、换模型、换 Agent、多人改版，**网表会漂**；人只能逐脚核对，成本高、易漏。
+**AgentLens = AI 画板的“黑匣子 + 裁判 + 归因 + 迭代教练”**：观测任意 Agent 用 `lceda-pro` 画板的全过程 → 确定性验证器判 PASS/FAIL → 把失败/漂移归因到具体步骤与决策 → 输出“下一次怎么改”的迭代建议，支持 A/B 与回归。
 
-**NetDrift 给任意 N 份 `.eprj3` 工程做「网表级漂移审计」**：
+它不是 Agent Harness（不生成、不编排模型），而是它的**可观测性 / 验证层**；可独立作为工具生态 CLI 参赛，后续自然长成 Harness 模块。
 
-- 哪些（器件，引脚）的网络在多次生成间**不稳定**？
-- 与 golden / 基线工程相比，**缺了、多了、改了什么**？
-- 证据是什么（源文件哈希、图元 id、行号）？
-- CI 退出码直接卡门禁（`0` 稳定 / `1` 有漂移 / `2` 输入错误）。
+## 2. 工作流
 
-它不依赖某个生成 Agent、不需要 API key、不判断电路功能对错——只回答「稳不稳、漂没漂、和基线差在哪」。
+```text
+Agent（GPT-Astra / Gemini / Claude / DeepSeek / …）
+   │  lceda-pro CLI / invoke / 文件改动
+   ▼
+[1 Observe 观测]   agentlens record
+   trace.jsonl：命令 / invoke 代码哈希 / 模型与技能版本（用户填）/ 耗时 / 产物哈希
+   .eprj3 快照（文件哈希 + 前后 diff）
+   ▼
+[2 Verify 验证]    agentlens verify
+   format validate（lenient/strict）
+   网表重建（lceda-pro open + invoke）
+   netlist diff / drift（vs 基线 / golden / 上一版，重命名不变）
+   （后续：DRC/ERC、BOM、风格一致性）
+   → PASS / FAIL / INCONCLUSIVE / ERROR + 证据
+   ▼
+[3 Diagnose 归因]  agentlens diagnose
+   first-bad-step；过程反模式：未验证、变更无基线、跳过网表检查、同错重试…
+   失败分类 + 步骤归因 + 下一步建议
+   ▼
+[4 Iterate 迭代]   agentlens compare / 回归
+   first-pass yield / 漂移 / 迭代次数 / 耗时 / 失败分类
+   A/B：同 prompt 不同 skill / 模型 / 策略 → 改进了多少 → 重跑回归
+```
 
-## 2. 与相邻工具的区别
+## 3. 与相邻工具的边界
 
-| 工具 | 做什么 | NetDrift 的不同 |
+| 工具 | 做什么 | AgentLens 的不同 |
 |---|---|---|
-| `eda-diff-mcp` / `eprj3-lens` / `boarddiff` / `HardwareCI` | 两版工程的结构化 diff / 审查 | NetDrift 是 **N 份工程** 的漂移矩阵 + 稳定性统计 + 基线分类，并做重命名/位号重排归一化 |
-| `boardpilot` 重复运行审计 | 自家 spec 生成 Agent 的重复运行通过率/DRC 波动 | NetDrift 独立、生成器无关、深入 pin/net 级，可审计任意工程（含 boardpilot 的输出） |
-| `assertboard` / `boardproof` | 意图/断言验收「对不对」 | NetDrift 不判断电气正确性；与断言工具互补 |
-| `pincontract` / `first-light` | 原理图 ↔ 固件引脚宏漂移 | NetDrift 对比的是 `.eprj3` ↔ `.eprj3` 的网表 |
-| `EDA-Pilot` 快照对比 | 自家 Agent 写入后快照复盘 | NetDrift 是独立 CLI，可接任意来源 |
+| `lceda-eda-bench` | 固定题集 × 多厂商 × 最终产物五层裁判 + 榜单 | 是“考试/榜单”；AgentLens 是**你自己的 Agent/工程**的全程记录、步骤级归因、迭代建议与 A/B |
+| `boardpilot`(12★) | 自家 spec 生成 Agent + 重复运行审计 | 绑定自家生成器；AgentLens 生成器无关，可审计任意 Agent |
+| `NetDrift`（原选题） | 多 run 网表漂移回归 | 现为 AgentLens 的一个 verifier |
+| SessionDVR（想法） | 会话录像/回放/回滚 | 只录像；AgentLens 加验证、归因、迭代指标 |
+| `circuit-tutor` / 艺术板工具 | 讲图/教学；图案→艺术板 | 教学与风格化是 trace 的下游消费者/可选 verifier，不与它们正面撞 |
 
-## 3. 目标验收表
+## 4. 目标验收表
 
 完整目标验收表与测试案例见 **[docs/ACCEPTANCE.md](./docs/ACCEPTANCE.md)**。摘要：
 
 | 类别 | 目标 |
 |---|---|
 | 赛事合规 | 新立项、公开仓、连续真实 commit；中文 README + 验收表 + 话题标签；≥3 个可运行案例；演示视频；实质接入 `.eprj3` + `lceda-pro` CLI |
-| 网表重建 | 从 `.eprj3`（`.esch2`/`.epcb2`）重建 (refdes, pin) → net，带源图元证据与哈希；不依赖官方 `sch_Net.*` |
-| 归一化 | 网络重命名 / 位号重排等价变换 → 0 漂移（防误报） |
-| 漂移审计 | N 份工程：每个 pin 的 net 支持率、不稳定项排序、drift matrix |
-| 基线回归 | 对照 golden：`missing / extra / changed / renamed` 分类并定位 |
-| 报告 | JSON + Markdown + 自包含 HTML；确定性排序、字节级可复现 |
-| 退出码 | `0` 无漂移 / `1` 有漂移或偏离 / `2` 输入错误；绝不静默通过 |
-| 真实规模 | 官方教程参考板 `rev3-4layer`（294 器件、4 层）本地基准可复核（不随仓分发上游文件） |
+| 观测 | `trace.jsonl`（命令/哈希/耗时/进程输出）+ `.eprj3` 快照（文件哈希 + diff） |
+| 验证 | `format validate` + 网表重建（open+invoke）+ baseline netlist diff（重命名不变）+ 退出码 |
+| 归因 | first-bad-step；过程反模式；失败分类；下一步建议 |
+| 迭代 | 指标 + A/B + 回归；JSON/MD 报告；确定性可复现 |
+| 真实规模 | 官方参考板 `rev3-4layer`（294 器件、4 层）本地基准（不随仓分发上游文件） |
 
-## 4. 计划测试案例（≥3；实测结果落地后回填）
+## 5. 测试案例（计划；实测后回填）
 
 | 编号 | 场景 | 命令（计划） | 预期 |
 |---|---|---|---|
-| TC1 | 恒等：同一工程复制 | `python -m netdrift drift --runs runs/copy_a runs/copy_b --json` | drift=0，exit 0，0 不稳定项 |
-| TC2 | 等价重命名：网络重命名 + 位号重排 | `python -m netdrift drift --runs runs/rename_a runs/rename_b --json` | drift=0，exit 0（归一化生效） |
-| TC3 | 注入漂移：换 LED 行网络 / 删上拉 / 改脚 | `python -m netdrift drift --runs runs/base runs/broken --json` | 检出并定位 (refdes, pin, net)，exit 1 |
-| TC4 | 基线回归：golden vs candidate | `python -m netdrift compare --golden runs/golden runs/candidate --json` | `missing/extra/changed` 分类正确 |
-| TC5 | 异常输入：缺 `.esch2` / 损坏源 / 空工程 | `python -m netdrift extract --project broken/` | exit 2 + 明确原因 |
+| TC1 | 好 run（无改动/正常命令） | `python -m agentlens record --run runs/tc1 --project <fixture> -- <cmd>` | verify 全 PASS，0 反模式，exit 0 |
+| TC2 | 坏 run（静默改网表 / 未验证） | `python -m agentlens diagnose --run runs/tc2` | 检出 `NETLIST_DRIFT` / `UNVERIFIED_CHANGE` / `NO_VERIFY`，exit 1 |
+| TC3 | A/B 迭代 | `python -m agentlens verify --project A --baseline-netlist base.json` vs B | 指标/归因区分 A/B，给下一步建议 |
+| TC4 | 异常输入 | `python -m agentlens verify --project broken/` | exit 2 + 明确原因 |
+| TC5 | 真实板（本地） | 294 器件参考板 `open+invoke` 记录 | 网表与证据可复核 |
 
-> 命令与 fixture 在 M1 落地；当前处于 M0（格式/CLI 实测）。
+## 6. 状态
 
-## 5. 状态
+- **2026-12-25**：由 NetDrift（ADR 0001）切换到 AgentLens（ADR 0002）；NetDrift 保留为 verifier 模块；M0 已验证 `lceda-pro open+invoke` 对官方 294 器件板提取网表可行。
+- 下一步：M1 `extract/canonical/diff` + `snapshot`/`verify` CLI + 单元测试。
 
-- **2026-12-25**：完成选题（ADR 0001）；仓库启动；M0 环境/格式/真实板验证进行中。
-- 下一步：M1 网表重建与归一化（见 [docs/adr/0001-topic.md](./docs/adr/0001-topic.md) §9）。
-
-## 6. 仓库结构（规划）
+## 7. 仓库结构（规划）
 
 ```text
 README.md                     # 本文件（含话题标签）
 docs/
   ACCEPTANCE.md               # 目标验收表 + 测试案例
-  adr/0001-topic.md           # 选题 ADR（重复性/边界/深度/红线自查）
+  adr/0001-topic.md           # 原选题 NetDrift（superseded）
+  adr/0002-agentlens.md       # 现选题 AgentLens
+  research/                   # 竞品画像、选题评估、CLI 实测、AgentLens 方案
   references/                 # 官方教程、Agent Harness 参考归档
-  research/                   # 竞品画像、选题评估、CLI 实测笔记
 tools/contest-radar/          # 竞品雷达（调研工具）
-netdrift/                     # 工具源码（M1 落地）
-tests/                        # 单元/集成测试（M1 起）
+agentlens/                    # 工具源码（M1 落地）
+tests/                        # 单元/集成测试
 fixtures/                     # 自建小工程夹具（不含上游参考板）
 ```
 
-## 7. 参考
+## 8. 参考
 
+- 方案详解：[docs/research/agentlens-direction.md](./docs/research/agentlens-direction.md)
+- CLI 实测笔记：[docs/research/lceda-cli-notes.md](./docs/research/lceda-cli-notes.md)
 - 官方教程（已归档）：[docs/references/2026-12-25-lceda-cli-ai-pcb-tutorial.md](./docs/references/2026-12-25-lceda-cli-ai-pcb-tutorial.md)
 - 官方参考仓库：<https://github.com/easyeda/using-easyeda-cli-to-design-pcb-with-ai>（`board/rev3-4layer/` 仅作本地基准，不随本仓分发）
 - CLI 文档：<https://prodocs.lceda.cn/storage/texts/api/guide/cli-for-ai.md>
-- 格式文档：<https://prodocs.lceda.cn/cn/format/index/>
 - 灵感库：<https://oshwhub.com/article/article_lmecuseu>
 
 `#嘉立创EDA AI生态热身赛`
