@@ -959,5 +959,167 @@
       "format_validate": "strict: ok=false, 7 SCHEMA_REQUIRED (TEXT.strikeout) + CRLF warning; lenient ok for legacy",
       "llm_api_keys": "none in env"
     }
+  },
+  "new_directions_batch2_2026-12-25": {
+    "note": "第二批新增方向；赛道标签：Agent=AI Agent 赛道(须接LLM)，CLI/插件=工具生态赛道；综合分按 §9.1 rubric (official20/dup20/completion20/verify15/engineer15/depth10)",
+    "rejected_occupied": [
+      {
+        "code": "RoutabilityGuard",
+        "reason": "已占：haik-d/pRoute（U-Net 拥塞预测/RUDY/Pearson-AUC），ZhiSHui-6666/JLCEDA-AI-create-and-cheak-up-EDA-AI（布局前按层估算拥塞/试算飞线）"
+      },
+      {
+        "code": "BgaFanout",
+        "reason": "42 条提及，被 layout Agent 覆盖"
+      },
+      {
+        "code": "ReferenceDesignGuard",
+        "reason": "跨手册审查 Agent 10+"
+      }
+    ],
+    "new": [
+      {
+        "code": "ProtectionGuard",
+        "track": "CLI/插件",
+        "title": "保护器件协同校核（保险丝I2t/TVS钳位/PPTC/MOS SOA/反接/inrush/ESD）",
+        "official": 7,
+        "dup": 8.5,
+        "completion": 6.5,
+        "verify": 8,
+        "engineer": 8.5,
+        "depth": 8,
+        "total": 76.75,
+        "evidence": "TVS/压敏/PPTC/I2t/钳位 23 条无专做; ESD/浪涌 29 条无专做"
+      },
+      {
+        "code": "FootprintForge",
+        "track": "CLI/插件",
+        "title": "IPC-7351 焊盘/封装生成与校验 + 钢网/装配核对",
+        "official": 7.5,
+        "dup": 6.5,
+        "completion": 7,
+        "verify": 8,
+        "engineer": 8.5,
+        "depth": 8,
+        "total": 74.75,
+        "evidence": "IPC-7351/land pattern/焊盘图形/封装生成 仅 4 条; 建库类 64 个需细分"
+      },
+      {
+        "code": "FPGAGuard",
+        "track": "CLI/插件",
+        "title": "FPGA/ZYNQ IO Bank/专用引脚/配置/时钟/上电时序规划核对",
+        "official": 6.5,
+        "dup": 8.5,
+        "completion": 6.5,
+        "verify": 7.5,
+        "engineer": 8,
+        "depth": 7.5,
+        "total": 73.75,
+        "evidence": "FPGA/ZYNQ/IO Bank/引脚规划 17 条无专做"
+      },
+      {
+        "code": "StorageGuard",
+        "track": "CLI/插件",
+        "title": "eMMC/SD/TF/SPI Flash 存储接口设计审查",
+        "official": 6,
+        "dup": 8.5,
+        "completion": 7.5,
+        "verify": 8,
+        "engineer": 7,
+        "depth": 7,
+        "total": 73.5,
+        "evidence": "eMMC/SDIO/TF/Flash 20 条多顺带，无专做"
+      },
+      {
+        "code": "EMCFilterGuard",
+        "track": "CLI/插件",
+        "title": "EMC 滤波/屏蔽/接地设计审查",
+        "official": 7,
+        "dup": 7.5,
+        "completion": 6.5,
+        "verify": 6.5,
+        "engineer": 8.5,
+        "depth": 8,
+        "total": 72.5,
+        "evidence": "EMC 滤波/共模/屏蔽 21 条无专做; ReturnScope 只做回流仿真"
+      },
+      {
+        "code": "EMCDoctor",
+        "track": "Agent",
+        "title": "近场/频谱实测数据 → 骚扰源定位 + 整改建议",
+        "official": 7.5,
+        "dup": 8.5,
+        "completion": 5.5,
+        "verify": 6,
+        "engineer": 8.5,
+        "depth": 7.5,
+        "total": 72.25,
+        "evidence": "近场/频谱/骚扰 仅 7 条、无专做"
+      },
+      {
+        "code": "TestRig",
+        "track": "Agent",
+        "title": "从 .eprj3 生成 SCPI 上电测量脚本 + 判据 + mock 仪器回放",
+        "official": 7.5,
+        "dup": 6,
+        "completion": 6.5,
+        "verify": 7.5,
+        "engineer": 8.5,
+        "depth": 7.5,
+        "total": 71.5,
+        "evidence": "SCPI/仪器 30 条; ProbePilot(3★)/jlceda-board-agent(5★) 为桌面 Agent/调试"
+      },
+      {
+        "code": "SecureBoard",
+        "track": "CLI/插件",
+        "title": "硬件安全/防抄板：调试口暴露/BOOT/读保护/安全启动核对",
+        "official": 5.5,
+        "dup": 8,
+        "completion": 7,
+        "verify": 7.5,
+        "engineer": 6.5,
+        "depth": 6.5,
+        "total": 68.5,
+        "evidence": "58 条多为通用引脚/调试提及，无专做"
+      },
+      {
+        "code": "ThermalAdvisor",
+        "track": "Agent",
+        "title": "板级热设计/散热方案顾问（热阻网络/散热片/风道/热过孔）",
+        "official": 6.5,
+        "dup": 7,
+        "completion": 6,
+        "verify": 6.5,
+        "engineer": 8,
+        "depth": 7.5,
+        "total": 68.25,
+        "evidence": "热设计/风道/散热片 仅 10 条; PCBPhys/ALECE 占电热仿真"
+      },
+      {
+        "code": "AgingGuard",
+        "track": "CLI/插件",
+        "title": "老化/烧机/寿命：电容寿命/热循环/降额裕量与老化方案",
+        "official": 5.5,
+        "dup": 8.5,
+        "completion": 6.5,
+        "verify": 6,
+        "engineer": 6.5,
+        "depth": 6.5,
+        "total": 66.25,
+        "evidence": "老化/烧机/电容寿命 仅 2 条"
+      }
+    ],
+    "top_by_track": {
+      "CLI/插件": [
+        "ProtectionGuard (76.75)",
+        "FootprintForge (74.75)",
+        "FPGAGuard (73.75)",
+        "StorageGuard (73.5)"
+      ],
+      "Agent": [
+        "EMCDoctor (72.25)",
+        "TestRig (71.5)",
+        "ThermalAdvisor (68.25)"
+      ]
+    }
   }
 }
