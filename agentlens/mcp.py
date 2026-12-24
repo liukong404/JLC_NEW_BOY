@@ -230,6 +230,13 @@ def _iter_messages(stream):
 def serve(instream=None, outstream=None, cli: str | None = None) -> int:
     instream = instream or sys.stdin
     outstream = outstream or sys.stdout
+    for stream in (instream, outstream):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                pass
     for raw in _iter_messages(instream):
         try:
             msg = json.loads(raw)
