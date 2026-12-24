@@ -1268,5 +1268,142 @@
     "moonshot": [
       "Vision2Board"
     ]
+  },
+  "new_directions_batch4_2026-12-25": {
+    "note": "第四批：小白引入 / 个人风格开发板 / 大模型思路；综合分按 §9.1 rubric",
+    "occupied_adjacent": {
+      "beginner_explain": [
+        "Wangueli/circuit-tutor (34 tests, 8 blocks, T001-T013)",
+        "chiyan712/breadmap (breadboard, 39 tests+video)",
+        "cfzwt1116/code2board (CubeMX+firmware->board)",
+        "yihazui6/EDA-Pilot (10*)",
+        "lllzz6767676/jianwei-eda (49*)",
+        "gmshare/AJ_pcb"
+      ],
+      "art_style": [
+        "shiro-yume-hoshi/pcb-artboard",
+        "cneuropa/art-pcb-eda-toolkit",
+        "Zkyyyds-Star/KeySense-EDA"
+      ],
+      "benchmark": [
+        "LeoLin990405/lceda-eda-bench (4 boards x 16 tasks, 13 vendors, 73 runs)"
+      ]
+    },
+    "agent": [
+      {
+        "code": "AgentLint",
+        "title": "模型设计过程审计（轨迹/快照→过程反模式检测+证据）",
+        "official": 8,
+        "dup": 8,
+        "completion": 6.5,
+        "verify": 7.5,
+        "engineer": 7,
+        "depth": 7,
+        "total": 73.75,
+        "evidence": "EDA-Bench 评最终产物; SessionDVR 只录像; 过程 lint 未见专做"
+      },
+      {
+        "code": "StyleBoard",
+        "title": "个人风格开发板生成器（风格包+已验证最小系统+风格一致性报告）",
+        "official": 8,
+        "dup": 7,
+        "completion": 7,
+        "verify": 7.5,
+        "engineer": 6,
+        "depth": 6.5,
+        "total": 70.75,
+        "evidence": "艺术板工具只做图案→制造层; 许愿式只做功能"
+      },
+      {
+        "code": "RationaleLedger",
+        "title": "设计理由账本（rationale.json + 与 .eprj3 交叉核验/diff）",
+        "official": 7.5,
+        "dup": 6.5,
+        "completion": 7,
+        "verify": 7,
+        "engineer": 6.5,
+        "depth": 6,
+        "total": 68.25
+      },
+      {
+        "code": "EduGrader",
+        "title": "硬件实训出题/判题平台",
+        "official": 7,
+        "dup": 7.5,
+        "completion": 7,
+        "verify": 7.5,
+        "engineer": 5.5,
+        "depth": 5.5,
+        "total": 68.0
+      },
+      {
+        "code": "DesignDNA",
+        "title": "个人设计系统/记忆（偏好→新工程应用，风格卡）",
+        "official": 6.5,
+        "dup": 7.5,
+        "completion": 7.5,
+        "verify": 6.5,
+        "engineer": 6,
+        "depth": 5.5,
+        "total": 67.25
+      },
+      {
+        "code": "FirstBoardPath",
+        "title": "小白分级实训营（5 级任务+真实 .eprj3+自动检查点）",
+        "official": 7.5,
+        "dup": 6,
+        "completion": 7.5,
+        "verify": 7,
+        "engineer": 5.5,
+        "depth": 5.5,
+        "total": 66.25
+      },
+      {
+        "code": "BestOfN",
+        "title": "Verifier-guided best-of-N（多候选+本地 verifier 择优）",
+        "official": 8,
+        "dup": 4.5,
+        "completion": 5.5,
+        "verify": 7,
+        "engineer": 7.5,
+        "depth": 6.5,
+        "total": 64.25
+      },
+      {
+        "code": "Breadboard2PCB",
+        "title": "面包板实物/接线表→第一块可下单 PCB",
+        "official": 7,
+        "dup": 5.5,
+        "completion": 5.5,
+        "verify": 6,
+        "engineer": 7.5,
+        "depth": 7,
+        "total": 63.25
+      },
+      {
+        "code": "VisionIntent",
+        "title": "手绘/截图/PDF/实物→结构化设计意图→确定性生成器",
+        "official": 8.5,
+        "dup": 5,
+        "completion": 4.5,
+        "verify": 5.5,
+        "engineer": 7.5,
+        "depth": 7.5,
+        "total": 63.0
+      }
+    ],
+    "borrow_from_frontier_models": [
+      "多模态→结构化设计意图/规格，而非让模型直接写 EDA 文件",
+      "长程工具调用→过程审计/审批回滚（AgentLint/SessionDVR）",
+      "审美/创意/SVG→StyleBoard 风格包+可制造验证",
+      "自我验证不可信→确定性 verifier 外部裁判",
+      "多模型/多候选→best-of-N+证据+路由（需 API 预算）",
+      "个性化/记忆→DesignDNA/StyleBoard 风格卡"
+    ],
+    "top_by_theme": {
+      "model_thinking": "AgentLint (73.75)",
+      "personal_style": "StyleBoard (70.75)",
+      "beginner": "EduGrader (68.0) / FirstBoardPath (66.25)"
+    }
   }
 }
