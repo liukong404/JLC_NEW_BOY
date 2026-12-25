@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentLens · AI 硬件设计可观测性</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="26" height="26"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="16" cy="16" r="4.2" fill="currentColor"/><path d="M16 2.5v5M16 24.5v5M2.5 16h5M24.5 16h5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <div class="brand-name">AgentLens</div>
+        <div class="brand-sub">AI 硬件设计的可观测性与迭代闭环 · 观测 → 验证 → 归因 → 迭代</div>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="tag">#嘉立创EDA AI生态热身赛</span>
+      <span class="live" id="live"><span class="live-dot"></span><span id="live-text">LIVE</span></span>
+      <a class="ghlink" href="https://github.com/liukong404/JLC_NEW_BOY" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="side-head">
+        <div class="side-title">Runs <span class="count" id="run-count">0</span></div>
+        <button class="icon-btn" id="refresh-btn" title="立即刷新">↻</button>
+      </div>
+      <input class="search" id="search" type="search" placeholder="搜索 label / run / model…" autocomplete="off">
+      <div class="chips" id="filters">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="pass">通过</button>
+        <button class="chip" data-filter="issue">有问题</button>
+        <button class="chip" data-filter="error">校验失败</button>
+      </div>
+      <div class="run-list" id="run-list"></div>
+      <div class="side-foot">
+        <div class="hint"><code>python -m agentlens serve --runs runs</code></div>
+        <div class="hint light">自动刷新 · 只读展示 <code>runs/</code> 下的 trace 证据</div>
+      </div>
+    </aside>
+    <main id="main" class="main">
+      <div class="empty">加载中…</div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from . import __version__, compare, diagnose, lceda, mcp, netlist, report, runner, trace, verify
+from . import __version__, compare, diagnose, lceda, mcp, netlist, report, runner, trace, verify, web
 
 
 def _print_json(obj) -> None:
@@ -318,6 +318,14 @@ def _cmd_mcp(args) -> int:
     return mcp.serve(cli=cli)
 
 
+def _cmd_serve(args) -> int:
+    try:
+        return web.serve(args.runs, host=args.host, port=args.port, open_browser=args.open)
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="agentlens",
@@ -414,6 +422,13 @@ def build_parser() -> argparse.ArgumentParser:
     mc = sub.add_parser("mcp", help="run an MCP stdio server exposing AgentLens tools to AI agents")
     mc.add_argument("--cli", default=None)
     mc.set_defaults(func=_cmd_mcp)
+
+    sv = sub.add_parser("ui", aliases=["serve"], help="start the local read-only web dashboard for recorded runs")
+    sv.add_argument("--runs", default="runs", help="directory containing recorded run folders (default: runs)")
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8765)
+    sv.add_argument("--open", action="store_true", help="open the dashboard in the default browser")
+    sv.set_defaults(func=_cmd_serve)
 
     return p
 

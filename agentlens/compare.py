@@ -73,6 +73,7 @@ def run_metrics(run_dir: str) -> dict:
         "dir": run_dir,
         "run": os.path.basename(run_dir),
         "label": run_start.get("label"),
+        "project": run_start.get("project_name"),
         "model": run_start.get("model"),
         "skill": run_start.get("skill"),
         "agent": run_start.get("agent") or run_start.get("label"),

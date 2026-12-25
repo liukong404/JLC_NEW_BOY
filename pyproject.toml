@@ -18,4 +18,4 @@ agentlens = "agentlens.cli:main"
 packages = ["agentlens"]
 
 [tool.setuptools.package-data]
-agentlens = ["js/*.js"]
+agentlens = ["js/*.js", "web/*"]
