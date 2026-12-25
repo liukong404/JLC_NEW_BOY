@@ -30,7 +30,8 @@
 | B7 | 退出码 | `0` 干净 / `1` 检出问题 / `2` 输入或运行错误；不静默通过 | TC1=0；TC2/TC3-A=1；TC4 全部异常=2（缺工程/坏 baseline/缺 trace/篡改/缺产物/run 后改工程）；坏源文件 verify FAIL=1 | 通过 |
 | B8 | 真实规模 | 官方参考板 `rev3-4layer`（294 器件）网表提取 ≤ 15s（本地，不分发上游文件） | 本地 ref4（不提交上游文件）：**EDA 进程内网表探针 4.3s ≤ 15s**；端到端 verify 24.1s（含 7.6MB format validate 与 headless 会话启动）；网表 294/717/98 | 通过 |
 | B9 | 依赖 | Python 3.10+ 标准库；不强制 LLM | 运行时零第三方依赖；`pyproject.toml` 无 dependencies；Node 仅为可选薄启动器；内核不调用 LLM | 通过 |
-| B10 | 测试 | `python -m unittest discover -s tests` 全绿 | **35 tests：34 通过 + 1 EDA 集成 skip**；本机 `AGENTLENS_EDA_TESTS=1` 时 EDA 集成 1/1 通过；`run_tc.py` 30/30 | 通过 |
+| B10 | 测试 | `python -m unittest discover -s tests` 全绿 | **43 tests：42 通过 + 1 EDA 集成 skip**；本机 `AGENTLENS_EDA_TESTS=1` 时 EDA 集成 1/1 通过；`run_tc.py` 30/30 | 通过 |
+| B11 | 前端控制台 | 本地 UI 可感知 run / KPI / Trace / 网表 Diff / 归因 / 证据 / A/B | `python -m agentlens ui --runs runs` → <http://127.0.0.1:8765/>；零前端依赖、3 秒自动刷新、只读 runs/；6 视图 + 证据校验 INTEGRITY 标记；截图与 PPT 见 `docs/slides/`；`tests/test_web.py` 覆盖 API/静态/白名单/完整性 | 通过 |
 
 ## C. 测试案例（可运行；命令/预期/实际）
 

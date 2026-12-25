@@ -1,5 +1,6 @@
 # 演示视频脚本（待录制，约 4–6 分钟）
 
+> **首选演示材料**：`docs/slides/AgentLens-演示文稿.pptx`（14 页）+ `docs/slides/talk-track.md`（逐页口播稿、控制台录屏路线、剪辑建议）。本文件保留为精简版分镜/命令行清单。
 > 官方要求：使用场景、真实操作、可核验结果、条件变化/异常处理、完成情况/限界/复现。
 > 话题标签：`#嘉立创EDA AI生态热身赛`（发布时务必带）。
 > 录制前：打开嘉立创EDA专业版 → 运行 `python -m agentlens doctor` 确认 `connected:true`。
@@ -12,6 +13,7 @@
 
 ## 1. 场景与观测（60s）
 
+- 先打开控制台让评审“看见”：`python -m agentlens ui --runs runs` → <http://127.0.0.1:8765/>（自动刷新；侧栏 9 个 run）。
 - 展示 `fixtures/mini_board`（自建 2 电阻 3 网络小工程，严格通过 format validate）。
 - 跑一次好 run：
   ```powershell

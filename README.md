@@ -2,10 +2,10 @@
 
 > **AI 硬件设计的可观测性与迭代闭环 —— 给 AI Agent 画板过程装上“黑匣子 + 裁判 + 归因 + 迭代教练”：观测 → 验证 → 归因 → 迭代**
 
-`#嘉立创EDA AI生态热身赛` · **工具生态赛道（CLI / MCP / Agent Skill / CI）** · 确定性内核、零第三方依赖、不依赖 LLM 或 API key
+`#嘉立创EDA AI生态热身赛` · **工具生态赛道（CLI / MCP / Agent Skill / CI / 本地控制台）** · 确定性内核、零第三方依赖、不依赖 LLM 或 API key
 
 - 仓库：<https://github.com/liukong404/JLC_NEW_BOY>
-- 目标验收表：[docs/ACCEPTANCE.md](./docs/ACCEPTANCE.md) ｜ 演示脚本：[docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md) ｜ Trace 规范：[docs/TRACE_SCHEMA.md](./docs/TRACE_SCHEMA.md)
+- 目标验收表：[docs/ACCEPTANCE.md](./docs/ACCEPTANCE.md) ｜ Trace 规范：[docs/TRACE_SCHEMA.md](./docs/TRACE_SCHEMA.md) ｜ 演示材料（PPT + 口播稿）：[docs/slides/](./docs/slides/README.md) ｜ 演示脚本：[docs/DEMO_SCRIPT.md](./docs/DEMO_SCRIPT.md)
 
 ---
 
@@ -92,6 +92,9 @@ python -m agentlens diagnose --run runs\my-run
 python -m agentlens report --run runs\my-run --format html --out runs\my-run\report.html
 python -m agentlens compare runs\A runs\B --out runs\compare.md
 python -m agentlens drift --netlist a.json --netlist b.json --netlist c.json
+
+# 本地可观测性控制台（零前端依赖；只读 runs/，3 秒自动刷新）
+python -m agentlens ui --runs runs      # → http://127.0.0.1:8765/
 ```
 
 退出码统一为：`0` 干净 / `1` 检出问题或漂移 / `2` 输入或运行错误（缺失工程、坏 baseline、坏 trace、缺产物、哈希不符、EDA 桥不可用）。
@@ -116,8 +119,20 @@ python -m agentlens drift --netlist a.json --netlist b.json --netlist c.json
 - `tc5_ref4_evidence_2026-12-25.json`：TC5 网表统计、耗时、产物哈希
 - `tc1_report_2026-12-25.md`、`tc3_compare_2026-12-25.md`、`tc3_iter_report_2026-12-25.html`：真实报告样例
 
-> 单测：`python -m unittest discover -s tests -v` → **35 tests，34 通过 + 1 EDA 集成 skip**（无 EDA 环境也能全绿）；本机开启 `AGENTLENS_EDA_TESTS=1` 后 EDA 集成测试 1/1 通过。
+> 单测：`python -m unittest discover -s tests -v` → **43 tests，42 通过 + 1 EDA 集成 skip**（无 EDA 环境也能全绿）；本机开启 `AGENTLENS_EDA_TESTS=1` 后 EDA 集成测试 1/1 通过。
 > 想手动复现 TC1 的单步命令见 `docs/ACCEPTANCE.md` §C。
+
+## 5.5 前端控制台（让用户“看得见”）
+
+`python -m agentlens ui --runs runs` 启动本地只读看板（默认 <http://127.0.0.1:8765/>，`--host/--port/--open` 可调；可用 `agentlens serve` 别名）：
+
+- **侧栏**：自动发现 `runs/` 下所有含 `trace.jsonl` 的 run；搜索、过滤（全部 / 通过 / 有问题 / 校验失败）；证据被篡改或工程被改的 run 显示 `INTEGRITY` 标记。
+- **Hero**：verify / diagnose / 证据校验 / first-bad-step / score + 一句话结论（确定性规则生成，非 LLM）+ KPI（first-pass、通过率、drift pins、步骤、反模式、stdout 声明、改动源文件、耗时）。
+- **6 个视图**：概览（四步闭环 + 失败/反模式/建议）· Trace 时间线（每步命令、耗时、改动、声明、stdout 预览；first-bad-step 红框、恢复绿框）· 网表 Diff（统计 + changed pins 旧网→新网）· 归因 · 证据（产物哈希与 trace 记录逐项比对）· A/B 对比（选 A/B、score 条、差异原因、指标表、next steps、compare.md）。
+- **零前端依赖**：原生 HTML + CSS + JS，随 CLI 分发，不引入 Node 构建链/CDN；只读 `runs/`，不重新跑 EDA；静态报告仍可 `report --format md|html|json` 导出。
+- 截图与演示 PPT：[docs/slides/README.md](./docs/slides/README.md)（`AgentLens-演示文稿.pptx`、14 页预览、口播稿与剪辑建议）。
+
+![AgentLens UI · TC2 坏 run 概览](docs/slides/assets/ui-tc2-overview.png)
 
 ## 6. 命令参考
 
@@ -133,6 +148,7 @@ python -m agentlens drift --netlist a.json --netlist b.json --netlist c.json
 | `drift --netlist f... / --run D... [--out f] [--json]` | N 次网表稳定性（不稳定 pin、support、missing） |
 | `report --run D [--format md\|html\|json] [--out f]` | 确定性报告（含证据哈希与复现命令） |
 | `mcp [--cli PATH]` | MCP stdio server（见下） |
+| `ui / serve [--runs DIR] [--host 127.0.0.1] [--port 8765] [--open]` | 本地只读可观测性控制台（前端） |
 
 `plan.json` 示例（`steps[].cmd` 为参数数组，也支持字符串 shell 命令）：
 
@@ -158,6 +174,7 @@ python -m agentlens drift --netlist a.json --netlist b.json --netlist c.json
 - **Agent Skill**：[`skills/agentlens/SKILL.md`](./skills/agentlens/SKILL.md)，告诉 Agent “先验证再声明”、失败回滚、字段含义与边界。
 - **Node 薄启动器**：`bin/agentlens.js` + `package.json`（`node bin/agentlens.js ...` 或 `npm link` 后 `agentlens ...`）；Node Agent 宿主也可直接走 MCP。核心是 Python 标准库：零依赖、离线可复现，JS 仅用于 `lceda-pro invoke` 内部脚本。
 - **CI**：`.github/workflows/ci.yml` 在 Ubuntu/Windows × Python 3.10/3.12 跑单测与烟雾测试；EDA 相关测试自动 skip（本地用 `AGENTLENS_EDA_TESTS=1` 开启）。
+- **演示材料**：[`docs/slides/AgentLens-演示文稿.pptx`](./docs/slides/AgentLens-演示文稿.pptx)（14 页 16:9，含备注）+ [`docs/slides/talk-track.md`](./docs/slides/talk-track.md)（逐页口播稿、控制台录屏路线、剪辑建议）+ `preview/` 预览图。
 
 ## 8. 设计要点与可信证据
 
@@ -207,6 +224,8 @@ agentlens/                      # 工具内核（Python 标准库）
   report.py                     # 确定性 MD / HTML / JSON 报告
   trace.py                      # snapshot / trace 读写 / sha256
   mcp.py                        # MCP stdio server
+  web.py                        # 本地只读控制台 HTTP server + JSON API（零依赖）
+  web/                          # 控制台前端（index.html / app.js / styles.css）
   js/netlist_probe.js           # 在 EDA invoke 中运行的几何网表探针
 skills/agentlens/SKILL.md       # Agent Skill
 examples/
@@ -215,12 +234,17 @@ examples/
   plans/iterate_recovery.json   # 多步恢复计划
 fixtures/mini_board/            # 自建最小工程（严格 format validate；由 tools/build_fixtures.py 生成）
 tools/build_fixtures.py         # fixture 生成器
+tools/build_slides.py           # PPT 生成脚本（可选；需要 python-pptx + Pillow，运行时不需要）
 tools/contest-radar/            # 前期竞品调研雷达（458 个已验证作品）
-tests/                          # 35 个 unittest（含 EDA 集成测试，默认 skip）
+tests/                          # 43 个 unittest（含 UI / MCP / runner / EDA 集成测试；EDA 默认 skip）
 docs/
   ACCEPTANCE.md                 # 目标验收表 + 测试案例（已回填实测）
   TRACE_SCHEMA.md               # trace / 证据完整性规范
   DEMO_SCRIPT.md                # 演示视频脚本（待录制）
+  slides/                       # 演示 PPT + 口播稿 + 控制台截图 + 预览图
+    AgentLens-演示文稿.pptx
+    talk-track.md               # 视频口播稿与剪辑脚本
+  evidence/                     # 本次实测证据（summary / 报告样例 / TC5 统计）
   adr/0002-agentlens.md         # 选题 ADR（0001 为原 NetDrift，superseded）
   research/                     # 方向评估、竞品边界、CLI 实测、外部对标
   evidence/                     # 本次实测证据（summary / 报告样例 / TC5 统计）
