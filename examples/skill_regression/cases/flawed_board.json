@@ -1,0 +1,81 @@
+{
+  "case": "flawed-board",
+  "codes": [
+    "I2C_PULLUP_MISSING",
+    "LDO_ENABLE_FLOATING",
+    "LDO_OUTPUT_CAP_MISSING",
+    "MCU_DECOUPLING_MISSING",
+    "MCU_IO_OVER_VOLTAGE"
+  ],
+  "details": {
+    "failed_checks": [
+      {
+        "code": "LDO_ENABLE_FLOATING",
+        "evidence_sha256": "4c8be31842118f2899a496ee6f918e1ae7e685891829ead6dd75f08296b4cb43",
+        "id": "ldo_enable",
+        "message": "U2.3（EN）悬空：网络 ~unnamed~p0_0（未命名/悬空） 只有 1 个引脚（手册要求使能脚不得悬空；常开应用应接高/接 VIN）"
+      },
+      {
+        "code": "LDO_OUTPUT_CAP_MISSING",
+        "evidence_sha256": "65b366fd873973957ee897e661b018d52f3afa1bebaedc828b12791e456e2f7a",
+        "id": "ldo_output_cap",
+        "message": "U2.VOUT（3V3–GND）未发现 ≥1µF 输出电容（找到：无）"
+      },
+      {
+        "code": "MCU_DECOUPLING_MISSING",
+        "evidence_sha256": "6503eefb23a2077e9b360132ccdfc0172e2336604af90a9370004d00ed0276c2",
+        "id": "mcu_decoupling",
+        "message": "U1（3V3–GND）未发现 0.1µF 去耦电容（找到：无）"
+      },
+      {
+        "code": "I2C_PULLUP_MISSING",
+        "evidence_sha256": "a453ce9823c2808fb10264c82051b56638952f4f385fe979898b253b8b9b697d",
+        "id": "i2c_pullup",
+        "message": "I2C_SCL 缺少到 3V3 的上拉电阻（成员：U1.4, U3.4）；I2C_SDA 缺少到 3V3 的上拉电阻（成员：U1.3, U3.3）"
+      },
+      {
+        "code": "MCU_IO_OVER_VOLTAGE",
+        "evidence_sha256": "75a40ce0495a15349e8e8cda834658d3681088bb18e7be921e043415af0aa7c3",
+        "id": "mcu_io_voltage",
+        "message": "U1.5（KEY）接在 5V（5.0V，依据 rail/pinout），超过 U1 IO 电压上限 3.6V"
+      }
+    ],
+    "inconclusive_checks": [
+      {
+        "code": "MCU_RESET_FILTER_UNVERIFIED",
+        "id": "mcu_reset_filter"
+      }
+    ],
+    "summary": {
+      "cards": 14,
+      "checks_total": 7,
+      "components": 8,
+      "discrepancy_count": 5,
+      "docs": 4,
+      "error": 0,
+      "fail": 5,
+      "inconclusive": 1,
+      "manual_gap_count": 1,
+      "nets": 11,
+      "pass": 1,
+      "pins": 27
+    }
+  },
+  "diagnose_status": null,
+  "format": "agentlens-evidence-v1",
+  "handbook_status": "FAIL",
+  "inconclusive_codes": [
+    "MCU_RESET_FILTER_UNVERIFIED"
+  ],
+  "kind": "handbook",
+  "source": {
+    "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+    "evidence_hash": "ba08b3c3a4ecaf182eac479943f77388897d6a35b1f414a69c39f133ac5013d7",
+    "handbook": "docs/handbook/flawed/handbook.json",
+    "handbook_sha256": "dd8e036e0010bf7197b3e97c101f6f7b019077a6146679a8af90c42eb951f08e",
+    "kind": "handbook",
+    "manifest_sha256": "41593d9d4d68258d0d2130b12742ce7a1c79fe9708a590bf8da51475d21b2f86",
+    "netlist_sha256": "a2422938f031633093c554ce239ad992c35683c02f79ce26620bc42e548d11c3"
+  },
+  "verify_status": "FAIL"
+}

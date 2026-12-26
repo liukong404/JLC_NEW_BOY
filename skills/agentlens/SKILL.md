@@ -78,3 +78,23 @@ Treat `exit_code != 0` or `isError: true` as blocking.
 AgentLens verifies format, netlist connectivity, baseline drift, and process evidence. It does
 **not** judge electrical correctness, generate boards, or call LLMs. LLM explanations are an
 optional layer on top of the deterministic output.
+
+<!-- agentlens:rules:begin -->
+## Rules (evolved; generated from rules.json v0.3.0)
+
+| Rule | Triggers on | Action | Source |
+|---|---|---|---|
+| `R-VERIFY-FIRST` | `NO_VERIFY` | 交付前必须运行 `agentlens verify`（format validate + 网表重建）；没有验证证据不得声称完成。 | skill clause: Non-negotiable rules #1 |
+| `R-CLAIM-EVIDENCE` | `CLAIM_WITHOUT_EVIDENCE` | stdout 声称 DRC 0 / 通过但验证结果缺少对应证据时：先跑对应验证，声明必须与验证证据一致，不得虚报。 | skill clause: Non-negotiable rules #1 |
+| `R-BASELINE-GATE` | `UNVERIFIED_CHANGE` | 工程源文件有改动时必须带 `--baseline-netlist`（或 `--baseline-project`）做基线网表对比，确认没有改坏网表。 | skill clause: Non-negotiable rules #2 |
+| `R-NETLIST-DRIFT` | `NETLIST_DRIFT` | 发现 NETLIST_DRIFT 时：不要继续叠改；先回滚到 first-bad-step 之前的状态，核对 changed pins 是否有意修改，再带 --baseline-netlist 重新 verify。 | skill clause: Non-negotiable rules #4 |
+| `R-I2C-PULLUP-MISSING` | `I2C_PULLUP_MISSING` | 核对项 `I2C_PULLUP_MISSING` 触发时：I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。 | manual `mcu-i2c-pullup` mcu-datasheet p.3 §7.2 |
+| `R-LDO-ENABLE-FLOATING` | `LDO_ENABLE_FLOATING` | 核对项 `LDO_ENABLE_FLOATING` 触发时：U2.EN 不得悬空；常开应用应将 EN 接到 VIN（5V）。 | manual `ldo-enable` ldo-datasheet p.2 §4 |
+| `R-LDO-OUTPUT-CAP-MISSING` | `LDO_OUTPUT_CAP_MISSING` | 核对项 `LDO_OUTPUT_CAP_MISSING` 触发时：U2.VOUT（3V3 网络）对 GND 必须存在 ≥1µF 的输出电容。 | manual `ldo-output-cap` ldo-datasheet p.2 §5 |
+| `R-MCU-DECOUPLING-MISSING` | `MCU_DECOUPLING_MISSING` | 核对项 `MCU_DECOUPLING_MISSING` 触发时：U1.VDD（3V3 网络）与 GND 之间必须存在 100nF 去耦电容，否则去耦不合格。 | manual `mcu-decouple` mcu-datasheet p.2 §4.1 |
+| `R-MCU-IO-OVER-VOLTAGE` | `MCU_IO_OVER_VOLTAGE` | 核对项 `MCU_IO_OVER_VOLTAGE` 触发时：U1 的 IO 引脚不得直连 5V 网络；5V 信号必须经过电平转换后再接 GPIO。 | manual `mcu-io-voltage` mcu-datasheet p.2 §5.1 |
+
+Each rule has a detailed page under `rules/<RULE_ID>.md` (citation quote, evidence hash, provenance).
+Rules are added only after passing the citation gate and the regression gate; see `ledger.jsonl` and `evidence/`.
+
+<!-- agentlens:rules:end -->

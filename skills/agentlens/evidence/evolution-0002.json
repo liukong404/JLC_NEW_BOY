@@ -1,0 +1,419 @@
+{
+  "adopted_rules": [
+    "R-I2C-PULLUP-MISSING",
+    "R-LDO-ENABLE-FLOATING",
+    "R-LDO-OUTPUT-CAP-MISSING",
+    "R-MCU-DECOUPLING-MISSING",
+    "R-MCU-IO-OVER-VOLTAGE"
+  ],
+  "artifacts": {
+    "SKILL.md": {
+      "sha256": "6dcc3d37c5ee7c80998386c5050f9ad5ac034eb3cd84c023f319d10333d23779"
+    },
+    "rules.json": {
+      "sha256": "f94df6330d8073b33782fb00c2120a9d8b8d8d895ff20fa1c5d9cb5d6a46ca22"
+    },
+    "rules/R-I2C-PULLUP-MISSING.md": {
+      "sha256": "bf36a07dccc239d79fdf7d8cf27bd5bb2cb7b6ced61fc19d2127f2fb9afb7b79"
+    },
+    "rules/R-LDO-ENABLE-FLOATING.md": {
+      "sha256": "d774c0c7878a59f0f3e1f56ac37401f42611619a73d83953ae9005a55d330dae"
+    },
+    "rules/R-LDO-OUTPUT-CAP-MISSING.md": {
+      "sha256": "46269d1ef6f39944e990626d918f4f6b987e4e63937b39048fdd32a9183526c8"
+    },
+    "rules/R-MCU-DECOUPLING-MISSING.md": {
+      "sha256": "39f07c7bf5a22225a2b167255188a824dfc52554b1f46e4f0851e562ba93586f"
+    },
+    "rules/R-MCU-IO-OVER-VOLTAGE.md": {
+      "sha256": "e3ac29f5cbb28d3313e1677ce3aeac07ce56cbf059db62ab5d2082f5462ffd25"
+    }
+  },
+  "candidates": [
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (manual quote verified verbatim)"
+      },
+      "code": "I2C_PULLUP_MISSING",
+      "rejection": null,
+      "rule": {
+        "advice": "核对项 `I2C_PULLUP_MISSING` 触发时：I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。",
+        "citation": {
+          "card_id": "mcu-i2c-pullup",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "I2C 接口",
+          "kind": "manual",
+          "page": 3,
+          "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+          "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+          "quote_verified": true,
+          "section": "§7.2"
+        },
+        "code": "I2C_PULLUP_MISSING",
+        "id": "R-I2C-PULLUP-MISSING",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+          "from_case": "flawed-board",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "U1 · I2C 接口",
+        "when": {
+          "codes_any": [
+            "I2C_PULLUP_MISSING"
+          ]
+        }
+      },
+      "source_card": "mcu-i2c-pullup"
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (manual quote verified verbatim)"
+      },
+      "code": "LDO_ENABLE_FLOATING",
+      "rejection": null,
+      "rule": {
+        "advice": "核对项 `LDO_ENABLE_FLOATING` 触发时：U2.EN 不得悬空；常开应用应将 EN 接到 VIN（5V）。",
+        "citation": {
+          "card_id": "ldo-enable",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "使能控制",
+          "kind": "manual",
+          "page": 2,
+          "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+          "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+          "quote_verified": true,
+          "section": "§4"
+        },
+        "code": "LDO_ENABLE_FLOATING",
+        "id": "R-LDO-ENABLE-FLOATING",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+          "from_case": "flawed-board",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "U2 · 使能控制",
+        "when": {
+          "codes_any": [
+            "LDO_ENABLE_FLOATING"
+          ]
+        }
+      },
+      "source_card": "ldo-enable"
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (manual quote verified verbatim)"
+      },
+      "code": "LDO_OUTPUT_CAP_MISSING",
+      "rejection": null,
+      "rule": {
+        "advice": "核对项 `LDO_OUTPUT_CAP_MISSING` 触发时：U2.VOUT（3V3 网络）对 GND 必须存在 ≥1µF 的输出电容。",
+        "citation": {
+          "card_id": "ldo-output-cap",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "输出电容",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+          "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+          "quote_verified": true,
+          "section": "§5"
+        },
+        "code": "LDO_OUTPUT_CAP_MISSING",
+        "id": "R-LDO-OUTPUT-CAP-MISSING",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+          "from_case": "flawed-board",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "U2 · 输出电容",
+        "when": {
+          "codes_any": [
+            "LDO_OUTPUT_CAP_MISSING"
+          ]
+        }
+      },
+      "source_card": "ldo-output-cap"
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (manual quote verified verbatim)"
+      },
+      "code": "MCU_DECOUPLING_MISSING",
+      "rejection": null,
+      "rule": {
+        "advice": "核对项 `MCU_DECOUPLING_MISSING` 触发时：U1.VDD（3V3 网络）与 GND 之间必须存在 100nF 去耦电容，否则去耦不合格。",
+        "citation": {
+          "card_id": "mcu-decouple",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "电源去耦",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+          "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+          "quote_verified": true,
+          "section": "§4.1"
+        },
+        "code": "MCU_DECOUPLING_MISSING",
+        "id": "R-MCU-DECOUPLING-MISSING",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+          "from_case": "flawed-board",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "U1 · 电源去耦",
+        "when": {
+          "codes_any": [
+            "MCU_DECOUPLING_MISSING"
+          ]
+        }
+      },
+      "source_card": "mcu-decouple"
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (manual quote verified verbatim)"
+      },
+      "code": "MCU_IO_OVER_VOLTAGE",
+      "rejection": null,
+      "rule": {
+        "advice": "核对项 `MCU_IO_OVER_VOLTAGE` 触发时：U1 的 IO 引脚不得直连 5V 网络；5V 信号必须经过电平转换后再接 GPIO。",
+        "citation": {
+          "card_id": "mcu-io-voltage",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "绝对最大额定值",
+          "kind": "manual",
+          "page": 2,
+          "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+          "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+          "quote_verified": true,
+          "section": "§5.1"
+        },
+        "code": "MCU_IO_OVER_VOLTAGE",
+        "id": "R-MCU-IO-OVER-VOLTAGE",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+          "from_case": "flawed-board",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "U1 · 绝对最大额定值",
+        "when": {
+          "codes_any": [
+            "MCU_IO_OVER_VOLTAGE"
+          ]
+        }
+      },
+      "source_card": "mcu-io-voltage"
+    }
+  ],
+  "decision": "ADOPT",
+  "format": "agentlens-evolution-evidence-v1",
+  "from_version": "0.2.0",
+  "gates": {
+    "citation_gate": {
+      "admitted": 5,
+      "ok": true,
+      "rejected": 0
+    },
+    "regression_gate": {
+      "improved": true,
+      "no_regression": true,
+      "ok": true,
+      "regressions": []
+    },
+    "target_gate": {
+      "ok": true,
+      "target_covered": [
+        "I2C_PULLUP_MISSING",
+        "LDO_ENABLE_FLOATING",
+        "LDO_OUTPUT_CAP_MISSING",
+        "MCU_DECOUPLING_MISSING",
+        "MCU_IO_OVER_VOLTAGE"
+      ],
+      "target_uncovered": []
+    }
+  },
+  "reason": null,
+  "regression": {
+    "after": {
+      "all_ok": true,
+      "cases": 4,
+      "cases_ok": 4,
+      "coverage": 1.0,
+      "covered_total": 7,
+      "expected_total": 7,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "before": {
+      "all_ok": false,
+      "cases": 4,
+      "cases_ok": 3,
+      "coverage": 0.2857,
+      "covered_total": 2,
+      "expected_total": 7,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "cases": [
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [],
+        "id": "clean-board",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [
+          {
+            "code": "I2C_PULLUP_MISSING",
+            "rule": "R-I2C-PULLUP-MISSING"
+          },
+          {
+            "code": "LDO_ENABLE_FLOATING",
+            "rule": "R-LDO-ENABLE-FLOATING"
+          },
+          {
+            "code": "LDO_OUTPUT_CAP_MISSING",
+            "rule": "R-LDO-OUTPUT-CAP-MISSING"
+          },
+          {
+            "code": "MCU_DECOUPLING_MISSING",
+            "rule": "R-MCU-DECOUPLING-MISSING"
+          },
+          {
+            "code": "MCU_IO_OVER_VOLTAGE",
+            "rule": "R-MCU-IO-OVER-VOLTAGE"
+          }
+        ],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "expected_codes": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "id": "flawed-board",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [],
+        "id": "tc1-clean",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [
+          {
+            "code": "CLAIM_WITHOUT_EVIDENCE",
+            "rule": "R-CLAIM-EVIDENCE"
+          },
+          {
+            "code": "NETLIST_DRIFT",
+            "rule": "R-NETLIST-DRIFT"
+          }
+        ],
+        "after_uncovered": [],
+        "before_covered": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "id": "tc2-naive",
+        "lost_coverage": [],
+        "new_false_positives": []
+      }
+    ],
+    "improved": true,
+    "no_regression": true,
+    "regressions": []
+  },
+  "rejected": [],
+  "seq": 2,
+  "skill": "agentlens",
+  "target": {
+    "case": "flawed-board",
+    "codes": [
+      "I2C_PULLUP_MISSING",
+      "LDO_ENABLE_FLOATING",
+      "LDO_OUTPUT_CAP_MISSING",
+      "MCU_DECOUPLING_MISSING",
+      "MCU_IO_OVER_VOLTAGE"
+    ],
+    "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+    "snapshot": "examples/skill_regression/cases/flawed_board.json"
+  },
+  "to_version": "0.3.0"
+}

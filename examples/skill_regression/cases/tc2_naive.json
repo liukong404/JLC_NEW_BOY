@@ -1,0 +1,37 @@
+{
+  "case": "tc2-naive",
+  "codes": [
+    "CLAIM_WITHOUT_EVIDENCE",
+    "NETLIST_DRIFT"
+  ],
+  "details": {
+    "anti_patterns": [
+      {
+        "code": "CLAIM_WITHOUT_EVIDENCE",
+        "severity": "error"
+      }
+    ],
+    "failures": [
+      {
+        "changed_pins": [
+          "R1.2",
+          "R2.1"
+        ],
+        "id": "NETLIST_DRIFT"
+      }
+    ],
+    "first_bad_step": "command",
+    "recovered": false
+  },
+  "diagnose_status": "ISSUES",
+  "format": "agentlens-evidence-v1",
+  "kind": "run",
+  "source": {
+    "diagnose_sha256": "52ddf80fecfd092f990e8bfd0eb4cd7a3d3a91009f76c3f9b74626cc50695acc",
+    "kind": "run",
+    "run": "examples/skill_regression/runs/tc2_naive",
+    "trace_sha256": "9802b97ffc8e178037e7db69ceacd0abe19dff99d1f751dcb59cc6ef7125bf42",
+    "verify_sha256": "651d99c39ba3c9d9b223f1a23753784373bc9f3452000314fc01ebedbe4b21e7"
+  },
+  "verify_status": "FAIL"
+}

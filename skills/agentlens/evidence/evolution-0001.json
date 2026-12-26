@@ -1,0 +1,214 @@
+{
+  "adopted_rules": [
+    "R-NETLIST-DRIFT"
+  ],
+  "artifacts": {
+    "SKILL.md": {
+      "sha256": "a91fc64c845293198876b897869eac839e00fd6430c59c3d65699940b5c04c3b"
+    },
+    "rules.json": {
+      "sha256": "72c0d58fb074c5c218ce5fdbfbada0f4ba49a42fa6881c644bd058dba35f3e95"
+    },
+    "rules/R-NETLIST-DRIFT.md": {
+      "sha256": "3d7ac4c70967f0f042080a61a9f4500d52a301a9a8350789393d6e3a391a4d3a"
+    }
+  },
+  "candidates": [
+    {
+      "already_covered": true,
+      "citation_gate": null,
+      "code": "CLAIM_WITHOUT_EVIDENCE",
+      "rejection": null,
+      "rule": null,
+      "source_card": null
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": true,
+        "reason": "ok (skill clause verified verbatim)"
+      },
+      "code": "NETLIST_DRIFT",
+      "rejection": null,
+      "rule": {
+        "advice": "发现 NETLIST_DRIFT 时：不要继续叠改；先回滚到 first-bad-step 之前的状态，核对 changed pins 是否有意修改，再带 --baseline-netlist 重新 verify。",
+        "citation": {
+          "doc": "skills/agentlens/SKILL.md",
+          "kind": "skill",
+          "quote": "On FAIL: roll back to the first-bad-step, fix, re-verify.",
+          "section": "Non-negotiable rules #4"
+        },
+        "code": "NETLIST_DRIFT",
+        "id": "R-NETLIST-DRIFT",
+        "provenance": {
+          "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+          "evidence_sha256": "03c9111970230e9048f990d394c3253f1c03c7a95526f7f28cb417ff0998436e",
+          "from_case": "tc2-naive",
+          "generator": "agentlens-evolve-v1",
+          "origin": "evolve"
+        },
+        "title": "网表漂移：先回滚、再核对、再重验",
+        "when": {
+          "codes_any": [
+            "NETLIST_DRIFT"
+          ]
+        }
+      },
+      "source_card": null
+    }
+  ],
+  "decision": "ADOPT",
+  "format": "agentlens-evolution-evidence-v1",
+  "from_version": "0.1.0",
+  "gates": {
+    "citation_gate": {
+      "admitted": 1,
+      "ok": true,
+      "rejected": 0
+    },
+    "regression_gate": {
+      "improved": true,
+      "no_regression": true,
+      "ok": true,
+      "regressions": []
+    },
+    "target_gate": {
+      "ok": true,
+      "target_covered": [
+        "CLAIM_WITHOUT_EVIDENCE",
+        "NETLIST_DRIFT"
+      ],
+      "target_uncovered": []
+    }
+  },
+  "reason": null,
+  "regression": {
+    "after": {
+      "all_ok": false,
+      "cases": 4,
+      "cases_ok": 3,
+      "coverage": 0.2857,
+      "covered_total": 2,
+      "expected_total": 7,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "before": {
+      "all_ok": false,
+      "cases": 4,
+      "cases_ok": 2,
+      "coverage": 0.1429,
+      "covered_total": 1,
+      "expected_total": 7,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "cases": [
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [],
+        "id": "clean-board",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "expected_codes": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "id": "flawed-board",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [],
+        "id": "tc1-clean",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [
+          {
+            "code": "CLAIM_WITHOUT_EVIDENCE",
+            "rule": "R-CLAIM-EVIDENCE"
+          },
+          {
+            "code": "NETLIST_DRIFT",
+            "rule": "R-NETLIST-DRIFT"
+          }
+        ],
+        "after_uncovered": [],
+        "before_covered": [
+          "CLAIM_WITHOUT_EVIDENCE"
+        ],
+        "before_false_positives": [],
+        "before_uncovered": [
+          "NETLIST_DRIFT"
+        ],
+        "expected_codes": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "id": "tc2-naive",
+        "lost_coverage": [],
+        "new_false_positives": []
+      }
+    ],
+    "improved": true,
+    "no_regression": true,
+    "regressions": []
+  },
+  "rejected": [],
+  "seq": 1,
+  "skill": "agentlens",
+  "target": {
+    "case": "tc2-naive",
+    "codes": [
+      "CLAIM_WITHOUT_EVIDENCE",
+      "NETLIST_DRIFT"
+    ],
+    "evidence_sha256": "03c9111970230e9048f990d394c3253f1c03c7a95526f7f28cb417ff0998436e",
+    "snapshot": "examples/skill_regression/cases/tc2_naive.json"
+  },
+  "to_version": "0.2.0"
+}

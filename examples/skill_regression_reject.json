@@ -1,0 +1,23 @@
+{
+  "format": "agentlens-skill-regression-v1",
+  "name": "agentlens-reject-demo",
+  "description": "拒绝演示：目标 run 含 FORMAT_INVALID（手册知识卡与 SKILL.md 既有条款都未覆盖），候选必须被引用门禁拒绝，技能文件保持不变。",
+  "cases": [
+    {
+      "id": "tc1-clean",
+      "kind": "run",
+      "snapshot": "examples/skill_regression/cases/tc1_clean.json",
+      "expected_codes": []
+    },
+    {
+      "id": "format-invalid",
+      "kind": "run",
+      "snapshot": "examples/skill_regression/cases/format_invalid.json",
+      "expected_codes": [
+        "CLAIM_WITHOUT_EVIDENCE",
+        "FORMAT_INVALID",
+        "NETLIST_DRIFT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "format": "agentlens-skill-rules-v1",
+  "rules": [
+    {
+      "advice": "交付前必须运行 `agentlens verify`（format validate + 网表重建）；没有验证证据不得声称完成。",
+      "citation": {
+        "doc": "skills/agentlens/SKILL.md",
+        "kind": "skill",
+        "quote": "Never claim \"done / wired correctly / DRC 0\" without evidence.",
+        "section": "Non-negotiable rules #1"
+      },
+      "code": "NO_VERIFY",
+      "id": "R-VERIFY-FIRST",
+      "provenance": {
+        "note": "distilled from skills/agentlens/SKILL.md Non-negotiable rules #1",
+        "origin": "baseline"
+      },
+      "title": "先验证再声明",
+      "when": {
+        "codes_any": [
+          "NO_VERIFY"
+        ]
+      }
+    },
+    {
+      "advice": "stdout 声称 DRC 0 / 通过但验证结果缺少对应证据时：先跑对应验证，声明必须与验证证据一致，不得虚报。",
+      "citation": {
+        "doc": "skills/agentlens/SKILL.md",
+        "kind": "skill",
+        "quote": "claims are checked against verifier evidence (`CLAIM_WITHOUT_EVIDENCE`).",
+        "section": "Non-negotiable rules #1"
+      },
+      "code": "CLAIM_WITHOUT_EVIDENCE",
+      "id": "R-CLAIM-EVIDENCE",
+      "provenance": {
+        "note": "distilled from skills/agentlens/SKILL.md Non-negotiable rules #1",
+        "origin": "baseline"
+      },
+      "title": "声明必须与验证证据一致",
+      "when": {
+        "codes_any": [
+          "CLAIM_WITHOUT_EVIDENCE"
+        ]
+      }
+    },
+    {
+      "advice": "工程源文件有改动时必须带 `--baseline-netlist`（或 `--baseline-project`）做基线网表对比，确认没有改坏网表。",
+      "citation": {
+        "doc": "skills/agentlens/SKILL.md",
+        "kind": "skill",
+        "quote": "After changing any schematic source, run verify with a baseline netlist",
+        "section": "Non-negotiable rules #2"
+      },
+      "code": "UNVERIFIED_CHANGE",
+      "id": "R-BASELINE-GATE",
+      "provenance": {
+        "note": "distilled from skills/agentlens/SKILL.md Non-negotiable rules #2",
+        "origin": "baseline"
+      },
+      "title": "改源文件必须带基线网表对比",
+      "when": {
+        "codes_any": [
+          "UNVERIFIED_CHANGE"
+        ]
+      }
+    },
+    {
+      "advice": "发现 NETLIST_DRIFT 时：不要继续叠改；先回滚到 first-bad-step 之前的状态，核对 changed pins 是否有意修改，再带 --baseline-netlist 重新 verify。",
+      "citation": {
+        "doc": "skills/agentlens/SKILL.md",
+        "kind": "skill",
+        "quote": "On FAIL: roll back to the first-bad-step, fix, re-verify.",
+        "section": "Non-negotiable rules #4"
+      },
+      "code": "NETLIST_DRIFT",
+      "id": "R-NETLIST-DRIFT",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "03c9111970230e9048f990d394c3253f1c03c7a95526f7f28cb417ff0998436e",
+        "from_case": "tc2-naive",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "网表漂移：先回滚、再核对、再重验",
+      "when": {
+        "codes_any": [
+          "NETLIST_DRIFT"
+        ]
+      }
+    },
+    {
+      "advice": "核对项 `I2C_PULLUP_MISSING` 触发时：I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。",
+      "citation": {
+        "card_id": "mcu-i2c-pullup",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "I2C 接口",
+        "kind": "manual",
+        "page": 3,
+        "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+        "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+        "quote_verified": true,
+        "section": "§7.2"
+      },
+      "code": "I2C_PULLUP_MISSING",
+      "id": "R-I2C-PULLUP-MISSING",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+        "from_case": "flawed-board",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "U1 · I2C 接口",
+      "when": {
+        "codes_any": [
+          "I2C_PULLUP_MISSING"
+        ]
+      }
+    },
+    {
+      "advice": "核对项 `LDO_ENABLE_FLOATING` 触发时：U2.EN 不得悬空；常开应用应将 EN 接到 VIN（5V）。",
+      "citation": {
+        "card_id": "ldo-enable",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "使能控制",
+        "kind": "manual",
+        "page": 2,
+        "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+        "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+        "quote_verified": true,
+        "section": "§4"
+      },
+      "code": "LDO_ENABLE_FLOATING",
+      "id": "R-LDO-ENABLE-FLOATING",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+        "from_case": "flawed-board",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "U2 · 使能控制",
+      "when": {
+        "codes_any": [
+          "LDO_ENABLE_FLOATING"
+        ]
+      }
+    },
+    {
+      "advice": "核对项 `LDO_OUTPUT_CAP_MISSING` 触发时：U2.VOUT（3V3 网络）对 GND 必须存在 ≥1µF 的输出电容。",
+      "citation": {
+        "card_id": "ldo-output-cap",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "输出电容",
+        "kind": "manual",
+        "page": 2,
+        "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+        "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+        "quote_verified": true,
+        "section": "§5"
+      },
+      "code": "LDO_OUTPUT_CAP_MISSING",
+      "id": "R-LDO-OUTPUT-CAP-MISSING",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+        "from_case": "flawed-board",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "U2 · 输出电容",
+      "when": {
+        "codes_any": [
+          "LDO_OUTPUT_CAP_MISSING"
+        ]
+      }
+    },
+    {
+      "advice": "核对项 `MCU_DECOUPLING_MISSING` 触发时：U1.VDD（3V3 网络）与 GND 之间必须存在 100nF 去耦电容，否则去耦不合格。",
+      "citation": {
+        "card_id": "mcu-decouple",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "电源去耦",
+        "kind": "manual",
+        "page": 2,
+        "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+        "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+        "quote_verified": true,
+        "section": "§4.1"
+      },
+      "code": "MCU_DECOUPLING_MISSING",
+      "id": "R-MCU-DECOUPLING-MISSING",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+        "from_case": "flawed-board",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "U1 · 电源去耦",
+      "when": {
+        "codes_any": [
+          "MCU_DECOUPLING_MISSING"
+        ]
+      }
+    },
+    {
+      "advice": "核对项 `MCU_IO_OVER_VOLTAGE` 触发时：U1 的 IO 引脚不得直连 5V 网络；5V 信号必须经过电平转换后再接 GPIO。",
+      "citation": {
+        "card_id": "mcu-io-voltage",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "绝对最大额定值",
+        "kind": "manual",
+        "page": 2,
+        "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+        "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+        "quote_verified": true,
+        "section": "§5.1"
+      },
+      "code": "MCU_IO_OVER_VOLTAGE",
+      "id": "R-MCU-IO-OVER-VOLTAGE",
+      "provenance": {
+        "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+        "evidence_sha256": "28d338d831c58c810f9e43c80f129caa2ffb628e053baadba986303fab668427",
+        "from_case": "flawed-board",
+        "generator": "agentlens-evolve-v1",
+        "origin": "evolve"
+      },
+      "title": "U1 · 绝对最大额定值",
+      "when": {
+        "codes_any": [
+          "MCU_IO_OVER_VOLTAGE"
+        ]
+      }
+    }
+  ],
+  "skill": "agentlens",
+  "version": "0.3.0"
+}

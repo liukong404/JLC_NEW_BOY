@@ -1,0 +1,322 @@
+{
+  "artifacts": {
+    "committed_skill": {
+      "decisions": [
+        "ADOPT",
+        "ADOPT",
+        "REJECT"
+      ],
+      "eval": {
+        "all_ok": true,
+        "cases": 4,
+        "cases_ok": 4,
+        "coverage": 1.0,
+        "covered_total": 7,
+        "expected_total": 7,
+        "false_positive_cases": [],
+        "false_positives": 0
+      },
+      "ledger_entries": 3,
+      "rules": 9,
+      "verify": "PASS",
+      "version": "0.3.0"
+    },
+    "db": {
+      "search": {
+        "by_kind": {
+          "anti_pattern": 2,
+          "card": 14,
+          "failure": 3,
+          "handbook_check": 14,
+          "run": 3,
+          "skill_rule": 9
+        },
+        "dim": 256,
+        "docs": 45,
+        "embed_model": "agentlens-hash-ngram-v1",
+        "embedder": "hashed",
+        "embeddings": 45
+      },
+      "tables": {
+        "anti_patterns": 2,
+        "artifacts": 42,
+        "documents": 4,
+        "embeddings": 45,
+        "failures": 3,
+        "handbook_checks": 14,
+        "handbooks": 2,
+        "knowledge_cards": 14,
+        "meta": 5,
+        "run_steps": 3,
+        "runs": 3,
+        "search_docs": 45,
+        "search_fts": 45,
+        "skill_ledger": 3,
+        "skill_rules": 9,
+        "verifies": 3
+      },
+      "verify": "PASS"
+    },
+    "handbook": {
+      "clean": {
+        "evidence_hash": "f5e5b076e646ae14cc6a80998de86e66e3ff30b71c81d7e5ff4f906ef715a013",
+        "status": "PASS",
+        "summary": {
+          "cards": 14,
+          "checks_total": 7,
+          "components": 12,
+          "discrepancy_count": 0,
+          "docs": 4,
+          "error": 0,
+          "fail": 0,
+          "inconclusive": 1,
+          "manual_gap_count": 1,
+          "nets": 10,
+          "pass": 6,
+          "pins": 35
+        }
+      },
+      "false_positives_clean": 0,
+      "flawed": {
+        "evidence_hash": "ba08b3c3a4ecaf182eac479943f77388897d6a35b1f414a69c39f133ac5013d7",
+        "failed_codes": [
+          "I2C_PULLUP_MISSING",
+          "LDO_ENABLE_FLOATING",
+          "LDO_OUTPUT_CAP_MISSING",
+          "MCU_DECOUPLING_MISSING",
+          "MCU_IO_OVER_VOLTAGE"
+        ],
+        "status": "FAIL",
+        "summary": {
+          "cards": 14,
+          "checks_total": 7,
+          "components": 8,
+          "discrepancy_count": 5,
+          "docs": 4,
+          "error": 0,
+          "fail": 5,
+          "inconclusive": 1,
+          "manual_gap_count": 1,
+          "nets": 11,
+          "pass": 1,
+          "pins": 27
+        }
+      },
+      "recall": "5/5"
+    },
+    "live_evolution": {
+      "byte_identical_files": "9/9",
+      "coverage": [
+        1,
+        2,
+        7
+      ],
+      "decisions": [
+        "ADOPT",
+        "ADOPT",
+        "REJECT"
+      ],
+      "false_positives": 0,
+      "from_version": "0.1.0",
+      "to_version": "0.3.0"
+    },
+    "search": {
+      "propose_bad": "NO_CANDIDATE",
+      "propose_verdict": "ADOPT_CANDIDATE",
+      "top_card": "mcu-i2c-pullup",
+      "top_score": 0.032787,
+      "vector_score": 0.490606
+    },
+    "work": "E:\\AI\\check_board\\runs\\3plus5"
+  },
+  "checks": [
+    {
+      "area": "DOC",
+      "check": "manuals compile PASS (4 docs / 14 cards)",
+      "detail": "{\"docs\": 4, \"cards\": 14, \"quotes_total\": 14, \"quotes_verified\": 14, \"by_category\": {\"abs-max\": 1, \"cap-output\": 1, \"decouple\": 1, \"enable\": 1, \"function\": 1, \"gap\": 2, \"i2c\": 2, \"io-voltage\": 1, \"pinout\": 3, \"power-up\": 1}, \"by_component\": {\"BOARD\": 3, \"U1\": 5, \"U2\": 3, \"U3\": 3}}",
+      "ok": true
+    },
+    {
+      "area": "DOC",
+      "check": "all 14 quotes verified verbatim in document narrative",
+      "detail": "14/14",
+      "ok": true
+    },
+    {
+      "area": "DOC",
+      "check": "cards.json is reproducible (same cards_sha256 as committed)",
+      "detail": "63c5cf9ced34639e",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "clean board: 6 PASS / 0 FAIL / 1 INCONCLUSIVE (honest manual gap)",
+      "detail": "status=PASS 6/0/1",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "flawed board: injected flaws caught 5/5 (recall)",
+      "detail": "I2C_PULLUP_MISSING,LDO_ENABLE_FLOATING,LDO_OUTPUT_CAP_MISSING,MCU_DECOUPLING_MISSING,MCU_IO_OVER_VOLTAGE",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "clean board false positives = 0",
+      "detail": "none",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "honest INCONCLUSIVE stays INCONCLUSIVE on both boards",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "every conclusion has manual citation + evidence hash",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "citations verify verbatim against source manuals",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "evidence_hash matches committed clean/flawed handbooks",
+      "detail": "f5e5b076e646ae14 / ba08b3c3a4ecaf18",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "manifest/HTML/check-hash verification PASS",
+      "detail": "ok",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "offline interactive HTML (single file, no external URLs, dialog + data)",
+      "detail": "116227 bytes",
+      "ok": true
+    },
+    {
+      "area": "HB",
+      "check": "deterministic rebuild (identical handbook.json + evidence_hash)",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "SKILL",
+      "check": "committed skill eval: 7/7 expected codes covered, 0 false positives",
+      "detail": "v0.3.0 rules=9 coverage=7/7 fp=0",
+      "ok": true
+    },
+    {
+      "area": "SKILL",
+      "check": "committed skill verify: rules/citations/ledger/artifacts PASS",
+      "detail": "ledger=3 rules=9",
+      "ok": true
+    },
+    {
+      "area": "SKILL",
+      "check": "ledger history: ADOPT t2 + ADOPT manual rules + REJECT no-citation",
+      "detail": "seq1:ADOPT 0.2.0 | seq2:ADOPT 0.3.0 | seq3:REJECT 0.3.0",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "baseline v0.1.0 coverage starts at 1/7 (only CLAIM rule)",
+      "detail": "1/7",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "evolve #1 (tc2 naive run) -> ADOPT R-NETLIST-DRIFT, 1/7 -> 2/7",
+      "detail": "v0.1.0->v0.2.0 fp 0->0",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "evolve #2 (flawed board, manual cards) -> ADOPT 5 doc-grounded rules, 2/7 -> 7/7, 0 FP",
+      "detail": "v0.2.0->v0.3.0 adopted=5",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "evolve #3 (FORMAT_INVALID without citation) -> REJECT, skill unchanged",
+      "detail": "NO_LEGAL_CANDIDATE: 没有通过引用门禁的候选规则（不编造）",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "live evolved skill eval: all_ok 7/7, 0 false positives",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "live evolved skill verify PASS (hash chain + citations + artifacts)",
+      "detail": "ledger=3",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "live evolution reproduces committed skill byte-for-byte (rules/SKILL/ledger/evidence)",
+      "detail": "9/9 files identical",
+      "ok": true
+    },
+    {
+      "area": "LIVE",
+      "check": "tampered evidence is detected (skill verify FAIL)",
+      "detail": "",
+      "ok": true
+    },
+    {
+      "area": "DB",
+      "check": "db sync (stdlib sqlite3): artifacts/cards/checks/rules/runs + FTS5/embeddings",
+      "detail": "search_docs=45 embeddings=45 tables=14/14/9",
+      "ok": true
+    },
+    {
+      "area": "DB",
+      "check": "db verify PASS (artifact sha256 + card quote hash + check evidence hash + ledger chain + FTS/embedding sync)",
+      "detail": "checked=74",
+      "ok": true
+    },
+    {
+      "area": "DB",
+      "check": "db query whitelisted filters (FAIL checks = 5, ledger decisions)",
+      "detail": "fail_checks=5 ledger=3",
+      "ok": true
+    },
+    {
+      "area": "SEARCH",
+      "check": "hybrid recall (FTS5 + hashed n-gram vectors): top card mcu-i2c-pullup with citation gate ok",
+      "detail": "hits=5 top=mcu-i2c-pullup score=0.032787 vec=0.490606",
+      "ok": true
+    },
+    {
+      "area": "SEARCH",
+      "check": "similar failure trace recall (NETLIST_DRIFT) + non-manual hit marked n/a",
+      "detail": "top=NETLIST_DRIFT @ format_invalid",
+      "ok": true
+    },
+    {
+      "area": "SEARCH",
+      "check": "recall -> proposal passes BOTH citation gate and regression gate (ADOPT_CANDIDATE)",
+      "detail": "verdict=ADOPT_CANDIDATE recall=card:mcu-io-voltage",
+      "ok": true
+    },
+    {
+      "area": "SEARCH",
+      "check": "proposal fail-closed: unmapped code -> NO_CANDIDATE (no fabricated citation)",
+      "detail": "NO_CARD: 没有与 FORMAT_INVALID 对应的手册条款类别，拒绝用语义相近但无关的卡片编造规则",
+      "ok": true
+    }
+  ],
+  "failed": 0,
+  "format": "agentlens-3plus5-summary-v1"
+}

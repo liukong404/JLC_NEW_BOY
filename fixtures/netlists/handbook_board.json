@@ -1,0 +1,245 @@
+{
+  "duplicates": [],
+  "format": "agentlens-netlist-v1",
+  "nets": {
+    "3V3": [
+      "C1.1",
+      "C2.1",
+      "R1.2",
+      "R2.2",
+      "R3.2",
+      "R4.2",
+      "U1.1",
+      "U2.4",
+      "U3.1"
+    ],
+    "5V": [
+      "U2.1",
+      "U2.3"
+    ],
+    "GND": [
+      "C1.2",
+      "C2.2",
+      "LED1.2",
+      "SW1.2",
+      "U1.2",
+      "U2.2",
+      "U3.2"
+    ],
+    "I2C_SCL": [
+      "R2.1",
+      "U1.4",
+      "U3.4"
+    ],
+    "I2C_SDA": [
+      "R1.1",
+      "U1.3",
+      "U3.3"
+    ],
+    "INT": [
+      "U1.7",
+      "U3.5"
+    ],
+    "KEY": [
+      "R4.1",
+      "SW1.1",
+      "U1.5"
+    ],
+    "LED_A": [
+      "LED1.1",
+      "R5.2"
+    ],
+    "LED_MCU": [
+      "R5.1",
+      "U1.6"
+    ],
+    "NRST": [
+      "R3.1",
+      "U1.8"
+    ]
+  },
+  "pins": {
+    "C1.1": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "C1.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "C2.1": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "C2.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "LED1.1": {
+      "net": "LED_A",
+      "page": "P1",
+      "pin_name": "A"
+    },
+    "LED1.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "K"
+    },
+    "R1.1": {
+      "net": "I2C_SDA",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "R1.2": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "R2.1": {
+      "net": "I2C_SCL",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "R2.2": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "R3.1": {
+      "net": "NRST",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "R3.2": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "R4.1": {
+      "net": "KEY",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "R4.2": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "R5.1": {
+      "net": "LED_MCU",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "R5.2": {
+      "net": "LED_A",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "SW1.1": {
+      "net": "KEY",
+      "page": "P1",
+      "pin_name": "1"
+    },
+    "SW1.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "2"
+    },
+    "U1.1": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "VDD"
+    },
+    "U1.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "GND"
+    },
+    "U1.3": {
+      "net": "I2C_SDA",
+      "page": "P1",
+      "pin_name": "SDA"
+    },
+    "U1.4": {
+      "net": "I2C_SCL",
+      "page": "P1",
+      "pin_name": "SCL"
+    },
+    "U1.5": {
+      "net": "KEY",
+      "page": "P1",
+      "pin_name": "KEY"
+    },
+    "U1.6": {
+      "net": "LED_MCU",
+      "page": "P1",
+      "pin_name": "LED"
+    },
+    "U1.7": {
+      "net": "INT",
+      "page": "P1",
+      "pin_name": "INT"
+    },
+    "U1.8": {
+      "net": "NRST",
+      "page": "P1",
+      "pin_name": "NRST"
+    },
+    "U2.1": {
+      "net": "5V",
+      "page": "P1",
+      "pin_name": "VIN"
+    },
+    "U2.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "GND"
+    },
+    "U2.3": {
+      "net": "5V",
+      "page": "P1",
+      "pin_name": "EN"
+    },
+    "U2.4": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "VOUT"
+    },
+    "U3.1": {
+      "net": "3V3",
+      "page": "P1",
+      "pin_name": "VDD"
+    },
+    "U3.2": {
+      "net": "GND",
+      "page": "P1",
+      "pin_name": "GND"
+    },
+    "U3.3": {
+      "net": "I2C_SDA",
+      "page": "P1",
+      "pin_name": "SDA"
+    },
+    "U3.4": {
+      "net": "I2C_SCL",
+      "page": "P1",
+      "pin_name": "SCL"
+    },
+    "U3.5": {
+      "net": "INT",
+      "page": "P1",
+      "pin_name": "INT"
+    }
+  },
+  "project": "handbook_board",
+  "stats": {
+    "components": 12,
+    "nets": 10,
+    "pins": 35,
+    "unnamed_nets": 0
+  }
+}

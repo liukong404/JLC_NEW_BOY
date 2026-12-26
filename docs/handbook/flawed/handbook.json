@@ -1,0 +1,2623 @@
+{
+  "blocks": [
+    {
+      "doc": null,
+      "model": null,
+      "nets": [
+        "GND",
+        "LED_A"
+      ],
+      "pins": 2,
+      "ref": "LED1",
+      "type": "led",
+      "value": "STATUS"
+    },
+    {
+      "doc": null,
+      "model": null,
+      "nets": [
+        "3V3",
+        "NRST"
+      ],
+      "pins": 2,
+      "ref": "R3",
+      "type": "resistor",
+      "value": "10k"
+    },
+    {
+      "doc": null,
+      "model": null,
+      "nets": [
+        "3V3",
+        "KEY"
+      ],
+      "pins": 2,
+      "ref": "R4",
+      "type": "resistor",
+      "value": "10k"
+    },
+    {
+      "doc": null,
+      "model": null,
+      "nets": [
+        "LED_A",
+        "LED_MCU"
+      ],
+      "pins": 2,
+      "ref": "R5",
+      "type": "resistor",
+      "value": "330"
+    },
+    {
+      "doc": null,
+      "model": null,
+      "nets": [
+        "GND",
+        "KEY"
+      ],
+      "pins": 2,
+      "ref": "SW1",
+      "type": "button",
+      "value": "KEY"
+    },
+    {
+      "doc": "mcu-datasheet",
+      "model": "XM32F103",
+      "nets": [
+        "3V3",
+        "5V",
+        "GND",
+        "I2C_SCL",
+        "I2C_SDA",
+        "INT",
+        "LED_MCU",
+        "NRST"
+      ],
+      "pins": 8,
+      "ref": "U1",
+      "type": "mcu",
+      "value": "XM32F103"
+    },
+    {
+      "doc": "ldo-datasheet",
+      "model": "LDO-33",
+      "nets": [
+        "3V3",
+        "5V",
+        "GND"
+      ],
+      "pins": 4,
+      "ref": "U2",
+      "type": "ldo",
+      "value": "LDO-33"
+    },
+    {
+      "doc": "sensor-datasheet",
+      "model": "I2C-TEMP",
+      "nets": [
+        "3V3",
+        "GND",
+        "I2C_SCL",
+        "I2C_SDA",
+        "INT"
+      ],
+      "pins": 5,
+      "ref": "U3",
+      "type": "sensor",
+      "value": "I2C-TEMP"
+    }
+  ],
+  "cards": [
+    {
+      "category": "function",
+      "component": "BOARD",
+      "component_type": "board",
+      "doc": "board-user-manual",
+      "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+      "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+      "fact": "5V 输入经 LDO 转 3.3V；MCU 通过 I2C 读取温度传感器，KEY 输入，LED 状态指示。",
+      "heading": "功能与接口",
+      "id": "user-functions",
+      "line": 13,
+      "model": "HANDBOOK-BOARD-V1",
+      "page": 1,
+      "params": {},
+      "pins": [],
+      "power_pins": [],
+      "quote": "The board accepts a 5 V supply, regulates it to 3.3 V, reads a temperature sensor over I2C, and provides one key input and one status LED.",
+      "quote_sha256": "c10a7bd6e57a840e235b9facda79fdfe895b9b0be21d0d0609093cc26801e92c",
+      "quote_verified": true,
+      "rule": "整板由 5V 供电，3V3 为逻辑域；SW1 按下拉低 KEY；LED1 为状态指示。",
+      "section": "§1",
+      "steps": [],
+      "tags": [
+        "function",
+        "overview"
+      ],
+      "title": "BOARD · 功能与接口"
+    },
+    {
+      "category": "power-up",
+      "component": "BOARD",
+      "component_type": "board",
+      "doc": "board-user-manual",
+      "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+      "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+      "fact": "上电顺序由 LDO 使能、3V3 建立、器件得电、MCU 初始化 I2C、按键采样点亮 LED 组成。",
+      "heading": "上电与操作顺序",
+      "id": "user-power-up",
+      "line": 23,
+      "model": "HANDBOOK-BOARD-V1",
+      "page": 1,
+      "params": {},
+      "pins": [],
+      "power_pins": [],
+      "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+      "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+      "quote_verified": true,
+      "rule": "按以下顺序上电与操作，并在每一步确认对应网络电压。",
+      "section": "§2",
+      "steps": [
+        "接入 5V 到 U2.VIN",
+        "U2.EN 随 5V 拉高，U2.VOUT 建立 3V3",
+        "3V3 为 U1、U3 与 I2C 上拉供电",
+        "U1 退出复位并初始化 U3（I2C 地址 0x48）",
+        "按下 SW1 拉低 KEY 触发采样，U1 驱动 LED1 指示状态"
+      ],
+      "tags": [
+        "power-sequence",
+        "bringup"
+      ],
+      "title": "BOARD · 上电与操作顺序"
+    },
+    {
+      "category": "gap",
+      "component": "BOARD",
+      "component_type": "board",
+      "doc": "board-user-manual",
+      "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+      "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+      "fact": "LED 串联限流电阻取决于具体 LED 的正向压降，本摘要未给出。",
+      "heading": "已知边界",
+      "id": "user-led-resistor",
+      "line": 34,
+      "model": "HANDBOOK-BOARD-V1",
+      "page": 2,
+      "params": {},
+      "pins": [],
+      "power_pins": [],
+      "quote": "The LED series resistor value depends on the LED forward voltage and is not specified in this summary.",
+      "quote_sha256": "f5e7a2895bc63357b286f2ed79f2d957b9c51fb07292f7aec8d150b51c113f36",
+      "quote_verified": true,
+      "rule": "手册未覆盖 LED 限流电阻取值，需按实际 LED 规格人工确认。",
+      "section": "§3",
+      "steps": [],
+      "tags": [
+        "led",
+        "gap"
+      ],
+      "title": "BOARD · 已知边界"
+    },
+    {
+      "category": "pinout",
+      "component": "U2",
+      "component_type": "ldo",
+      "doc": "ldo-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+      "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+      "fact": "VIN 接 4.5–5.5V 输入；VOUT 输出 3.3V；GND 接地；EN 为使能。",
+      "heading": "引脚与典型应用",
+      "id": "ldo-pinout",
+      "line": 13,
+      "model": "LDO-33",
+      "page": 1,
+      "params": {
+        "EN_HIGH": "5V",
+        "VIN": "5V",
+        "VOUT": "3.3V"
+      },
+      "pins": [],
+      "power_pins": [
+        "VIN",
+        "GND",
+        "VOUT"
+      ],
+      "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+      "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+      "quote_verified": true,
+      "rule": "U2.VIN 接 5V 输入，U2.VOUT 输出 3V3，U2.GND 接地。",
+      "section": "§2",
+      "steps": [],
+      "tags": [
+        "pinout",
+        "power"
+      ],
+      "title": "U2 · 引脚与典型应用"
+    },
+    {
+      "category": "enable",
+      "component": "U2",
+      "component_type": "ldo",
+      "doc": "ldo-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+      "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+      "fact": "EN 为高电平有效使能输入；悬空时输出状态不确定。",
+      "heading": "使能控制",
+      "id": "ldo-enable",
+      "line": 25,
+      "model": "LDO-33",
+      "page": 2,
+      "params": {},
+      "pins": [
+        "EN"
+      ],
+      "power_pins": [],
+      "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+      "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+      "quote_verified": true,
+      "rule": "U2.EN 不得悬空；常开应用应将 EN 接到 VIN（5V）。",
+      "section": "§4",
+      "steps": [],
+      "tags": [
+        "enable",
+        "floating"
+      ],
+      "title": "U2 · 使能控制"
+    },
+    {
+      "category": "cap-output",
+      "component": "U2",
+      "component_type": "ldo",
+      "doc": "ldo-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+      "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+      "fact": "为保证环路稳定，VOUT 到 GND 至少需要 1µF 低 ESR 电容。",
+      "heading": "输出电容",
+      "id": "ldo-output-cap",
+      "line": 36,
+      "model": "LDO-33",
+      "page": 2,
+      "params": {
+        "C_MIN": "1uF"
+      },
+      "pins": [
+        "VOUT"
+      ],
+      "power_pins": [],
+      "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+      "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+      "quote_verified": true,
+      "rule": "U2.VOUT（3V3 网络）对 GND 必须存在 ≥1µF 的输出电容。",
+      "section": "§5",
+      "steps": [],
+      "tags": [
+        "output-cap",
+        "capacitor",
+        "stability"
+      ],
+      "title": "U2 · 输出电容"
+    },
+    {
+      "category": "pinout",
+      "component": "U1",
+      "component_type": "mcu",
+      "doc": "mcu-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "fact": "U1 为 3.3V 微控制器；VDD 为电源引脚，GND 为地；其余引脚为 3.3V 电平 IO。",
+      "heading": "引脚与供电",
+      "id": "mcu-pinout",
+      "line": 13,
+      "model": "XM32F103",
+      "page": 1,
+      "params": {
+        "VDD": "3.3V",
+        "VIO": "3.3V"
+      },
+      "pins": [],
+      "power_pins": [
+        "VDD",
+        "GND"
+      ],
+      "quote": "U1 is a 3.3 V microcontroller: VDD is the supply pin, GND is ground, and all remaining pins are 3.3 V I/O.",
+      "quote_sha256": "87ceb3ff90a91ab3fe926f6c9f74a9b192c8a0b0b28b20b5613214c46d75ab1d",
+      "quote_verified": true,
+      "rule": "U1.VDD 接 3.3V 网络、U1.GND 接地；其余引脚按功能接入 3.3V 域网络。",
+      "section": "§1",
+      "steps": [],
+      "tags": [
+        "pinout",
+        "power"
+      ],
+      "title": "U1 · 引脚与供电"
+    },
+    {
+      "category": "decouple",
+      "component": "U1",
+      "component_type": "mcu",
+      "doc": "mcu-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "fact": "每个 VDD 引脚需要一颗 100nF 陶瓷去耦电容，并就近放置。",
+      "heading": "电源去耦",
+      "id": "mcu-decouple",
+      "line": 25,
+      "model": "XM32F103",
+      "page": 2,
+      "params": {
+        "C": "100nF"
+      },
+      "pins": [
+        "VDD"
+      ],
+      "power_pins": [],
+      "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+      "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+      "quote_verified": true,
+      "rule": "U1.VDD（3V3 网络）与 GND 之间必须存在 100nF 去耦电容，否则去耦不合格。",
+      "section": "§4.1",
+      "steps": [],
+      "tags": [
+        "decoupling",
+        "capacitor"
+      ],
+      "title": "U1 · 电源去耦"
+    },
+    {
+      "category": "io-voltage",
+      "component": "U1",
+      "component_type": "mcu",
+      "doc": "mcu-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "fact": "所有 GPIO 仅耐受 3.3V；引脚绝对最大电压为 VDD+0.3V（即 3.6V）。",
+      "heading": "绝对最大额定值",
+      "id": "mcu-io-voltage",
+      "line": 37,
+      "model": "XM32F103",
+      "page": 2,
+      "params": {
+        "VIO_MAX": "3.6V"
+      },
+      "pins": [],
+      "power_pins": [],
+      "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+      "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+      "quote_verified": true,
+      "rule": "U1 的 IO 引脚不得直连 5V 网络；5V 信号必须经过电平转换后再接 GPIO。",
+      "section": "§5.1",
+      "steps": [],
+      "tags": [
+        "io-voltage",
+        "overvoltage",
+        "5v"
+      ],
+      "title": "U1 · 绝对最大额定值"
+    },
+    {
+      "category": "i2c",
+      "component": "U1",
+      "component_type": "mcu",
+      "doc": "mcu-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "fact": "SDA/SCL 为开漏输出，需要外部上拉电阻。",
+      "heading": "I2C 接口",
+      "id": "mcu-i2c-pullup",
+      "line": 48,
+      "model": "XM32F103",
+      "page": 3,
+      "params": {
+        "PULLUP": "4.7k",
+        "PULLUP_V": "3.3V"
+      },
+      "pins": [
+        "SDA",
+        "SCL"
+      ],
+      "power_pins": [],
+      "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+      "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+      "quote_verified": true,
+      "rule": "I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。",
+      "section": "§7.2",
+      "steps": [],
+      "tags": [
+        "i2c",
+        "pullup",
+        "open-drain"
+      ],
+      "title": "U1 · I2C 接口"
+    },
+    {
+      "category": "gap",
+      "component": "U1",
+      "component_type": "mcu",
+      "doc": "mcu-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "fact": "NRST 内部已有上拉；外部滤波元件取值取决于应用，本摘要未给出。",
+      "heading": "复位",
+      "id": "mcu-reset-gap",
+      "line": 60,
+      "model": "XM32F103",
+      "page": 3,
+      "params": {},
+      "pins": [
+        "NRST"
+      ],
+      "power_pins": [],
+      "quote": "The NRST pin has an internal pull-up; external filter component values are application specific and are not specified in this summary.",
+      "quote_sha256": "2574330689d04737f5b9fba8661e9bad54f95cf005539a53072196d25496aee4",
+      "quote_verified": true,
+      "rule": "手册未覆盖外部 RC 取值，待人工确认；不得据此自动判定复位电路合格或不合格。",
+      "section": "§8",
+      "steps": [],
+      "tags": [
+        "reset",
+        "gap"
+      ],
+      "title": "U1 · 复位"
+    },
+    {
+      "category": "pinout",
+      "component": "U3",
+      "component_type": "sensor",
+      "doc": "sensor-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+      "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+      "fact": "VDD 由 3.0–3.6V 供电；SDA/SCL 接 I2C 总线；INT 为开漏中断输出，可悬空。",
+      "heading": "概述与引脚",
+      "id": "sensor-pinout",
+      "line": 13,
+      "model": "I2C-TEMP",
+      "page": 1,
+      "params": {
+        "VDD": "3.3V"
+      },
+      "pins": [],
+      "power_pins": [
+        "VDD",
+        "GND"
+      ],
+      "quote": "VDD must be supplied from a 3.0 V to 3.6 V rail; SDA and SCL connect to the I2C bus; INT is an open-drain interrupt output that may be left unconnected.",
+      "quote_sha256": "84781db3228125def239cf1963ec59ba276a32af3b893db0f00fe7909c74332a",
+      "quote_verified": true,
+      "rule": "U3.VDD 接 3V3，U3.GND 接地，SDA/SCL 接入 I2C 总线。",
+      "section": "§1",
+      "steps": [],
+      "tags": [
+        "pinout",
+        "power"
+      ],
+      "title": "U3 · 概述与引脚"
+    },
+    {
+      "category": "abs-max",
+      "component": "U3",
+      "component_type": "sensor",
+      "doc": "sensor-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+      "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+      "fact": "VDD 绝对最大 3.6V；器件不耐 5V。",
+      "heading": "绝对最大额定值",
+      "id": "sensor-vdd-limit",
+      "line": 25,
+      "model": "I2C-TEMP",
+      "page": 2,
+      "params": {
+        "VDD_MAX": "3.6V"
+      },
+      "pins": [
+        "VDD"
+      ],
+      "power_pins": [],
+      "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+      "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+      "quote_verified": true,
+      "rule": "U3.VDD 不得接 5V 或高于 3.6V 的网络。",
+      "section": "§3",
+      "steps": [],
+      "tags": [
+        "abs-max",
+        "overvoltage",
+        "5v"
+      ],
+      "title": "U3 · 绝对最大额定值"
+    },
+    {
+      "category": "i2c",
+      "component": "U3",
+      "component_type": "sensor",
+      "doc": "sensor-datasheet",
+      "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+      "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+      "fact": "I2C 总线需要外部上拉（典型 4.7kΩ 至 3.3V）；7 位地址 0x48。",
+      "heading": "I2C 总线",
+      "id": "sensor-i2c",
+      "line": 37,
+      "model": "I2C-TEMP",
+      "page": 2,
+      "params": {
+        "PULLUP": "4.7k",
+        "PULLUP_V": "3.3V"
+      },
+      "pins": [
+        "SDA",
+        "SCL"
+      ],
+      "power_pins": [],
+      "quote": "The I2C bus requires external pull-ups (typically 4.7 kΩ to 3.3 V) and the device responds at 7-bit address 0x48.",
+      "quote_sha256": "ed153ae83579d6fdfd43771bb5e6ce8d17313f612a4dc7b38e0f79b9ad264cea",
+      "quote_verified": true,
+      "rule": "U3 的 SDA/SCL 必须与 U1 共总线，并通过上拉电阻接到 3.3V。",
+      "section": "§4",
+      "steps": [],
+      "tags": [
+        "i2c",
+        "pullup",
+        "address"
+      ],
+      "title": "U3 · I2C 总线"
+    }
+  ],
+  "checks": [
+    {
+      "citations": [
+        {
+          "card_id": "ldo-enable",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "使能控制",
+          "kind": "manual",
+          "page": 2,
+          "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+          "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+          "quote_verified": true,
+          "section": "§4"
+        }
+      ],
+      "code": "LDO_ENABLE_FLOATING",
+      "evidence": {
+        "components": [
+          "U2"
+        ],
+        "items": [
+          {
+            "component": "U2",
+            "floating": true,
+            "net": "~unnamed~p0_0",
+            "net_members": [
+              "U2.3"
+            ],
+            "pin": "U2.3",
+            "pin_name": "EN",
+            "pulled_low": false,
+            "vin_net": "5V",
+            "voltage": null
+          }
+        ],
+        "rule_params": [
+          {}
+        ]
+      },
+      "evidence_sha256": "4c8be31842118f2899a496ee6f918e1ae7e685891829ead6dd75f08296b4cb43",
+      "id": "ldo_enable",
+      "message": "U2.3（EN）悬空：网络 ~unnamed~p0_0（未命名/悬空） 只有 1 个引脚（手册要求使能脚不得悬空；常开应用应接高/接 VIN）",
+      "status": "FAIL",
+      "title": "电源使能脚（EN/CE）"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "ldo-output-cap",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "输出电容",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+          "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+          "quote_verified": true,
+          "section": "§5"
+        }
+      ],
+      "code": "LDO_OUTPUT_CAP_MISSING",
+      "evidence": {
+        "items": [
+          {
+            "c_min_uF": 1.0,
+            "caps": [],
+            "component": "U2",
+            "gnd_nets": [
+              "GND"
+            ],
+            "message": "U2.VOUT（3V3–GND）未发现 ≥1µF 输出电容（找到：无）",
+            "pin": "U2.4",
+            "pin_name": "VOUT",
+            "status": "FAIL",
+            "vout_net": "3V3"
+          }
+        ],
+        "rule_params": [
+          {
+            "C_MIN": "1uF"
+          }
+        ]
+      },
+      "evidence_sha256": "65b366fd873973957ee897e661b018d52f3afa1bebaedc828b12791e456e2f7a",
+      "id": "ldo_output_cap",
+      "message": "U2.VOUT（3V3–GND）未发现 ≥1µF 输出电容（找到：无）",
+      "status": "FAIL",
+      "title": "LDO 输出电容"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-decouple",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "电源去耦",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+          "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+          "quote_verified": true,
+          "section": "§4.1"
+        }
+      ],
+      "code": "MCU_DECOUPLING_MISSING",
+      "evidence": {
+        "items": [
+          {
+            "caps": [],
+            "component": "U1",
+            "gnd_nets": [
+              "GND"
+            ],
+            "message": "U1（3V3–GND）未发现 0.1µF 去耦电容（找到：无）",
+            "net": "3V3",
+            "pins": [
+              "U1.1"
+            ],
+            "status": "FAIL",
+            "target_uF": 0.1
+          }
+        ],
+        "rule_params": [
+          {
+            "C": "100nF"
+          }
+        ]
+      },
+      "evidence_sha256": "6503eefb23a2077e9b360132ccdfc0172e2336604af90a9370004d00ed0276c2",
+      "id": "mcu_decoupling",
+      "message": "U1（3V3–GND）未发现 0.1µF 去耦电容（找到：无）",
+      "status": "FAIL",
+      "title": "芯片电源去耦"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-i2c-pullup",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "I2C 接口",
+          "kind": "manual",
+          "page": 3,
+          "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+          "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+          "quote_verified": true,
+          "section": "§7.2"
+        },
+        {
+          "card_id": "sensor-i2c",
+          "doc": "sensor-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+          "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+          "heading": "I2C 总线",
+          "kind": "manual",
+          "page": 2,
+          "quote": "The I2C bus requires external pull-ups (typically 4.7 kΩ to 3.3 V) and the device responds at 7-bit address 0x48.",
+          "quote_sha256": "ed153ae83579d6fdfd43771bb5e6ce8d17313f612a4dc7b38e0f79b9ad264cea",
+          "quote_verified": true,
+          "section": "§4"
+        }
+      ],
+      "code": "I2C_PULLUP_MISSING",
+      "evidence": {
+        "missing_pins": [],
+        "nets": {
+          "I2C_SCL": {
+            "i2c_pins": [
+              {
+                "component": "U1",
+                "pin": "U1.4",
+                "pin_name": "SCL"
+              },
+              {
+                "component": "U3",
+                "pin": "U3.4",
+                "pin_name": "SCL"
+              }
+            ],
+            "i2c_tolerances": [
+              {
+                "component": "U1",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U1.4",
+                "pin_name": "SCL",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              },
+              {
+                "component": "U3",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U3.4",
+                "pin_name": "SCL",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              }
+            ],
+            "members": [
+              "U1.4",
+              "U3.4"
+            ],
+            "net": "I2C_SCL",
+            "pins": [
+              "U1.4",
+              "U3.4"
+            ],
+            "resistors": [],
+            "wrong_rail": []
+          },
+          "I2C_SDA": {
+            "i2c_pins": [
+              {
+                "component": "U1",
+                "pin": "U1.3",
+                "pin_name": "SDA"
+              },
+              {
+                "component": "U3",
+                "pin": "U3.3",
+                "pin_name": "SDA"
+              }
+            ],
+            "i2c_tolerances": [
+              {
+                "component": "U1",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U1.3",
+                "pin_name": "SDA",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              },
+              {
+                "component": "U3",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U3.3",
+                "pin_name": "SDA",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              }
+            ],
+            "members": [
+              "U1.3",
+              "U3.3"
+            ],
+            "net": "I2C_SDA",
+            "pins": [
+              "U1.3",
+              "U3.3"
+            ],
+            "resistors": [],
+            "wrong_rail": []
+          }
+        },
+        "rule_params": {
+          "PULLUP": "4.7k",
+          "PULLUP_V": "3.3V"
+        },
+        "supply_net": "3V3",
+        "supply_voltage": 3.3
+      },
+      "evidence_sha256": "a453ce9823c2808fb10264c82051b56638952f4f385fe979898b253b8b9b697d",
+      "id": "i2c_pullup",
+      "message": "I2C_SCL 缺少到 3V3 的上拉电阻（成员：U1.4, U3.4）；I2C_SDA 缺少到 3V3 的上拉电阻（成员：U1.3, U3.3）",
+      "status": "FAIL",
+      "title": "I2C 总线上拉"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-io-voltage",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "绝对最大额定值",
+          "kind": "manual",
+          "page": 2,
+          "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+          "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+          "quote_verified": true,
+          "section": "§5.1"
+        }
+      ],
+      "code": "MCU_IO_OVER_VOLTAGE",
+      "evidence": {
+        "checked": [
+          {
+            "basis": "rail/pinout",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "5V",
+            "pin": "U1.5",
+            "pin_name": "KEY",
+            "voltage": 5.0
+          },
+          {
+            "basis": "resistor-to-rail",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "NRST",
+            "pin": "U1.8",
+            "pin_name": "NRST",
+            "voltage": 3.3
+          }
+        ],
+        "items": [
+          {
+            "checked": [
+              {
+                "basis": "rail/pinout",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "5V",
+                "pin": "U1.5",
+                "pin_name": "KEY",
+                "voltage": 5.0
+              },
+              {
+                "basis": "resistor-to-rail",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "NRST",
+                "pin": "U1.8",
+                "pin_name": "NRST",
+                "voltage": 3.3
+              }
+            ],
+            "component": "U1",
+            "ft_max_v": 3.6,
+            "ft_pins": [],
+            "power_pins": [
+              "GND",
+              "VDD"
+            ],
+            "tolerated": [],
+            "unknown": [
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "I2C_SDA",
+                "pin": "U1.3",
+                "pin_name": "SDA",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "I2C_SCL",
+                "pin": "U1.4",
+                "pin_name": "SCL",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "LED_MCU",
+                "pin": "U1.6",
+                "pin_name": "LED",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "INT",
+                "pin": "U1.7",
+                "pin_name": "INT",
+                "voltage": null
+              }
+            ],
+            "vio_max_v": 3.6,
+            "violations": [
+              {
+                "basis": "rail/pinout",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "5V",
+                "pin": "U1.5",
+                "pin_name": "KEY",
+                "voltage": 5.0
+              }
+            ]
+          }
+        ],
+        "tolerated": [],
+        "unknown": [
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "I2C_SDA",
+            "pin": "U1.3",
+            "pin_name": "SDA",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "I2C_SCL",
+            "pin": "U1.4",
+            "pin_name": "SCL",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "LED_MCU",
+            "pin": "U1.6",
+            "pin_name": "LED",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "INT",
+            "pin": "U1.7",
+            "pin_name": "INT",
+            "voltage": null
+          }
+        ],
+        "violations": [
+          {
+            "basis": "rail/pinout",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "5V",
+            "pin": "U1.5",
+            "pin_name": "KEY",
+            "voltage": 5.0
+          }
+        ]
+      },
+      "evidence_sha256": "75a40ce0495a15349e8e8cda834658d3681088bb18e7be921e043415af0aa7c3",
+      "id": "mcu_io_voltage",
+      "message": "U1.5（KEY）接在 5V（5.0V，依据 rail/pinout），超过 U1 IO 电压上限 3.6V",
+      "status": "FAIL",
+      "title": "IO 电压域"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "sensor-vdd-limit",
+          "doc": "sensor-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+          "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+          "heading": "绝对最大额定值",
+          "kind": "manual",
+          "page": 2,
+          "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+          "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+          "quote_verified": true,
+          "section": "§3"
+        }
+      ],
+      "code": "SENSOR_VDD_OVER_VOLTAGE",
+      "evidence": {
+        "items": [
+          {
+            "component": "U3",
+            "message": "U3.1（VDD）接 3V3（3.3V）≤ 3.6V",
+            "net": "3V3",
+            "pin": "U3.1",
+            "pin_name": "VDD",
+            "status": "PASS",
+            "vdd_max_v": 3.6,
+            "voltage": 3.3
+          }
+        ],
+        "rule_params": [
+          {
+            "VDD_MAX": "3.6V"
+          }
+        ]
+      },
+      "evidence_sha256": "48800a44b3d7b390b19e89dd5c6b812bcfed88cd23344855d90a9910187608d9",
+      "id": "sensor_vdd_limit",
+      "message": "U3.1（VDD）接 3V3（3.3V）≤ 3.6V",
+      "status": "PASS",
+      "title": "电源引脚耐压（绝对最大/推荐上限）"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-reset-gap",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "复位",
+          "kind": "manual",
+          "page": 3,
+          "quote": "The NRST pin has an internal pull-up; external filter component values are application specific and are not specified in this summary.",
+          "quote_sha256": "2574330689d04737f5b9fba8661e9bad54f95cf005539a53072196d25496aee4",
+          "quote_verified": true,
+          "section": "§8"
+        }
+      ],
+      "code": "MCU_RESET_FILTER_UNVERIFIED",
+      "evidence": {
+        "component": "U1",
+        "manual_coverage": "not covered",
+        "net": "NRST",
+        "pin": "U1.8",
+        "pin_name": "NRST",
+        "rule_params": {}
+      },
+      "evidence_sha256": "a574740d8e73d9093c71b1cf12f5b9ac4004533fc5442afab339385cbbdf4fc6",
+      "id": "mcu_reset_filter",
+      "message": "手册未覆盖：NRST 内部已有上拉；外部滤波元件取值取决于应用，本摘要未给出。",
+      "status": "INCONCLUSIVE",
+      "title": "复位/未覆盖项"
+    }
+  ],
+  "discrepancies": [
+    {
+      "citations": [
+        {
+          "card_id": "ldo-enable",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "使能控制",
+          "kind": "manual",
+          "page": 2,
+          "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+          "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+          "quote_verified": true,
+          "section": "§4"
+        }
+      ],
+      "code": "LDO_ENABLE_FLOATING",
+      "evidence": {
+        "components": [
+          "U2"
+        ],
+        "items": [
+          {
+            "component": "U2",
+            "floating": true,
+            "net": "~unnamed~p0_0",
+            "net_members": [
+              "U2.3"
+            ],
+            "pin": "U2.3",
+            "pin_name": "EN",
+            "pulled_low": false,
+            "vin_net": "5V",
+            "voltage": null
+          }
+        ],
+        "rule_params": [
+          {}
+        ]
+      },
+      "evidence_sha256": "4c8be31842118f2899a496ee6f918e1ae7e685891829ead6dd75f08296b4cb43",
+      "id": "ldo_enable",
+      "message": "U2.3（EN）悬空：网络 ~unnamed~p0_0（未命名/悬空） 只有 1 个引脚（手册要求使能脚不得悬空；常开应用应接高/接 VIN）",
+      "status": "FAIL",
+      "title": "电源使能脚（EN/CE）"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "ldo-output-cap",
+          "doc": "ldo-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+          "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+          "heading": "输出电容",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+          "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+          "quote_verified": true,
+          "section": "§5"
+        }
+      ],
+      "code": "LDO_OUTPUT_CAP_MISSING",
+      "evidence": {
+        "items": [
+          {
+            "c_min_uF": 1.0,
+            "caps": [],
+            "component": "U2",
+            "gnd_nets": [
+              "GND"
+            ],
+            "message": "U2.VOUT（3V3–GND）未发现 ≥1µF 输出电容（找到：无）",
+            "pin": "U2.4",
+            "pin_name": "VOUT",
+            "status": "FAIL",
+            "vout_net": "3V3"
+          }
+        ],
+        "rule_params": [
+          {
+            "C_MIN": "1uF"
+          }
+        ]
+      },
+      "evidence_sha256": "65b366fd873973957ee897e661b018d52f3afa1bebaedc828b12791e456e2f7a",
+      "id": "ldo_output_cap",
+      "message": "U2.VOUT（3V3–GND）未发现 ≥1µF 输出电容（找到：无）",
+      "status": "FAIL",
+      "title": "LDO 输出电容"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-decouple",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "电源去耦",
+          "kind": "manual",
+          "page": 2,
+          "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+          "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+          "quote_verified": true,
+          "section": "§4.1"
+        }
+      ],
+      "code": "MCU_DECOUPLING_MISSING",
+      "evidence": {
+        "items": [
+          {
+            "caps": [],
+            "component": "U1",
+            "gnd_nets": [
+              "GND"
+            ],
+            "message": "U1（3V3–GND）未发现 0.1µF 去耦电容（找到：无）",
+            "net": "3V3",
+            "pins": [
+              "U1.1"
+            ],
+            "status": "FAIL",
+            "target_uF": 0.1
+          }
+        ],
+        "rule_params": [
+          {
+            "C": "100nF"
+          }
+        ]
+      },
+      "evidence_sha256": "6503eefb23a2077e9b360132ccdfc0172e2336604af90a9370004d00ed0276c2",
+      "id": "mcu_decoupling",
+      "message": "U1（3V3–GND）未发现 0.1µF 去耦电容（找到：无）",
+      "status": "FAIL",
+      "title": "芯片电源去耦"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-i2c-pullup",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "I2C 接口",
+          "kind": "manual",
+          "page": 3,
+          "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+          "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+          "quote_verified": true,
+          "section": "§7.2"
+        },
+        {
+          "card_id": "sensor-i2c",
+          "doc": "sensor-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+          "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+          "heading": "I2C 总线",
+          "kind": "manual",
+          "page": 2,
+          "quote": "The I2C bus requires external pull-ups (typically 4.7 kΩ to 3.3 V) and the device responds at 7-bit address 0x48.",
+          "quote_sha256": "ed153ae83579d6fdfd43771bb5e6ce8d17313f612a4dc7b38e0f79b9ad264cea",
+          "quote_verified": true,
+          "section": "§4"
+        }
+      ],
+      "code": "I2C_PULLUP_MISSING",
+      "evidence": {
+        "missing_pins": [],
+        "nets": {
+          "I2C_SCL": {
+            "i2c_pins": [
+              {
+                "component": "U1",
+                "pin": "U1.4",
+                "pin_name": "SCL"
+              },
+              {
+                "component": "U3",
+                "pin": "U3.4",
+                "pin_name": "SCL"
+              }
+            ],
+            "i2c_tolerances": [
+              {
+                "component": "U1",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U1.4",
+                "pin_name": "SCL",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              },
+              {
+                "component": "U3",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U3.4",
+                "pin_name": "SCL",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              }
+            ],
+            "members": [
+              "U1.4",
+              "U3.4"
+            ],
+            "net": "I2C_SCL",
+            "pins": [
+              "U1.4",
+              "U3.4"
+            ],
+            "resistors": [],
+            "wrong_rail": []
+          },
+          "I2C_SDA": {
+            "i2c_pins": [
+              {
+                "component": "U1",
+                "pin": "U1.3",
+                "pin_name": "SDA"
+              },
+              {
+                "component": "U3",
+                "pin": "U3.3",
+                "pin_name": "SDA"
+              }
+            ],
+            "i2c_tolerances": [
+              {
+                "component": "U1",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U1.3",
+                "pin_name": "SDA",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              },
+              {
+                "component": "U3",
+                "ft": false,
+                "ft_max_v": 3.3,
+                "pin": "U3.3",
+                "pin_name": "SDA",
+                "supply_net": "3V3",
+                "supply_v": 3.3
+              }
+            ],
+            "members": [
+              "U1.3",
+              "U3.3"
+            ],
+            "net": "I2C_SDA",
+            "pins": [
+              "U1.3",
+              "U3.3"
+            ],
+            "resistors": [],
+            "wrong_rail": []
+          }
+        },
+        "rule_params": {
+          "PULLUP": "4.7k",
+          "PULLUP_V": "3.3V"
+        },
+        "supply_net": "3V3",
+        "supply_voltage": 3.3
+      },
+      "evidence_sha256": "a453ce9823c2808fb10264c82051b56638952f4f385fe979898b253b8b9b697d",
+      "id": "i2c_pullup",
+      "message": "I2C_SCL 缺少到 3V3 的上拉电阻（成员：U1.4, U3.4）；I2C_SDA 缺少到 3V3 的上拉电阻（成员：U1.3, U3.3）",
+      "status": "FAIL",
+      "title": "I2C 总线上拉"
+    },
+    {
+      "citations": [
+        {
+          "card_id": "mcu-io-voltage",
+          "doc": "mcu-datasheet",
+          "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+          "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+          "heading": "绝对最大额定值",
+          "kind": "manual",
+          "page": 2,
+          "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+          "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+          "quote_verified": true,
+          "section": "§5.1"
+        }
+      ],
+      "code": "MCU_IO_OVER_VOLTAGE",
+      "evidence": {
+        "checked": [
+          {
+            "basis": "rail/pinout",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "5V",
+            "pin": "U1.5",
+            "pin_name": "KEY",
+            "voltage": 5.0
+          },
+          {
+            "basis": "resistor-to-rail",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "NRST",
+            "pin": "U1.8",
+            "pin_name": "NRST",
+            "voltage": 3.3
+          }
+        ],
+        "items": [
+          {
+            "checked": [
+              {
+                "basis": "rail/pinout",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "5V",
+                "pin": "U1.5",
+                "pin_name": "KEY",
+                "voltage": 5.0
+              },
+              {
+                "basis": "resistor-to-rail",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "NRST",
+                "pin": "U1.8",
+                "pin_name": "NRST",
+                "voltage": 3.3
+              }
+            ],
+            "component": "U1",
+            "ft_max_v": 3.6,
+            "ft_pins": [],
+            "power_pins": [
+              "GND",
+              "VDD"
+            ],
+            "tolerated": [],
+            "unknown": [
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "I2C_SDA",
+                "pin": "U1.3",
+                "pin_name": "SDA",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "I2C_SCL",
+                "pin": "U1.4",
+                "pin_name": "SCL",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "LED_MCU",
+                "pin": "U1.6",
+                "pin_name": "LED",
+                "voltage": null
+              },
+              {
+                "basis": null,
+                "component": "U1",
+                "ft": false,
+                "net": "INT",
+                "pin": "U1.7",
+                "pin_name": "INT",
+                "voltage": null
+              }
+            ],
+            "vio_max_v": 3.6,
+            "violations": [
+              {
+                "basis": "rail/pinout",
+                "component": "U1",
+                "ft": false,
+                "limit_v": 3.6,
+                "net": "5V",
+                "pin": "U1.5",
+                "pin_name": "KEY",
+                "voltage": 5.0
+              }
+            ]
+          }
+        ],
+        "tolerated": [],
+        "unknown": [
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "I2C_SDA",
+            "pin": "U1.3",
+            "pin_name": "SDA",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "I2C_SCL",
+            "pin": "U1.4",
+            "pin_name": "SCL",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "LED_MCU",
+            "pin": "U1.6",
+            "pin_name": "LED",
+            "voltage": null
+          },
+          {
+            "basis": null,
+            "component": "U1",
+            "ft": false,
+            "net": "INT",
+            "pin": "U1.7",
+            "pin_name": "INT",
+            "voltage": null
+          }
+        ],
+        "violations": [
+          {
+            "basis": "rail/pinout",
+            "component": "U1",
+            "ft": false,
+            "limit_v": 3.6,
+            "net": "5V",
+            "pin": "U1.5",
+            "pin_name": "KEY",
+            "voltage": 5.0
+          }
+        ]
+      },
+      "evidence_sha256": "75a40ce0495a15349e8e8cda834658d3681088bb18e7be921e043415af0aa7c3",
+      "id": "mcu_io_voltage",
+      "message": "U1.5（KEY）接在 5V（5.0V，依据 rail/pinout），超过 U1 IO 电压上限 3.6V",
+      "status": "FAIL",
+      "title": "IO 电压域"
+    }
+  ],
+  "docs": [
+    {
+      "cards": [
+        "user-functions",
+        "user-power-up",
+        "user-led-resistor"
+      ],
+      "component": "BOARD",
+      "description": "自编的需求与用户手册摘要，用于生成板级用户/维修手册。",
+      "id": "board-user-manual",
+      "model": "HANDBOOK-BOARD-V1",
+      "path": "fixtures/handbook_board/manuals/board_user_manual.md",
+      "sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+      "title": "温控节点板用户手册/需求摘要（自编）",
+      "type": "board"
+    },
+    {
+      "cards": [
+        "ldo-pinout",
+        "ldo-enable",
+        "ldo-output-cap"
+      ],
+      "component": "U2",
+      "description": "参赛作品自编摘要，仅用于演示“手册→知识卡→板级手册/技能”链路，不是厂商原文。",
+      "id": "ldo-datasheet",
+      "model": "LDO-33",
+      "path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+      "sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+      "title": "LDO-33 低压差线性稳压器数据手册（自编摘要）",
+      "type": "ldo"
+    },
+    {
+      "cards": [
+        "mcu-pinout",
+        "mcu-decouple",
+        "mcu-io-voltage",
+        "mcu-i2c-pullup",
+        "mcu-reset-gap"
+      ],
+      "component": "U1",
+      "description": "参赛作品自编摘要，仅用于演示“手册→知识卡→板级手册/技能”链路，不是厂商原文。",
+      "id": "mcu-datasheet",
+      "model": "XM32F103",
+      "path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+      "sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+      "title": "XM32F103 微控制器数据手册（自编摘要）",
+      "type": "mcu"
+    },
+    {
+      "cards": [
+        "sensor-pinout",
+        "sensor-vdd-limit",
+        "sensor-i2c"
+      ],
+      "component": "U3",
+      "description": "参赛作品自编摘要，仅用于演示“手册→知识卡→板级手册/技能”链路，不是厂商原文。",
+      "id": "sensor-datasheet",
+      "model": "I2C-TEMP",
+      "path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+      "sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+      "title": "I2C-TEMP 数字温度传感器数据手册（自编摘要）",
+      "type": "sensor"
+    }
+  ],
+  "evidence_hash": "ba08b3c3a4ecaf182eac479943f77388897d6a35b1f414a69c39f133ac5013d7",
+  "fault_tree": [
+    {
+      "id": "no_3v3",
+      "required": [
+        "ldo-enable",
+        "ldo-pinout"
+      ],
+      "status": "suspect",
+      "suspects": [
+        {
+          "card_id": "ldo-enable",
+          "cause": "LDO 使能脚悬空/未拉高（使能无效）",
+          "check": "ldo_enable",
+          "citation": {
+            "card_id": "ldo-enable",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "使能控制",
+            "kind": "manual",
+            "page": 2,
+            "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+            "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+            "quote_verified": true,
+            "section": "§4"
+          },
+          "code": "LDO_ENABLE_FLOATING",
+          "status": "suspect"
+        },
+        {
+          "card_id": "ldo-output-cap",
+          "cause": "LDO 输出电容缺失或不足",
+          "check": "ldo_output_cap",
+          "citation": {
+            "card_id": "ldo-output-cap",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "输出电容",
+            "kind": "manual",
+            "page": 2,
+            "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+            "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+            "quote_verified": true,
+            "section": "§5"
+          },
+          "code": "LDO_OUTPUT_CAP_MISSING",
+          "status": "suspect"
+        },
+        {
+          "card_id": "mcu-decouple",
+          "cause": "3V3 去耦电容缺失/不足",
+          "check": "mcu_decoupling",
+          "citation": {
+            "card_id": "mcu-decouple",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "电源去耦",
+            "kind": "manual",
+            "page": 2,
+            "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+            "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+            "quote_verified": true,
+            "section": "§4.1"
+          },
+          "code": "MCU_DECOUPLING_MISSING",
+          "status": "suspect"
+        },
+        {
+          "card_id": "ldo-pinout",
+          "cause": "输入电源未到达 LDO VIN",
+          "check": null,
+          "citation": {
+            "card_id": "ldo-pinout",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "引脚与典型应用",
+            "kind": "manual",
+            "page": 1,
+            "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+            "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+            "quote_verified": true,
+            "section": "§2"
+          },
+          "code": null,
+          "status": "idle"
+        }
+      ],
+      "symptom": "上电后 3V3 无输出 / 整板不工作",
+      "tests": [
+        {
+          "citation": {
+            "card_id": "ldo-enable",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "使能控制",
+            "kind": "manual",
+            "page": 2,
+            "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+            "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+            "quote_verified": true,
+            "section": "§4"
+          },
+          "expected": "高电平（≈VIN）/ 导通",
+          "step": "上电测 LDO 使能脚对 GND 电压；断电测使能脚与 VIN 是否连通"
+        },
+        {
+          "citation": {
+            "card_id": "ldo-pinout",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "引脚与典型应用",
+            "kind": "manual",
+            "page": 1,
+            "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+            "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+            "quote_verified": true,
+            "section": "§2"
+          },
+          "expected": "VIN=5V，VOUT≈3.3V",
+          "step": "上电测 LDO.VIN 对 GND 应为输入电压；VOUT 对 GND 应为 3.3V"
+        },
+        {
+          "citation": {
+            "card_id": "ldo-output-cap",
+            "doc": "ldo-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+            "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+            "heading": "输出电容",
+            "kind": "manual",
+            "page": 2,
+            "quote": "A low-ESR output capacitor of at least 1 µF is required between VOUT and GND for stability.",
+            "quote_sha256": "5644fcc1656a35331468c8341dad87dad7cc957adcbbb08648202e91288f309f",
+            "quote_verified": true,
+            "section": "§5"
+          },
+          "expected": "满足手册要求（ME6211 典型应用 CL=1uF）",
+          "step": "断电测 LDO.VOUT–GND 之间的输出电容"
+        },
+        {
+          "citation": {
+            "card_id": "mcu-decouple",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "电源去耦",
+            "kind": "manual",
+            "page": 2,
+            "quote": "A 100 nF ceramic decoupling capacitor must be placed close to every VDD pin of U1.",
+            "quote_sha256": "36cb2d29b9fd1248dd3f389044d1f3380866fcf728bd11e26987e17921745193",
+            "quote_verified": true,
+            "section": "§4.1"
+          },
+          "expected": "0.1µF 级去耦电容",
+          "step": "检查芯片 VDD 与 GND 之间是否就近放置去耦电容"
+        }
+      ],
+      "triggered_by": [
+        "LDO_ENABLE_FLOATING",
+        "LDO_OUTPUT_CAP_MISSING",
+        "MCU_DECOUPLING_MISSING"
+      ]
+    },
+    {
+      "id": "i2c_fail",
+      "required": [
+        "mcu-i2c-pullup"
+      ],
+      "status": "suspect",
+      "suspects": [
+        {
+          "card_id": "mcu-i2c-pullup",
+          "cause": "I2C_SDA / I2C_SCL 缺少到供电轨的上拉电阻",
+          "check": "i2c_pullup",
+          "citation": {
+            "card_id": "mcu-i2c-pullup",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "I2C 接口",
+            "kind": "manual",
+            "page": 3,
+            "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+            "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+            "quote_verified": true,
+            "section": "§7.2"
+          },
+          "code": "I2C_PULLUP_MISSING",
+          "status": "suspect"
+        },
+        {
+          "card_id": "sensor-vdd-limit",
+          "cause": "从设备 VDD 供电异常或超压",
+          "check": "sensor_vdd_limit",
+          "citation": {
+            "card_id": "sensor-vdd-limit",
+            "doc": "sensor-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+            "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+            "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+            "quote_verified": true,
+            "section": "§3"
+          },
+          "code": "SENSOR_VDD_OVER_VOLTAGE",
+          "status": "idle"
+        },
+        {
+          "card_id": "mcu-io-voltage",
+          "cause": "GPIO 被 5V 直连（过压/电平不兼容）",
+          "check": "mcu_io_voltage",
+          "citation": {
+            "card_id": "mcu-io-voltage",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+            "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+            "quote_verified": true,
+            "section": "§5.1"
+          },
+          "code": "MCU_IO_OVER_VOLTAGE",
+          "status": "suspect"
+        }
+      ],
+      "symptom": "I2C 扫描不到从设备 / 通信失败",
+      "tests": [
+        {
+          "citation": {
+            "card_id": "mcu-i2c-pullup",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "I2C 接口",
+            "kind": "manual",
+            "page": 3,
+            "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+            "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+            "quote_verified": true,
+            "section": "§7.2"
+          },
+          "expected": "手册推荐值（典型 4.7kΩ）",
+          "step": "断电测 SDA/SCL 到供电轨的上拉电阻"
+        },
+        {
+          "citation": {
+            "card_id": "sensor-i2c",
+            "doc": "sensor-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+            "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+            "heading": "I2C 总线",
+            "kind": "manual",
+            "page": 2,
+            "quote": "The I2C bus requires external pull-ups (typically 4.7 kΩ to 3.3 V) and the device responds at 7-bit address 0x48.",
+            "quote_sha256": "ed153ae83579d6fdfd43771bb5e6ce8d17313f612a4dc7b38e0f79b9ad264cea",
+            "quote_verified": true,
+            "section": "§4"
+          },
+          "expected": "约为上拉供电电压",
+          "step": "上电测 SDA/SCL 空载对 GND 电压"
+        },
+        {
+          "citation": {
+            "card_id": "sensor-vdd-limit",
+            "doc": "sensor-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+            "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+            "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+            "quote_verified": true,
+            "section": "§3"
+          },
+          "expected": "手册推荐电压（≤3.6V）",
+          "step": "上电测从设备 VDD 对 GND"
+        }
+      ],
+      "triggered_by": [
+        "I2C_PULLUP_MISSING",
+        "MCU_IO_OVER_VOLTAGE"
+      ]
+    },
+    {
+      "id": "mcu_io_overvoltage",
+      "required": [
+        "mcu-io-voltage"
+      ],
+      "status": "suspect",
+      "suspects": [
+        {
+          "card_id": "mcu-io-voltage",
+          "cause": "非 FT 的 GPIO 直连 5V 网络",
+          "check": "mcu_io_voltage",
+          "citation": {
+            "card_id": "mcu-io-voltage",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+            "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+            "quote_verified": true,
+            "section": "§5.1"
+          },
+          "code": "MCU_IO_OVER_VOLTAGE",
+          "status": "suspect"
+        },
+        {
+          "card_id": "sensor-vdd-limit",
+          "cause": "器件 VDD 接到超出耐压的电源",
+          "check": "sensor_vdd_limit",
+          "citation": {
+            "card_id": "sensor-vdd-limit",
+            "doc": "sensor-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+            "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+            "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+            "quote_verified": true,
+            "section": "§3"
+          },
+          "code": "SENSOR_VDD_OVER_VOLTAGE",
+          "status": "idle"
+        }
+      ],
+      "symptom": "GPIO/按键异常或器件发热（5V 串入 3.3V 域）",
+      "tests": [
+        {
+          "citation": {
+            "card_id": "mcu-io-voltage",
+            "doc": "mcu-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+            "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+            "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+            "quote_verified": true,
+            "section": "§5.1"
+          },
+          "expected": "≤IO 上限；FT 引脚按手册",
+          "step": "逐脚核对 IO 网络电压与手册 IO 电平/耐压（FT 引脚才可耐受 5V）"
+        },
+        {
+          "citation": {
+            "card_id": "sensor-vdd-limit",
+            "doc": "sensor-datasheet",
+            "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+            "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+            "heading": "绝对最大额定值",
+            "kind": "manual",
+            "page": 2,
+            "quote": "VDD absolute maximum is 3.6 V; the device is not 5 V tolerant.",
+            "quote_sha256": "a9ba46d1478472f9f02910c1ebf75b4d4d6a853174ee704b91f0830e845f0c1b",
+            "quote_verified": true,
+            "section": "§3"
+          },
+          "expected": "手册推荐电压",
+          "step": "上电测器件 VDD 对 GND"
+        }
+      ],
+      "triggered_by": [
+        "MCU_IO_OVER_VOLTAGE"
+      ]
+    }
+  ],
+  "format": "agentlens-handbook-v1",
+  "manual_gaps": [
+    {
+      "card_id": "user-led-resistor",
+      "citation": {
+        "card_id": "user-led-resistor",
+        "doc": "board-user-manual",
+        "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+        "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+        "heading": "已知边界",
+        "kind": "manual",
+        "page": 2,
+        "quote": "The LED series resistor value depends on the LED forward voltage and is not specified in this summary.",
+        "quote_sha256": "f5e7a2895bc63357b286f2ed79f2d957b9c51fb07292f7aec8d150b51c113f36",
+        "quote_verified": true,
+        "section": "§3"
+      },
+      "component": "BOARD",
+      "fact": "LED 串联限流电阻取决于具体 LED 的正向压降，本摘要未给出。",
+      "rule": "手册未覆盖 LED 限流电阻取值，需按实际 LED 规格人工确认。",
+      "status": "unverified",
+      "title": "BOARD · 已知边界"
+    },
+    {
+      "card_id": "mcu-reset-gap",
+      "citation": {
+        "card_id": "mcu-reset-gap",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "复位",
+        "kind": "manual",
+        "page": 3,
+        "quote": "The NRST pin has an internal pull-up; external filter component values are application specific and are not specified in this summary.",
+        "quote_sha256": "2574330689d04737f5b9fba8661e9bad54f95cf005539a53072196d25496aee4",
+        "quote_verified": true,
+        "section": "§8"
+      },
+      "component": "U1",
+      "fact": "NRST 内部已有上拉；外部滤波元件取值取决于应用，本摘要未给出。",
+      "rule": "手册未覆盖外部 RC 取值，待人工确认；不得据此自动判定复位电路合格或不合格。",
+      "status": "unverified",
+      "title": "U1 · 复位"
+    }
+  ],
+  "measurements": [
+    {
+      "citation": {
+        "card_id": "ldo-pinout",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "引脚与典型应用",
+        "kind": "manual",
+        "page": 1,
+        "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+        "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+        "quote_verified": true,
+        "section": "§2"
+      },
+      "expected": "5.0 V ±5%（4.75–5.25 V）",
+      "id": "rail_5v0",
+      "label": "5V 电源轨对 GND 电压",
+      "linked_check": null,
+      "note": "断电时用万用表二极管档测对地阻值，确认无明显短路后再上电。",
+      "probe": {
+        "members": [
+          "U1.5",
+          "U2.1"
+        ],
+        "net": "5V"
+      },
+      "status": "ok"
+    },
+    {
+      "citation": {
+        "card_id": "ldo-pinout",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "引脚与典型应用",
+        "kind": "manual",
+        "page": 1,
+        "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+        "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+        "quote_verified": true,
+        "section": "§2"
+      },
+      "expected": "3.3 V ±2%（3.23–3.37 V）",
+      "id": "rail_3v3",
+      "label": "3V3 电源轨对 GND 电压",
+      "linked_check": "ldo_output_cap",
+      "note": "断电时用万用表二极管档测对地阻值，确认无明显短路后再上电。",
+      "probe": {
+        "members": [
+          "R3.2",
+          "R4.2",
+          "U1.1",
+          "U2.4",
+          "U3.1"
+        ],
+        "net": "3V3"
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "ldo-pinout",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "引脚与典型应用",
+        "kind": "manual",
+        "page": 1,
+        "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+        "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+        "quote_verified": true,
+        "section": "§2"
+      },
+      "expected": "0 V（参考地）",
+      "id": "rail_gnd",
+      "label": "GND 电源轨对 GND 电压",
+      "linked_check": null,
+      "note": "断电时用万用表二极管档测对地阻值，确认无明显短路后再上电。",
+      "probe": {
+        "members": [
+          "LED1.2",
+          "SW1.2",
+          "U1.2",
+          "U2.2",
+          "U3.2"
+        ],
+        "net": "GND"
+      },
+      "status": "ok"
+    },
+    {
+      "citation": {
+        "card_id": "ldo-enable",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "使能控制",
+        "kind": "manual",
+        "page": 2,
+        "quote": "EN is an active-high enable input and must not be left floating; tie EN to VIN for always-on operation.",
+        "quote_sha256": "4959d41e4b68d9f8648f482ba80967918df1d00031f1f4065bf0c10ce82893cb",
+        "quote_verified": true,
+        "section": "§4"
+      },
+      "expected": "高电平（≈5V，等于 VIN；不得悬空）",
+      "id": "u2_en",
+      "label": "U2.EN 使能脚对 GND 电压",
+      "linked_check": "ldo_enable",
+      "note": "U2.EN 不得悬空；常开应用应将 EN 接到 VIN（5V）。",
+      "probe": {
+        "net": "~unnamed~p0_0",
+        "net_members": [
+          "U2.3"
+        ],
+        "pin": "U2.3",
+        "pin_name": "EN",
+        "voltage": null
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "mcu-i2c-pullup",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "I2C 接口",
+        "kind": "manual",
+        "page": 3,
+        "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+        "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+        "quote_verified": true,
+        "section": "§7.2"
+      },
+      "expected": "空闲 ≈3.3 V（通过上拉电阻拉到逻辑高）",
+      "id": "i2c_sda",
+      "label": "I2C SDA（U1.SDA）空载对 GND 电压",
+      "linked_check": "i2c_pullup",
+      "note": "I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。",
+      "probe": {
+        "net": "I2C_SDA",
+        "net_members": [
+          "U1.3",
+          "U3.3"
+        ],
+        "pin": "U1.3",
+        "pin_name": "SDA",
+        "voltage": null
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "mcu-i2c-pullup",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "I2C 接口",
+        "kind": "manual",
+        "page": 3,
+        "quote": "SDA and SCL are open-drain and require external pull-up resistors (typically 4.7 kΩ) to the 3.3 V supply.",
+        "quote_sha256": "ba06e26c2e0734af9f42eae57f33b585ea45db1a0d5a5bca03faaafb32ab9da4",
+        "quote_verified": true,
+        "section": "§7.2"
+      },
+      "expected": "空闲 ≈3.3 V（通过上拉电阻拉到逻辑高）",
+      "id": "i2c_scl",
+      "label": "I2C SCL（U1.SCL）空载对 GND 电压",
+      "linked_check": "i2c_pullup",
+      "note": "I2C_SDA / I2C_SCL 必须通过 4.7kΩ 上拉电阻接到 3.3V（U1 的 VDD 域）。",
+      "probe": {
+        "net": "I2C_SCL",
+        "net_members": [
+          "U1.4",
+          "U3.4"
+        ],
+        "pin": "U1.4",
+        "pin_name": "SCL",
+        "voltage": null
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "mcu-pinout",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "引脚与供电",
+        "kind": "manual",
+        "page": 1,
+        "quote": "U1 is a 3.3 V microcontroller: VDD is the supply pin, GND is ground, and all remaining pins are 3.3 V I/O.",
+        "quote_sha256": "87ceb3ff90a91ab3fe926f6c9f74a9b192c8a0b0b28b20b5613214c46d75ab1d",
+        "quote_verified": true,
+        "section": "§1"
+      },
+      "expected": "3.3 V（手册推荐范围内）",
+      "id": "u1_vdd",
+      "label": "U1.VDD/VIO 对 GND 电压",
+      "linked_check": "mcu_decoupling",
+      "note": "U1.VDD（3V3 网络）与 GND 之间必须存在 100nF 去耦电容，否则去耦不合格。",
+      "probe": {
+        "net": "3V3",
+        "net_members": [
+          "R3.2",
+          "R4.2",
+          "U1.1",
+          "U2.4",
+          "U3.1"
+        ],
+        "pin": "U1.1",
+        "pin_name": "VDD",
+        "voltage": 3.3
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "sensor-pinout",
+        "doc": "sensor-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+        "doc_sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d",
+        "heading": "概述与引脚",
+        "kind": "manual",
+        "page": 1,
+        "quote": "VDD must be supplied from a 3.0 V to 3.6 V rail; SDA and SCL connect to the I2C bus; INT is an open-drain interrupt output that may be left unconnected.",
+        "quote_sha256": "84781db3228125def239cf1963ec59ba276a32af3b893db0f00fe7909c74332a",
+        "quote_verified": true,
+        "section": "§1"
+      },
+      "expected": "3.3 V（手册推荐范围内）",
+      "id": "u3_vdd",
+      "label": "U3.VDD/VIO 对 GND 电压",
+      "linked_check": "sensor_vdd_limit",
+      "note": "U3 电源引脚（手册 pinout）",
+      "probe": {
+        "net": "3V3",
+        "net_members": [
+          "R3.2",
+          "R4.2",
+          "U1.1",
+          "U2.4",
+          "U3.1"
+        ],
+        "pin": "U3.1",
+        "pin_name": "VDD",
+        "voltage": 3.3
+      },
+      "status": "ok"
+    },
+    {
+      "citation": {
+        "card_id": "mcu-io-voltage",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "绝对最大额定值",
+        "kind": "manual",
+        "page": 2,
+        "quote": "All GPIO pins are 3.3 V only; absolute maximum pin voltage is VDD + 0.3 V.",
+        "quote_sha256": "b845e4f7f2c9bdf6951a426309e4fcc49d4f02742fea1b88106c88dd21b9a367",
+        "quote_verified": true,
+        "section": "§5.1"
+      },
+      "expected": "松开约为上拉电压，按下 0 V；不得超过手册 IO 上限",
+      "id": "u1_key",
+      "label": "U1.KEY 对 GND 电压",
+      "linked_check": "mcu_io_voltage",
+      "note": "U1 的 IO 引脚不得直连 5V 网络；5V 信号必须经过电平转换后再接 GPIO。",
+      "probe": {
+        "net": "5V",
+        "net_members": [
+          "U1.5",
+          "U2.1"
+        ],
+        "pin": "U1.5",
+        "pin_name": "KEY",
+        "voltage": 5.0
+      },
+      "status": "suspect"
+    },
+    {
+      "citation": {
+        "card_id": "mcu-reset-gap",
+        "doc": "mcu-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "doc_sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be",
+        "heading": "复位",
+        "kind": "manual",
+        "page": 3,
+        "quote": "The NRST pin has an internal pull-up; external filter component values are application specific and are not specified in this summary.",
+        "quote_sha256": "2574330689d04737f5b9fba8661e9bad54f95cf005539a53072196d25496aee4",
+        "quote_verified": true,
+        "section": "§8"
+      },
+      "expected": "≈3.3 V（内部上拉；外部滤波取值待人工确认）",
+      "id": "u1_nrst",
+      "label": "U1.NRST 对 GND 电压",
+      "linked_check": "mcu_reset_filter",
+      "note": "NRST 内部已有上拉；外部滤波元件取值取决于应用，本摘要未给出。",
+      "probe": {
+        "net": "NRST",
+        "net_members": [
+          "R3.1",
+          "U1.8"
+        ],
+        "pin": "U1.8",
+        "pin_name": "NRST",
+        "voltage": null
+      },
+      "status": "unverified"
+    }
+  ],
+  "power": {
+    "rails": [
+      {
+        "members": [
+          "U1.5",
+          "U2.1"
+        ],
+        "net": "5V",
+        "voltage": 5.0
+      },
+      {
+        "members": [
+          "R3.2",
+          "R4.2",
+          "U1.1",
+          "U2.4",
+          "U3.1"
+        ],
+        "net": "3V3",
+        "voltage": 3.3
+      },
+      {
+        "members": [
+          "LED1.2",
+          "SW1.2",
+          "U1.2",
+          "U2.2",
+          "U3.2"
+        ],
+        "net": "GND",
+        "voltage": 0.0
+      }
+    ],
+    "tree": {
+      "citation": {
+        "card_id": "ldo-pinout",
+        "doc": "ldo-datasheet",
+        "doc_path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "doc_sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5",
+        "heading": "引脚与典型应用",
+        "kind": "manual",
+        "page": 1,
+        "quote": "VIN is the 4.5 V to 5.5 V input, VOUT is the regulated 3.3 V output, and GND is ground.",
+        "quote_sha256": "d0d91c2bdfe95f282558f467da470d89545aacbf92b9b841fa4fa3e37c838af6",
+        "quote_verified": true,
+        "section": "§2"
+      },
+      "component": "U2",
+      "consumers": [
+        {
+          "net": "3V3",
+          "pin": "R3.2",
+          "pin_name": "2",
+          "ref": "R3"
+        },
+        {
+          "net": "3V3",
+          "pin": "R4.2",
+          "pin_name": "2",
+          "ref": "R4"
+        },
+        {
+          "net": "3V3",
+          "pin": "U1.1",
+          "pin_name": "VDD",
+          "ref": "U1"
+        },
+        {
+          "net": "3V3",
+          "pin": "U3.1",
+          "pin_name": "VDD",
+          "ref": "U3"
+        }
+      ],
+      "enable": {
+        "net": "~unnamed~p0_0",
+        "net_members": [
+          "U2.3"
+        ],
+        "pin": "U2.3",
+        "pin_name": "EN",
+        "voltage": null
+      },
+      "enable_pin_name": "EN",
+      "input": {
+        "net": "5V",
+        "net_members": [
+          "U1.5",
+          "U2.1"
+        ],
+        "pin": "U2.1",
+        "pin_name": "VIN",
+        "voltage": 5.0
+      },
+      "model": "LDO-33",
+      "output": {
+        "net": "3V3",
+        "net_members": [
+          "R3.2",
+          "R4.2",
+          "U1.1",
+          "U2.4",
+          "U3.1"
+        ],
+        "pin": "U2.4",
+        "pin_name": "VOUT",
+        "voltage": 3.3
+      }
+    }
+  },
+  "power_up_sequence": {
+    "available": true,
+    "card_id": "user-power-up",
+    "citation": {
+      "card_id": "user-power-up",
+      "doc": "board-user-manual",
+      "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+      "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+      "heading": "上电与操作顺序",
+      "kind": "manual",
+      "page": 1,
+      "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+      "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+      "quote_verified": true,
+      "section": "§2"
+    },
+    "steps": [
+      {
+        "citation": {
+          "card_id": "user-power-up",
+          "doc": "board-user-manual",
+          "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+          "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+          "heading": "上电与操作顺序",
+          "kind": "manual",
+          "page": 1,
+          "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+          "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+          "quote_verified": true,
+          "section": "§2"
+        },
+        "index": 1,
+        "text": "接入 5V 到 U2.VIN"
+      },
+      {
+        "citation": {
+          "card_id": "user-power-up",
+          "doc": "board-user-manual",
+          "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+          "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+          "heading": "上电与操作顺序",
+          "kind": "manual",
+          "page": 1,
+          "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+          "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+          "quote_verified": true,
+          "section": "§2"
+        },
+        "index": 2,
+        "text": "U2.EN 随 5V 拉高，U2.VOUT 建立 3V3"
+      },
+      {
+        "citation": {
+          "card_id": "user-power-up",
+          "doc": "board-user-manual",
+          "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+          "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+          "heading": "上电与操作顺序",
+          "kind": "manual",
+          "page": 1,
+          "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+          "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+          "quote_verified": true,
+          "section": "§2"
+        },
+        "index": 3,
+        "text": "3V3 为 U1、U3 与 I2C 上拉供电"
+      },
+      {
+        "citation": {
+          "card_id": "user-power-up",
+          "doc": "board-user-manual",
+          "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+          "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+          "heading": "上电与操作顺序",
+          "kind": "manual",
+          "page": 1,
+          "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+          "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+          "quote_verified": true,
+          "section": "§2"
+        },
+        "index": 4,
+        "text": "U1 退出复位并初始化 U3（I2C 地址 0x48）"
+      },
+      {
+        "citation": {
+          "card_id": "user-power-up",
+          "doc": "board-user-manual",
+          "doc_path": "fixtures/handbook_board/manuals/board_user_manual.md",
+          "doc_sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391",
+          "heading": "上电与操作顺序",
+          "kind": "manual",
+          "page": 1,
+          "quote": "Apply 5 V to VIN; EN follows 5 V and VOUT establishes 3V3; 3V3 powers the MCU, sensor and pull-ups; the MCU releases reset and initialises the sensor; pressing the key triggers a reading and the LED indicates status.",
+          "quote_sha256": "a3f3bfb4887934a1f939d43315dde0adf5de1952261f9ff26836c9f3259994bc",
+          "quote_verified": true,
+          "section": "§2"
+        },
+        "index": 5,
+        "text": "按下 SW1 拉低 KEY 触发采样，U1 驱动 LED1 指示状态"
+      }
+    ]
+  },
+  "project": "handbook_board_flawed",
+  "sources": {
+    "bom_sha256": "b118d09d8fc8702c03a00b8269f9961ad28721148b480c06bd5b171ed4a387d5",
+    "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+    "docs": [
+      {
+        "id": "board-user-manual",
+        "path": "fixtures/handbook_board/manuals/board_user_manual.md",
+        "sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391"
+      },
+      {
+        "id": "ldo-datasheet",
+        "path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5"
+      },
+      {
+        "id": "mcu-datasheet",
+        "path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be"
+      },
+      {
+        "id": "sensor-datasheet",
+        "path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+        "sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d"
+      }
+    ],
+    "netlist_file": "fixtures/netlists/handbook_board_flawed.json",
+    "netlist_sha256": "a2422938f031633093c554ce239ad992c35683c02f79ce26620bc42e548d11c3",
+    "project": "handbook_board_flawed"
+  },
+  "status": "FAIL",
+  "summary": {
+    "cards": 14,
+    "checks_total": 7,
+    "components": 8,
+    "discrepancy_count": 5,
+    "docs": 4,
+    "error": 0,
+    "fail": 5,
+    "inconclusive": 1,
+    "manual_gap_count": 1,
+    "nets": 11,
+    "pass": 1,
+    "pins": 27
+  },
+  "title": "温控节点板 · 用户/维修手册（注入 5 处缺陷）"
+}

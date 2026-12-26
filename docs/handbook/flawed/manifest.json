@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "code": "LDO_ENABLE_FLOATING",
+      "evidence_sha256": "4c8be31842118f2899a496ee6f918e1ae7e685891829ead6dd75f08296b4cb43",
+      "id": "ldo_enable",
+      "status": "FAIL"
+    },
+    {
+      "code": "LDO_OUTPUT_CAP_MISSING",
+      "evidence_sha256": "65b366fd873973957ee897e661b018d52f3afa1bebaedc828b12791e456e2f7a",
+      "id": "ldo_output_cap",
+      "status": "FAIL"
+    },
+    {
+      "code": "MCU_DECOUPLING_MISSING",
+      "evidence_sha256": "6503eefb23a2077e9b360132ccdfc0172e2336604af90a9370004d00ed0276c2",
+      "id": "mcu_decoupling",
+      "status": "FAIL"
+    },
+    {
+      "code": "I2C_PULLUP_MISSING",
+      "evidence_sha256": "a453ce9823c2808fb10264c82051b56638952f4f385fe979898b253b8b9b697d",
+      "id": "i2c_pullup",
+      "status": "FAIL"
+    },
+    {
+      "code": "MCU_IO_OVER_VOLTAGE",
+      "evidence_sha256": "75a40ce0495a15349e8e8cda834658d3681088bb18e7be921e043415af0aa7c3",
+      "id": "mcu_io_voltage",
+      "status": "FAIL"
+    },
+    {
+      "code": "SENSOR_VDD_OVER_VOLTAGE",
+      "evidence_sha256": "48800a44b3d7b390b19e89dd5c6b812bcfed88cd23344855d90a9910187608d9",
+      "id": "sensor_vdd_limit",
+      "status": "PASS"
+    },
+    {
+      "code": "MCU_RESET_FILTER_UNVERIFIED",
+      "evidence_sha256": "a574740d8e73d9093c71b1cf12f5b9ac4004533fc5442afab339385cbbdf4fc6",
+      "id": "mcu_reset_filter",
+      "status": "INCONCLUSIVE"
+    }
+  ],
+  "command": "agentlens handbook",
+  "evidence_hash": "ba08b3c3a4ecaf182eac479943f77388897d6a35b1f414a69c39f133ac5013d7",
+  "format": "agentlens-handbook-manifest-v1",
+  "outputs": {
+    "handbook.html": {
+      "bytes": 126539,
+      "sha256": "1ef95214c706cf4fdf38c108feffa3d714f412a2dfa0814c4f08f4b6da376703"
+    },
+    "handbook.json": {
+      "bytes": 89256,
+      "sha256": "dd8e036e0010bf7197b3e97c101f6f7b019077a6146679a8af90c42eb951f08e"
+    }
+  },
+  "project": "handbook_board_flawed",
+  "sources": {
+    "bom_sha256": "b118d09d8fc8702c03a00b8269f9961ad28721148b480c06bd5b171ed4a387d5",
+    "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+    "docs": [
+      {
+        "id": "board-user-manual",
+        "path": "fixtures/handbook_board/manuals/board_user_manual.md",
+        "sha256": "42d6226e55036d0bb3028a497e9d28fcc5e838f46fd919001b3913f03da42391"
+      },
+      {
+        "id": "ldo-datasheet",
+        "path": "fixtures/handbook_board/manuals/ldo_datasheet.md",
+        "sha256": "d9c09dea98123c3206fb8003527be1119e0d41cb0c169cc9903c3ca0bc4a8fe5"
+      },
+      {
+        "id": "mcu-datasheet",
+        "path": "fixtures/handbook_board/manuals/mcu_datasheet.md",
+        "sha256": "376687c383830fe58b5cc28e92b8dbc018fe15f5b913870a9e0545c2b6b4f7be"
+      },
+      {
+        "id": "sensor-datasheet",
+        "path": "fixtures/handbook_board/manuals/sensor_datasheet.md",
+        "sha256": "9d767094f223245bd292b2212d3874714f0b99ef6dbd25473966db96d837084d"
+      }
+    ],
+    "netlist_file": "fixtures/netlists/handbook_board_flawed.json",
+    "netlist_sha256": "a2422938f031633093c554ce239ad992c35683c02f79ce26620bc42e548d11c3",
+    "project": "handbook_board_flawed"
+  },
+  "status": "FAIL",
+  "summary": {
+    "cards": 14,
+    "checks_total": 7,
+    "components": 8,
+    "discrepancy_count": 5,
+    "docs": 4,
+    "error": 0,
+    "fail": 5,
+    "inconclusive": 1,
+    "manual_gap_count": 1,
+    "nets": 11,
+    "pass": 1,
+    "pins": 27
+  },
+  "title": "温控节点板 · 用户/维修手册（注入 5 处缺陷）"
+}

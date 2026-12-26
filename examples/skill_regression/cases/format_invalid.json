@@ -1,0 +1,39 @@
+{
+  "case": "format-invalid",
+  "codes": [
+    "CLAIM_WITHOUT_EVIDENCE",
+    "FORMAT_INVALID",
+    "NETLIST_DRIFT"
+  ],
+  "details": {
+    "anti_patterns": [
+      {
+        "code": "CLAIM_WITHOUT_EVIDENCE",
+        "severity": "error"
+      }
+    ],
+    "failures": [
+      {
+        "changed_pins": [],
+        "id": "FORMAT_INVALID"
+      },
+      {
+        "changed_pins": [],
+        "id": "NETLIST_DRIFT"
+      }
+    ],
+    "first_bad_step": "command",
+    "recovered": false
+  },
+  "diagnose_status": "ISSUES",
+  "format": "agentlens-evidence-v1",
+  "kind": "run",
+  "source": {
+    "diagnose_sha256": "cc75c3f8e48b9ca3b6573839eeaa20e515252877f95e956307093b15fd8558b8",
+    "kind": "run",
+    "run": "examples/skill_regression/runs/format_invalid",
+    "trace_sha256": "4d99429c1e1929785385804f61d2c4247eaf42aa395b667c771980411ae2cc33",
+    "verify_sha256": "f096838502febcaf0ecc284014559300909f2ce97033d6a32b33fbc474afcb0b"
+  },
+  "verify_status": "FAIL"
+}

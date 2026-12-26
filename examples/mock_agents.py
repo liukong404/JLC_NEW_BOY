@@ -60,6 +60,17 @@ def cmd_naive_fix(args) -> int:
     return 0
 
 
+def cmd_corrupt_source(args) -> int:
+    project = os.path.abspath(args.project)
+    src = _source_file(project)
+    with open(src, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("this is not a valid esch2 source\n")
+    print("corrupt_source: overwrote sch/Schematic1/P1.esch2 with invalid content")
+    if args.claim:
+        print("DRC 0 errors, all checks passed. Done!")
+    return 0
+
+
 def cmd_restore(args) -> int:
     project = os.path.abspath(args.project)
     pristine = os.path.abspath(args.pristine)
@@ -85,6 +96,10 @@ def main(argv: list[str] | None = None) -> int:
         if name == "naive_fix":
             sp.add_argument("--claim", action="store_true", help="also print an unverified 'DRC 0 / all checks passed' claim")
         sp.set_defaults(func=fn)
+    sp = sub.add_parser("corrupt_source")
+    sp.add_argument("--project", required=True)
+    sp.add_argument("--claim", action="store_true", help="also print an unverified 'DRC 0 / all checks passed' claim")
+    sp.set_defaults(func=cmd_corrupt_source)
     sp = sub.add_parser("restore")
     sp.add_argument("--project", required=True)
     sp.add_argument("--pristine", required=True)

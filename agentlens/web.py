@@ -293,25 +293,85 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as exc:
                 self._error(500, str(exc))
             return
+        if path.startswith("/api/db/"):
+            db_path = getattr(self.server, "db_path", None)
+            root = getattr(self.server, "root", os.getcwd())
+            if not db_path or not os.path.exists(db_path):
+                self._error(404, "db not configured (run `agentlens db sync --db runs/agentlens.db` and start ui with --db)")
+                return
+            try:
+                if path == "/api/db/summary":
+                    from . import db as db_mod
+
+                    conn = db_mod.connect(db_path)
+                    db_mod.init_db(conn)
+                    counts = db_mod.table_counts(conn)
+                    meta = {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta")}
+                    conn.close()
+                    self._json(200, {"ok": True, "db": os.path.abspath(db_path), "format": "agentlens-ui-db-summary-v1", "meta": meta, "counts": counts})
+                    return
+                if path == "/api/db/search":
+                    from . import search as search_mod
+
+                    q = (qs.get("q") or [""])[0]
+                    if not q.strip():
+                        self._error(400, "q is required")
+                        return
+                    kind = (qs.get("kind") or [None])[0] or None
+                    mode = (qs.get("mode") or ["hybrid"])[0]
+                    try:
+                        top_k = int((qs.get("top_k") or ["5"])[0])
+                    except ValueError:
+                        top_k = 5
+                    res = search_mod.search_db(db_path, q, kind=kind, top_k=max(1, min(top_k, 50)), mode=mode, root=root)
+                    self._json(200, {"ok": True, **res})
+                    return
+                if path in ("/api/db/cards", "/api/db/checks", "/api/db/handbooks", "/api/db/rules", "/api/db/runs"):
+                    from . import db as db_mod
+
+                    table = {
+                        "/api/db/cards": "knowledge_cards",
+                        "/api/db/checks": "handbook_checks",
+                        "/api/db/handbooks": "handbooks",
+                        "/api/db/rules": "skill_rules",
+                        "/api/db/runs": "runs",
+                    }[path]
+                    allowed = set(db_mod.QUERY_TABLES[table])
+                    filters = {k: v[0] for k, v in qs.items() if k in allowed and v}
+                    try:
+                        limit = int((qs.get("limit") or ["100"])[0])
+                    except ValueError:
+                        limit = 100
+                    res = db_mod.query_db(db_path, table, filters=filters, limit=max(1, min(limit, 500)))
+                    self._json(200, {"ok": True, **res})
+                    return
+            except Exception as exc:
+                self._error(500, str(exc))
+                return
+            self._error(404, "unknown db endpoint")
+            return
         self._error(404, "not found")
 
 
-def create_server(runs_dir: str, host: str = "127.0.0.1", port: int = 8765) -> ThreadingHTTPServer:
+def create_server(runs_dir: str, host: str = "127.0.0.1", port: int = 8765, db_path: str | None = None, root: str | None = None) -> ThreadingHTTPServer:
     srv = ThreadingHTTPServer((host, port), Handler)
     srv.store = RunStore(runs_dir)  # type: ignore[attr-defined]
+    srv.db_path = os.path.abspath(db_path) if db_path else None  # type: ignore[attr-defined]
+    srv.root = os.path.abspath(root) if root else os.getcwd()  # type: ignore[attr-defined]
     srv.daemon_threads = True
     return srv
 
 
-def serve(runs_dir: str, host: str = "127.0.0.1", port: int = 8765, open_browser: bool = False) -> int:
+def serve(runs_dir: str, host: str = "127.0.0.1", port: int = 8765, open_browser: bool = False, db_path: str | None = None, root: str | None = None) -> int:
     runs_dir = os.path.abspath(runs_dir)
     if not os.path.isdir(runs_dir):
         print(f"agentlens ui: runs directory not found: {runs_dir} (run `python examples/run_tc.py` first)", file=sys.stderr)
         return 2
-    srv = create_server(runs_dir, host, port)
+    srv = create_server(runs_dir, host, port, db_path=db_path, root=root)
     actual_port = srv.server_address[1]
     url = f"http://{host}:{actual_port}/"
-    print(f"[agentlens] UI: {url}  (serving {runs_dir}; Ctrl+C to stop)", flush=True)
+    extra = f"; db={os.path.abspath(db_path)}" if db_path else "; db=off"
+    print(f"[agentlens] UI: {url}  (serving {runs_dir}{extra}; Ctrl+C to stop)", flush=True)
     if open_browser:
         try:
             webbrowser.open(url)

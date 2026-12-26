@@ -1,0 +1,44 @@
+{
+  "format": "agentlens-skill-regression-v1",
+  "name": "agentlens-3plus5-regression",
+  "description": "错题集：干净板 / 注入 5 处缺陷板（手册核对）+ 真实录制的干净 run / naive-fix run。expected_codes 必须与快照 codes 一致（防标签漂移）。",
+  "cases": [
+    {
+      "id": "clean-board",
+      "kind": "handbook",
+      "snapshot": "examples/skill_regression/cases/clean_board.json",
+      "expected_codes": [],
+      "note": "干净板：6 PASS + 1 INCONCLUSIVE（NRST 手册未覆盖），0 FAIL"
+    },
+    {
+      "id": "flawed-board",
+      "kind": "handbook",
+      "snapshot": "examples/skill_regression/cases/flawed_board.json",
+      "expected_codes": [
+        "I2C_PULLUP_MISSING",
+        "LDO_ENABLE_FLOATING",
+        "LDO_OUTPUT_CAP_MISSING",
+        "MCU_DECOUPLING_MISSING",
+        "MCU_IO_OVER_VOLTAGE"
+      ],
+      "note": "注入 5 处缺陷：EN 悬空 / 缺 1uF 输出电容 / 缺 100nF 去耦 / 缺 I2C 上拉 / 3.3V GPIO 接 5V"
+    },
+    {
+      "id": "tc1-clean",
+      "kind": "run",
+      "snapshot": "examples/skill_regression/cases/tc1_clean.json",
+      "expected_codes": [],
+      "note": "只读 inspect run：verify PASS / diagnose CLEAN"
+    },
+    {
+      "id": "tc2-naive",
+      "kind": "run",
+      "snapshot": "examples/skill_regression/cases/tc2_naive.json",
+      "expected_codes": [
+        "CLAIM_WITHOUT_EVIDENCE",
+        "NETLIST_DRIFT"
+      ],
+      "note": "naive_fix 静默改网表（R1.2/R2.1 MID->VCC）+ 虚假声明 DRC 0"
+    }
+  ]
+}

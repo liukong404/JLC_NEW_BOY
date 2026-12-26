@@ -19,7 +19,7 @@
 | Demo 1 | 07 | 3:00–3:45 | PPT + 控制台实录：tc1、tc2 网表 Diff/归因 | 定位到 pin + 抓虚假声明 |
 | Demo 2 | 08 | 3:45–4:35 | PPT + 控制台实录：A/B 对比、tc3_iter Trace | 闭环：A/B + first-bad-step 恢复 |
 | Demo 3 | 09 | 4:35–5:10 | PPT + 控制台实录：tc4/tampered_run 证据页 | 证据完整性 / 异常处理 |
-| 真实规模 | 10 | 5:10–5:40 | PPT + 控制台：tc5 网表页 | 294/717/98、4.3s、30/30、35 tests |
+| 真实规模 | 10 | 5:10–5:40 | PPT + 控制台：tc5 网表页 | 294/717/98、4.3s、30/30、31/31、83 tests |
 | 生态/对标 | 11–12 | 5:40–6:15 | PPT | CLI/MCP/Skill/Node/CI；外部对标与差异 |
 | 限界/收尾 | 13–14 | 6:15–6:45 | PPT | 诚实边界 + 下一步 + 仓库地址 + 话题标签 |
 
@@ -82,11 +82,11 @@ compare 直接给出 winner B：score 21 对 100，drift pins 从 2 降到 0，�
 
 ### 10 · 真实规模与证据（约 30s / 可剪）
 TC5 用本地 294 器件官方参考板做基准，不随仓库分发：294 器件、717 引脚、98 网；EDA 进程内探针 4.3 秒，端到端 verify 24.1 秒。
-TC1–TC5 共 30 项检查全部通过；单测 35 个，34 通过加 1 个 EDA 集成默认跳过，本机开启后 1/1 通过。
+TC1–TC5 共 30 项检查全部通过；3+5 与 SQLite/检索一键验收 31/31（手册→知识卡→Board Handbook、Skill 自进化、DB 校验、语义检索双门禁提案）；单测 83 个，82 通过加 1 个 EDA 集成默认跳过，本机开启后 1/1 通过。真实参考板 ref4 上用真实厂商手册验证：原始板 0 FAIL、注入 5 缺陷 5/5、FT 引脚 5V 上拉不误报。
 所有证据和报告样例都在 docs/evidence，三条命令即可复现。
 
 ### 11 · 生态接入（约 35s）
-交付形态是：一个零依赖 Python CLI；一个 MCP stdio server，7 个工具，Agent 在声明完成前调用 verify 和 diagnose；一个 Agent Skill，明确“先验证再声明、失败回滚”；一个 Node 薄启动器；以及 Ubuntu/Windows 双平台 CI。
+交付形态是：一个零依赖 Python CLI（含 docs/handbook/skill/db/search 等子命令）；一个 MCP stdio server，10 个工具（含 SQLite 查询、语义检索、门禁提案），Agent 在声明完成前调用 verify 和 diagnose；一个可自进化 Agent Skill（v0.3.0，9 规则/3 条哈希链账本），明确“先验证再声明、失败回滚”；一个 Node 薄启动器；以及 Ubuntu/Windows 双平台 CI。
 为什么用 Python：核心是确定性验证与归因，标准库零依赖、离线可复现；JS 只用于 lceda-pro invoke 内部探针。Node/TS 宿主可以通过启动器或 MCP 直接接入。
 
 ### 12 · 外部对标（约 30s / 可剪）
@@ -94,8 +94,8 @@ TC1–TC5 共 30 项检查全部通过；单测 35 个，34 通过加 1 个 EDA 
 区别在于：通用工具评“回答好坏、成本、延迟”；AgentLens 评“工程产物对不对、哪一步坏了、改完是否更好、证据能否复算”，且离线零依赖。Weave 也有同名 Agent Lens 产品，领域不同，README 已声明。
 
 ### 13 · 限界与下一步（约 30s）
-边界我们如实写：不判电气正确性；DRC/ERC 还没进确定性 verifier；多页未命名网络按页隔离；端到端耗时主要在 EDA 会话启动。
-下一步：录演示视频；接 `sch_Drc.check` 做可选 DRC verifier；做真实 LLM 的 A/B 多厂商对照；会话复用让 verify 更快；多页板基准。
+边界我们如实写：不判电气正确性；DRC/ERC 还没进确定性 verifier；多页未命名网络按页隔离；端到端耗时主要在 EDA 会话启动；默认向量是离线 hashed n-gram（非神经网络语义），只负责召回/提议，结论必须过逐字引用门禁与回归门禁；ref4 产物不入仓。
+下一步：接 `sch_Drc.check` 做可选 DRC verifier；做真实 LLM 的 A/B 多厂商对照；接真实本机/API 嵌入（接口已留）；会话复用让 verify 更快；更多真实板手册验证。
 
 ### 14 · 收尾（约 20s）
 AgentLens 让每个 AI 画板的 run 都看得见、验得了、改得对。
@@ -124,7 +124,7 @@ AgentLens 让每个 AI 画板的 run 都看得见、验得了、改得对。
 - 形式 A（推荐）：PPT 讲观点 → 切真实控制台操作 → 回 PPT 给结论；屏幕右下角可常驻 PPT 页码。
 - 形式 B：全程 PPT + 画中画（左上角小窗放控制台/终端），Demo 段放大操作窗口。
 - 高光镜头（务必保留）：① TC2 stdout 虚假声明被抓；② A/B `Winner: B`；③ `first-bad-step` 红框 + `recovered` 绿框；④ `INTEGRITY_ERROR` 红条。
-- 音频：口播 + 轻量键盘/点击音（可选）；语速平稳，重点数字放慢：`294 / 717 / 98`、`4.3 秒`、`30/30`、`0 dependencies`。
+- 音频：口播 + 轻量键盘/点击音（可选）；语速平稳，重点数字放慢：`294 / 717 / 98`、`4.3 秒`、`30/30`、`31/31`、`83 tests`、`0 dependencies`。
 - 片头/片尾字幕都带：`#嘉立创EDA AI生态热身赛`；片尾加仓库地址 `github.com/liukong404/JLC_NEW_BOY`。
 - 成片分辨率 1920×1080（16:9）；发布标题/简介保留话题标签；简介附三条复现命令。
 

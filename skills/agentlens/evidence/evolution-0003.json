@@ -1,0 +1,155 @@
+{
+  "adopted_rules": [],
+  "artifacts": {},
+  "candidates": [
+    {
+      "already_covered": true,
+      "citation_gate": null,
+      "code": "CLAIM_WITHOUT_EVIDENCE",
+      "rejection": null,
+      "rule": null,
+      "source_card": null
+    },
+    {
+      "already_covered": false,
+      "citation_gate": {
+        "ok": false,
+        "reason": "NO_CITATION: 手册知识卡与 SKILL.md 既有条款都未覆盖 FORMAT_INVALID，拒绝编造规则"
+      },
+      "code": "FORMAT_INVALID",
+      "rejection": "NO_CITATION: 手册知识卡与 SKILL.md 既有条款都未覆盖 FORMAT_INVALID，拒绝编造规则",
+      "rule": null,
+      "source_card": null
+    },
+    {
+      "already_covered": true,
+      "citation_gate": null,
+      "code": "NETLIST_DRIFT",
+      "rejection": null,
+      "rule": null,
+      "source_card": null
+    }
+  ],
+  "decision": "REJECT",
+  "format": "agentlens-evolution-evidence-v1",
+  "from_version": "0.3.0",
+  "gates": {
+    "citation_gate": {
+      "admitted": 0,
+      "ok": false,
+      "rejected": 1
+    },
+    "regression_gate": {
+      "improved": false,
+      "no_regression": true,
+      "ok": true,
+      "regressions": []
+    },
+    "target_gate": {
+      "ok": false,
+      "target_covered": [
+        "CLAIM_WITHOUT_EVIDENCE",
+        "NETLIST_DRIFT"
+      ],
+      "target_uncovered": [
+        "FORMAT_INVALID"
+      ]
+    }
+  },
+  "reason": "NO_LEGAL_CANDIDATE: 没有通过引用门禁的候选规则（不编造）",
+  "regression": {
+    "after": {
+      "all_ok": false,
+      "cases": 2,
+      "cases_ok": 1,
+      "coverage": 0.6667,
+      "covered_total": 2,
+      "expected_total": 3,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "before": {
+      "all_ok": false,
+      "cases": 2,
+      "cases_ok": 1,
+      "coverage": 0.6667,
+      "covered_total": 2,
+      "expected_total": 3,
+      "false_positive_cases": [],
+      "false_positives": 0
+    },
+    "cases": [
+      {
+        "after_covered": [],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [],
+        "after_uncovered": [],
+        "before_covered": [],
+        "before_false_positives": [],
+        "before_uncovered": [],
+        "expected_codes": [],
+        "id": "tc1-clean",
+        "lost_coverage": [],
+        "new_false_positives": []
+      },
+      {
+        "after_covered": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "after_false_positive_codes": [],
+        "after_fired_rules": [
+          {
+            "code": "CLAIM_WITHOUT_EVIDENCE",
+            "rule": "R-CLAIM-EVIDENCE"
+          },
+          {
+            "code": "NETLIST_DRIFT",
+            "rule": "R-NETLIST-DRIFT"
+          }
+        ],
+        "after_uncovered": [
+          "FORMAT_INVALID"
+        ],
+        "before_covered": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "NETLIST_DRIFT"
+        ],
+        "before_false_positives": [],
+        "before_uncovered": [
+          "FORMAT_INVALID"
+        ],
+        "expected_codes": [
+          "CLAIM_WITHOUT_EVIDENCE",
+          "FORMAT_INVALID",
+          "NETLIST_DRIFT"
+        ],
+        "id": "format-invalid",
+        "lost_coverage": [],
+        "new_false_positives": []
+      }
+    ],
+    "improved": false,
+    "no_regression": true,
+    "regressions": []
+  },
+  "rejected": [
+    {
+      "code": "FORMAT_INVALID",
+      "reason": "NO_CITATION: 手册知识卡与 SKILL.md 既有条款都未覆盖 FORMAT_INVALID，拒绝编造规则"
+    }
+  ],
+  "seq": 3,
+  "skill": "agentlens",
+  "target": {
+    "case": "format-invalid",
+    "codes": [
+      "CLAIM_WITHOUT_EVIDENCE",
+      "FORMAT_INVALID",
+      "NETLIST_DRIFT"
+    ],
+    "evidence_sha256": "43aaf181f85029cd0c6e3fb69d5e44e8c7a79405e906ea3ce383ba6ee520621f",
+    "snapshot": "examples/skill_regression/cases/format_invalid.json"
+  },
+  "to_version": "0.3.0"
+}

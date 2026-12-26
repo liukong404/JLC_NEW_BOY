@@ -1,0 +1,44 @@
+{
+  "case": "clean-board",
+  "codes": [],
+  "details": {
+    "failed_checks": [],
+    "inconclusive_checks": [
+      {
+        "code": "MCU_RESET_FILTER_UNVERIFIED",
+        "id": "mcu_reset_filter"
+      }
+    ],
+    "summary": {
+      "cards": 14,
+      "checks_total": 7,
+      "components": 12,
+      "discrepancy_count": 0,
+      "docs": 4,
+      "error": 0,
+      "fail": 0,
+      "inconclusive": 1,
+      "manual_gap_count": 1,
+      "nets": 10,
+      "pass": 6,
+      "pins": 35
+    }
+  },
+  "diagnose_status": null,
+  "format": "agentlens-evidence-v1",
+  "handbook_status": "PASS",
+  "inconclusive_codes": [
+    "MCU_RESET_FILTER_UNVERIFIED"
+  ],
+  "kind": "handbook",
+  "source": {
+    "cards_sha256": "63c5cf9ced34639ea0078e6148e224727e4caef79c6074487756a69f00d8b048",
+    "evidence_hash": "f5e5b076e646ae14cc6a80998de86e66e3ff30b71c81d7e5ff4f906ef715a013",
+    "handbook": "docs/handbook/clean/handbook.json",
+    "handbook_sha256": "8878e25efd8574e6cbff75a46b9e5651ecf6e5e05e3f131851eb5c895aaf29db",
+    "kind": "handbook",
+    "manifest_sha256": "61bd65fe00d81d0db8eaac056829ee7dbb5bb6104df7dfa11d0200dfae5a5dd0",
+    "netlist_sha256": "be88034ec5b244bfc2db994cfa65f69a1f788414e56939d17d3519d6bb8d7396"
+  },
+  "verify_status": "PASS"
+}

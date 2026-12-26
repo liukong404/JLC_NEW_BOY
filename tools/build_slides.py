@@ -466,7 +466,7 @@ footer(s)
 s = new_slide(
     "真实规模与实测（约 35 秒）。TC5 用本地 294 器件官方参考板做基准，不随仓库分发。"
     "结果：294 器件、717 引脚、98 网，其中 24 个未连接脚；EDA 进程内探针 4.3 秒，满足我们 ≤15 秒的目标；端到端 verify 24.1 秒，主要耗在 headless 会话启动和 format validate。"
-    "全部 TC1–TC5 共 30 项检查通过；单测 35 个，34 通过 + 1 个 EDA 集成默认跳过，本机开启后 1/1 通过。"
+    "全部 TC1–TC5 共 30 项检查通过；3+5 与 SQLite/检索一键验收 31/31；单测 83 个，82 通过 + 1 个 EDA 集成默认跳过，本机开启后 1/1 通过。"
     "所有证据和报告样例都在 docs/evidence，可用一条命令复现。"
 )
 header(s, "09 · 实测", "真实规模与证据：30/30 检查通过，294 器件 717 引脚 98 网")
@@ -476,7 +476,7 @@ big = [
     ("98", "网络", "74 命名 + 24 unnamed"),
     ("4.3s", "EDA 探针", "目标 ≤15s（端到端 24.1s）"),
     ("30/30", "TC 检查", "TC1–TC5 全通过"),
-    ("35", "单元测试", "34 OK + 1 EDA skip（本机 1/1 OK）"),
+    ("83", "单元测试", "82 OK + 1 EDA skip（本机 1/1 OK）"),
 ]
 for i, (num, lbl, sub) in enumerate(big):
     x = 0.6 + (i % 3) * 4.1
@@ -496,14 +496,14 @@ footer(s)
 
 # ---------------------------------------------------------------- 11 ecosystem
 s = new_slide(
-    "生态与工程（约 35 秒）。交付形态：一个零依赖 Python CLI，十个子命令；一个 MCP stdio server，暴露 7 个工具给任意 Agent 宿主，Agent 在声明完成前应调用 verify/diagnose；"
+    "生态与工程（约 35 秒）。交付形态：一个零依赖 Python CLI，含 verify/diagnose/compare/docs/handbook/skill/db/search 等子命令；一个 MCP stdio server，暴露 10 个工具给任意 Agent 宿主，Agent 在声明完成前应调用 verify/diagnose；"
     "一个 Agent Skill 明确告诉 Agent 先验证再声明、失败回滚；一个 Node 薄启动器让 Node/TS 项目也能用同一条命令；GitHub Actions 在 Ubuntu/Windows × Python 3.10/3.12 跑单测。"
     "为什么用 Python：核心是确定性验证与归因，标准库零依赖、离线可复现；JS 只用于 lceda-pro invoke 内部探针。Node 宿主可通过启动器或 MCP 直接调用。"
 )
 header(s, "10 · 生态", "CLI · MCP · Agent Skill · Node 薄启动器 · CI：任意 Agent 都能接入")
 quads = [
-    ("CLI（10 个子命令）", ["doctor · snapshot · verify", "record · run（多步 harness）", "diagnose · compare · drift", "report · ui（本地控制台）· mcp"], ACCENT),
-    ("MCP stdio server", ["7 个工具：doctor / snapshot / verify", "diagnose / compare / report / drift", "JSON-RPC 2.0，Windows 强制 UTF-8", "Agent 声明完成前先调 verify + diagnose"], CYAN),
+    ("CLI（零依赖多子命令）", ["doctor · snapshot · verify · record/run", "diagnose · compare · drift · report · ui/mcp", "docs compile · handbook · skill evolve/verify", "db sync/query/verify/search · search propose"], ACCENT),
+    ("MCP stdio server", ["10 个工具：doctor/snapshot/verify 等", "db_query / search / propose_rule", "JSON-RPC 2.0，Windows 强制 UTF-8", "Agent 声明完成前先调 verify + diagnose"], CYAN),
     ("Agent Skill", ["skills/agentlens/SKILL.md", "“先验证再声明”，禁止无证据 DRC 0", "字段含义 + 退出码 0/1/2", "失败回滚 → 重验 → 再声明"], GREEN),
     ("Node 启动器 + CI", ["bin/agentlens.js + package.json", "node bin/agentlens.js --version", "GitHub Actions：Ubuntu/Windows × Py3.10/3.12", "EDA 测试默认 skip；本机 AGENTLENS_EDA_TESTS=1"], AMBER),
 ]
@@ -555,13 +555,13 @@ footer(s)
 s = new_slide(
     "限界与下一步（约 30 秒）。已完成：M1 收尾 + M2/M3 闭环、自建 fixture、TC1–TC5 实测、前端控制台、MCP、Skill、Node 启动器、CI。"
     "边界：不判电气正确性；DRC/ERC 还没进确定性 verifier（claim 核对会指出缺证据）；多页未命名网络按页隔离；EDA 会话启动占端到端耗时；上游旧板默认 lenient。"
-    "下一步：录演示视频；接 sch_Drc.check 做可选 DRC verifier；做真实 LLM 的 A/B 多厂商对照；会话复用/更快 verify；多页板基准。"
+    "下一步：接 sch_Drc.check 做可选 DRC verifier；做真实 LLM 的 A/B 多厂商对照；会话复用/更快 verify；多页板基准。"
 )
 header(s, "12 · 限界与下一步", "已完成 M1–M3 + 前端 + 生态接入；诚实标注边界与下一步")
 cols = [
-    ("已完成", GREEN, ["M1 收尾 + M2/M3 闭环（record/run/verify/diagnose/compare/drift/report）", "自建 fixture 严格通过 format validate（2 器件/4 引脚/3 网）", "TC1–TC5 实测 30/30；单测 35（34+1 skip，EDA 1/1）", "本地控制台前端（6 视图 + 自动刷新 + 证据校验）", "MCP 7 工具 · Skill · Node 启动器 · CI · 证据归档"]),
-    ("边界与已知问题", AMBER, ["不生成板、不编排模型、不判电气正确性", "DRC/ERC 尚未纳入确定性 verifier（声明核对会指出无证据）", "多页原理图：未命名网络按页隔离；跨页同名按名合并", "端到端耗时主要来自 EDA 异步加载与 headless 会话启动", "上游旧板严格 format 失败 → 默认 lenient；自建 fixture 严格"]),
-    ("下一步", CYAN, ["录制 4–6 分钟演示视频（docs/DEMO_SCRIPT.md 已备脚本）", "可选 DRC verifier：eda.sch_Drc.check(true,false,true) + 违规证据", "真实 LLM 对照 run：多模型/多 Skill 做 A/B（需 API key）", "会话复用 / 更快 verify；多页板基准", "最终提交：README / 验收表 / 视频链接 / 复现检查"]),
+    ("已完成", GREEN, ["M1–M3 闭环 + 3+5：手动卡片 Board Handbook（ref4 真实板 0 FAIL/注入 5 缺陷 5/5）", "自进化 Skill v0.3.0（9 规则/3 ledger；引用+回归门禁，9/9 逐字节复现）", "TC1–TC5 30/30；3+5+DB/检索验收 31/31；单测 83（82+1 skip）", "SQLite 索引层 + FTS5/确定性向量检索（召回须过引用+回归门禁）", "本地控制台 + MCP 10 工具 + Node 启动器 + CI + 证据归档"]),
+    ("边界与已知问题", AMBER, ["不生成板、不编排模型、不判电气正确性；核对只做能引用手册条款的少量判定", "默认向量是离线 hashed n-gram（非神经网络语义）；可换真实嵌入模型", "DRC/ERC 尚未纳入确定性 verifier（声明核对会指出无证据）", "多页原理图：未命名网络按页隔离；上游旧板严格 format 失败 → 默认 lenient", "ref4 参考板/产物不入仓；统计不外推为通用 DRC/安规检出率"]),
+    ("下一步", CYAN, ["可选 DRC verifier；真实 LLM 对照 run / 失败样例检索", "真实本机嵌入或 API 嵌入（接口已留）· sqlite-vec 可选", "会话复用 / 更快 verify；多页板基准", "最终提交：README / 验收表 / 视频链接 / 复现检查", "更多真实板手册接地与缺陷注入变体"]),
 ]
 for i, (t, col, items) in enumerate(cols):
     x = 0.6 + i * 4.1
@@ -591,9 +591,10 @@ textbox(s, 0.8, 1.35, 9.0, 0.5, [("AgentLens", {"size": 30, "bold": True, "color
 textbox(s, 0.8, 2.0, 10.6, 1.5, [("让每个 AI 画板 run", {"size": 40, "bold": True, "color": TEXT})])
 textbox(s, 0.8, 2.95, 10.8, 1.0, [("都看得见 · 验得了 · 改得对", {"size": 40, "bold": True, "color": CYAN})])
 textbox(s, 0.8, 4.2, 10.5, 0.6, [("观察 → 验证 → 归因 → 迭代：给强模型补齐验证、过程可信与迭代闭环", {"size": 16, "color": MUTED})])
-pill(s, 0.8, 5.05, 2.2, 0.46, "30/30 checks", GREEN, 12)
-pill(s, 3.12, 5.05, 1.75, 0.46, "35 tests", CYAN, 12)
-pill(s, 4.99, 5.05, 2.05, 0.46, "0 dependencies", ACCENT, 12)
+pill(s, 0.8, 5.05, 1.95, 0.46, "30/30 TC", GREEN, 12)
+pill(s, 2.85, 5.05, 1.95, 0.46, "31/31 3+5/DB", GREEN, 12)
+pill(s, 4.9, 5.05, 1.5, 0.46, "83 tests", CYAN, 12)
+pill(s, 6.5, 5.05, 2.05, 0.46, "0 dependencies", ACCENT, 12)
 textbox(s, 0.8, 5.85, 10.6, 0.35, [("github.com/liukong404/JLC_NEW_BOY", {"size": 14, "bold": True, "color": TEXT, "mono": True})])
 textbox(s, 0.8, 6.3, 10.6, 0.35, [("python examples\\run_tc.py --with-ref4   ·   python -m agentlens ui --runs runs", {"size": 11.5, "color": CYAN, "mono": True})])
 pill(s, 0.8, 6.75, 3.35, 0.4, "#嘉立创EDA AI生态热身赛", ACCENT, 11)

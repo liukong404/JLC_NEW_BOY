@@ -5,7 +5,7 @@ import json
 import os
 import sys
 
-from . import __version__, compare, diagnose, lceda, mcp, netlist, report, runner, trace, verify, web
+from . import __version__, compare, db as db_mod, diagnose, docs as docs_mod, evolve, handbook, lceda, mcp, netlist, report, runner, search as search_mod, trace, verify, web
 
 
 def _print_json(obj) -> None:
@@ -320,7 +320,356 @@ def _cmd_mcp(args) -> int:
 
 def _cmd_serve(args) -> int:
     try:
-        return web.serve(args.runs, host=args.host, port=args.port, open_browser=args.open)
+        db_path = args.db
+        if db_path is None:
+            cand = os.path.join(os.path.abspath(args.runs), "agentlens.db")
+            db_path = cand if os.path.exists(cand) else None
+        return web.serve(args.runs, host=args.host, port=args.port, open_browser=args.open, db_path=db_path)
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _write_json(path: str, obj) -> None:
+    out = os.path.abspath(path)
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(obj, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
+
+
+def _cmd_docs_compile(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        rep = docs_mod.compile_manuals(args.manuals, root=root)
+        if args.out:
+            _write_json(args.out, rep)
+        if args.json:
+            _print_json(rep)
+        else:
+            s = rep["stats"]
+            print(f"docs compile: {rep['status']}  docs={s['docs']} cards={s['cards']} quotes_verified={s['quotes_verified']}/{s['quotes_total']}")
+            for d in rep["docs"]:
+                print(f"  - {d['id']} [{d['type']}] {d['component']} {d['model'] or ''} cards={len(d['cards'])} sha256={d['sha256'][:16]}…")
+            for err in rep.get("errors") or []:
+                print(f"  ! {err}")
+            if args.out:
+                print(f"cards -> {os.path.abspath(args.out)}")
+        return 0 if rep["status"] == "PASS" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_handbook(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        project = os.path.abspath(args.project) if args.project else None
+        if args.netlist:
+            nl = handbook.load_netlist(args.netlist)
+            netlist_file = os.path.relpath(os.path.abspath(args.netlist), root).replace(os.sep, "/")
+        else:
+            if not project:
+                raise ValueError("provide --netlist FILE or --project DIR (live EDA probe)")
+            cli = lceda.find_cli(args.cli)
+            probe = lceda.extract_netlist_probe(cli, project)
+            nl = netlist.canonicalize(probe, project=os.path.basename(project))
+            netlist_file = "live-probe"
+        if not project:
+            raise ValueError("--project DIR is required (BOM/component values are parsed from .esch2)")
+        bom = handbook.bom_from_project(project)
+        if args.manuals:
+            cards_doc = docs_mod.compile_manuals(args.manuals, root=root)
+            if cards_doc["status"] != "PASS":
+                raise ValueError("manuals compile failed: " + "; ".join((cards_doc.get("errors") or [])[:3]))
+        elif args.cards:
+            cards_doc = docs_mod.load_cards(args.cards)
+        else:
+            raise ValueError("provide --manuals DIR or --cards FILE")
+        project_name = os.path.basename(project.rstrip("\\/")) or "board"
+        hb = handbook.build_handbook(
+            nl, cards_doc, bom, project_name, title=args.title,
+            sources_extra={"project": project_name, "netlist_file": netlist_file},
+        )
+        manifest = handbook.write_handbook(hb, args.out, command="agentlens handbook")
+        if args.json:
+            _print_json(
+                {
+                    "format": hb["format"],
+                    "status": hb["status"],
+                    "summary": hb["summary"],
+                    "evidence_hash": hb["evidence_hash"],
+                    "out": os.path.abspath(args.out),
+                    "html": os.path.join(os.path.abspath(args.out), "handbook.html"),
+                    "manifest": manifest,
+                }
+            )
+        else:
+            s = hb["summary"]
+            print(f"handbook: {hb['status']}  {project_name}  checks={s['checks_total']} PASS={s['pass']} FAIL={s['fail']} INCONCLUSIVE={s['inconclusive']}")
+            print(f"  evidence_hash={hb['evidence_hash']}")
+            for c in hb["discrepancies"]:
+                print(f"  x [{c['code']}] {c['message']}")
+            for c in hb["checks"]:
+                if c["status"] == "INCONCLUSIVE":
+                    print(f"  ? [{c['code']}] {c['message']}")
+            out = os.path.abspath(args.out)
+            print(f"  json -> {os.path.join(out, 'handbook.json')}")
+            print(f"  html -> {os.path.join(out, 'handbook.html')}")
+            print(f"  manifest -> {os.path.join(out, 'manifest.json')}")
+        if hb["status"] == "PASS":
+            return 0
+        return 2 if hb["status"] == "ERROR" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_handbook_verify(args) -> int:
+    try:
+        res = handbook.verify_handbook_dir(args.dir)
+        if args.json:
+            _print_json(res)
+        else:
+            print(f"handbook verify: {res['status']}  checks={len(res.get('checked') or [])}")
+            for issue in res.get("issues") or []:
+                print(f"  ! {issue}")
+        return 0 if res["status"] == "PASS" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_skill_eval(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        rules_doc = evolve.load_skill(args.skill)
+        cases = evolve.load_regression(args.regression, root=root)
+        res = evolve.evaluate_cases(rules_doc, cases)
+        out = {"format": "agentlens-skill-eval-v1", "skill": rules_doc.get("skill"), "version": rules_doc.get("version"), **res}
+        if args.json:
+            _print_json(out)
+        else:
+            m = res["metrics"]
+            print(
+                f"skill eval: {rules_doc.get('skill')} v{rules_doc.get('version')}  coverage={m['covered_total']}/{m['expected_total']} "
+                f"false_positives={m['false_positives']} cases_ok={m['cases_ok']}/{m['cases']}"
+            )
+            for c in res["cases"]:
+                if not c["ok"]:
+                    print(f"  - {c['id']}: uncovered={c['uncovered']} false_positives={c['false_positive_codes']}")
+        return 0 if res["metrics"]["all_ok"] else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_skill_evolve(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        rep = evolve.evolve(
+            args.skill,
+            args.target_snapshot,
+            args.regression,
+            cards_path=args.cards,
+            apply=args.apply,
+            root=root,
+        )
+        if args.json:
+            _print_json(rep)
+        else:
+            b, a = rep["regression"]["before"], rep["regression"]["after"]
+            print(f"skill evolve: {rep['decision']}  {rep['from_version']} -> {rep['to_version']}  target={rep['target']['case']}")
+            if rep.get("reason"):
+                print(f"  reason: {rep['reason']}")
+            for cand in rep["candidates"]:
+                if cand.get("rule"):
+                    verb = "ADOPT candidate" if rep["decision"] == "ADOPT" else "proposed candidate (not adopted)"
+                    print(f"  + {verb} {cand['rule']['id']} <- {cand['code']}  (citation gate: {cand['citation_gate']['reason']})")
+                elif cand.get("rejection"):
+                    print(f"  - REJECT candidate {cand['code']}: {cand['rejection']}")
+            print(
+                f"  regression: coverage {b['covered_total']}/{b['expected_total']} -> {a['covered_total']}/{a['expected_total']}  "
+                f"false positives {b['false_positives']} -> {a['false_positives']}  no_regression={rep['gates']['regression_gate']['no_regression']}"
+            )
+            if rep.get("applied"):
+                print(f"  evidence -> {rep.get('evidence')}  ledger seq={rep.get('ledger_entry', {}).get('seq')}")
+        return 0 if rep["decision"] == "ADOPT" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_skill_verify(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        res = evolve.verify_skill(args.skill, root=root)
+        if args.json:
+            _print_json(res)
+        else:
+            print(f"skill verify: {res['status']}  skill={res.get('skill')} v{res.get('version')} rules={res.get('rules')} ledger_entries={res.get('ledger_entries')}")
+            for issue in res.get("issues") or []:
+                print(f"  ! {issue}")
+        return 0 if res["status"] == "PASS" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_skill_snapshot(args) -> int:
+    try:
+        root = os.path.abspath(args.root or os.getcwd())
+        if args.run:
+            snap = evolve.snapshot_from_run(args.run, args.case, root=root)
+        elif args.handbook:
+            snap = evolve.snapshot_from_handbook(args.handbook, args.case, root=root)
+        else:
+            raise ValueError("provide --run DIR or --handbook DIR")
+        out = evolve.write_snapshot(snap, args.out)
+        if args.json:
+            _print_json({"out": out, "case": snap["case"], "codes": snap["codes"], "snapshot": snap})
+        else:
+            print(f"skill snapshot: {snap['case']}  codes={snap['codes']}  -> {out}")
+        return 0
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _parse_filters(items: list[str] | None) -> dict:
+    out: dict = {}
+    for item in items or []:
+        if "=" not in item:
+            raise ValueError(f"--where expects COL=VALUE, got: {item}")
+        k, v = item.split("=", 1)
+        out[k.strip()] = v
+    return out
+
+
+def _cmd_db_sync(args) -> int:
+    try:
+        rep = db_mod.sync_db(
+            args.db,
+            runs=args.runs,
+            handbooks=args.handbooks,
+            cards=args.cards,
+            skills=args.skills,
+            root=os.path.abspath(args.root or os.getcwd()),
+            embedder=args.embedder,
+        )
+        if args.json:
+            _print_json(rep)
+        else:
+            t = rep.get("tables") or {}
+            print(
+                f"db sync: {rep['db']}  cards={len(rep['cards'])} handbooks={len(rep['handbooks'])} "
+                f"skills={len(rep['skills'])} runs={len(rep['runs'])}"
+            )
+            s = rep.get("search") or {}
+            if s:
+                print(f"  search: docs={s['docs']} by_kind={s['by_kind']} embeddings={s['embeddings']} model={s.get('embed_model')}")
+            print("  tables: " + " ".join(f"{k}={v}" for k, v in sorted(t.items())))
+        return 0
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_db_query(args) -> int:
+    try:
+        rep = db_mod.query_db(args.db, args.table, filters=_parse_filters(args.where), limit=args.limit, offset=args.offset)
+        if args.json:
+            _print_json(rep)
+        else:
+            print(f"db query: {rep['table']} rows={rep['count']}")
+            for row in rep["rows"]:
+                line = json.dumps(row, ensure_ascii=False, sort_keys=True)
+                print("  " + (line[:260] + "…" if len(line) > 260 else line))
+        return 0
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_db_verify(args) -> int:
+    try:
+        res = db_mod.verify_db(args.db, root=os.path.abspath(args.root or os.getcwd()))
+        if args.json:
+            _print_json(res)
+        else:
+            print(f"db verify: {res['status']}  checked={len(res.get('checked') or [])} issues={len(res.get('issues') or [])}")
+            for issue in res.get("issues") or []:
+                print(f"  ! {issue}")
+        return 0 if res["status"] == "PASS" else 1
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_db_stats(args) -> int:
+    try:
+        conn = db_mod.connect(args.db)
+        db_mod.init_db(conn)
+        counts = db_mod.table_counts(conn)
+        meta = {r["key"]: r["value"] for r in conn.execute("SELECT key, value FROM meta")}
+        conn.close()
+        out = {"format": "agentlens-db-stats-v1", "db": os.path.abspath(args.db), "meta": meta, "counts": counts}
+        if args.json:
+            _print_json(out)
+        else:
+            print(f"db stats: {out['db']}  format={meta.get('format')} schema={meta.get('schema_version')} embedder={meta.get('embedder')}")
+            for k, v in sorted(counts.items()):
+                print(f"  {k}: {v}")
+        return 0
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_search_query(args) -> int:
+    try:
+        res = search_mod.search_db(
+            args.db, args.q, kind=args.kind, top_k=args.top_k, mode=args.mode,
+            root=os.path.abspath(args.root or os.getcwd()),
+        )
+        if args.json:
+            _print_json(res)
+        else:
+            b = res["backend"]
+            print(f"search: {res['count']} hits  mode={b['mode']} lexical={b['lexical']} vector={b['vector']} model={b.get('embed_model')}")
+            for i, h in enumerate(res["hits"], 1):
+                cg = h.get("citation_gate") or {}
+                gate = "n/a" if cg.get("ok") is None else ("ok" if cg.get("ok") else f"FAIL({cg.get('reason')})")
+                loc = ""
+                if h.get("doc_path"):
+                    loc = f" {h.get('doc_path')}:p.{h.get('page')} {h.get('section') or ''}"
+                print(f"  {i}. [{h['kind']}] {h['title']}  score={h['score']} lex={h['lexical_rank']} vec={h['vector_score']} cite={gate}{loc}")
+                if h.get("quote"):
+                    print(f"       > {str(h['quote']).replace(chr(10), ' ')[:140]}")
+        return 0
+    except Exception as exc:
+        _print_json({"ok": False, "error": str(exc)})
+        return 2
+
+
+def _cmd_search_propose(args) -> int:
+    try:
+        res = search_mod.propose(
+            args.db, args.code, query=args.q, cards_path=args.cards, skill_dir=args.skill,
+            regression_manifest=args.regression, root=os.path.abspath(args.root or os.getcwd()), top_k=args.top_k,
+        )
+        if args.json:
+            _print_json(res)
+        else:
+            print(f"search propose: {res['verdict']}  code={res['code']} query={res['query']}")
+            for p in res["proposals"]:
+                r = p["recall"]
+                cg = p["citation_gate"]
+                rg = p["regression_gate"]
+                print(
+                    f"  - recall [{r['id']}] {r['title']} score={r['score']} -> rule {p['rule']['id']}  "
+                    f"citation={cg['ok']} ({cg['reason']})  regression={rg.get('ok')} ({rg.get('reason')})  verdict={p['verdict']}"
+                )
+        return 0 if res["verdict"] == "ADOPT_CANDIDATE" else 1
     except Exception as exc:
         _print_json({"ok": False, "error": str(exc)})
         return 2
@@ -428,7 +777,135 @@ def build_parser() -> argparse.ArgumentParser:
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8765)
     sv.add_argument("--open", action="store_true", help="open the dashboard in the default browser")
+    sv.add_argument("--db", default=None, help="optional SQLite DB path (default: runs/agentlens.db if present) for /api/db/* endpoints")
     sv.set_defaults(func=_cmd_serve)
+
+    dc = sub.add_parser("docs", help="doc compiler: structured manual summaries -> citable knowledge cards")
+    dsub = dc.add_subparsers(dest="docs_cmd")
+    dcc = dsub.add_parser("compile", help="compile manuals/*.md into knowledge cards (verbatim quote verification)")
+    dcc.add_argument("--manuals", required=True)
+    dcc.add_argument("--root", default=None)
+    dcc.add_argument("--out", default=None)
+    dcc.add_argument("--json", action="store_true")
+    dcc.set_defaults(func=_cmd_docs_compile)
+
+    hb = sub.add_parser("handbook", help="manual-grounded Board Handbook (JSON + offline interactive HTML + manifest)")
+    hb.add_argument("--project", default=None, help="project dir (BOM/values parsed from .esch2; live netlist probe when --netlist omitted)")
+    hb.add_argument("--netlist", default=None, help="saved canonical netlist.json (offline; skips EDA probe)")
+    hb.add_argument("--manuals", default=None, help="manuals dir (compiled on the fly)")
+    hb.add_argument("--cards", default=None, help="precompiled cards.json")
+    hb.add_argument("--out", required=True, help="output directory (handbook.json / handbook.html / manifest.json)")
+    hb.add_argument("--title", default=None)
+    hb.add_argument("--cli", default=None)
+    hb.add_argument("--root", default=None)
+    hb.add_argument("--json", action="store_true")
+    hb.set_defaults(func=_cmd_handbook)
+
+    hbv = sub.add_parser("handbook-verify", help="verify handbook artifacts against manifest + per-check evidence hashes")
+    hbv.add_argument("--dir", required=True)
+    hbv.add_argument("--json", action="store_true")
+    hbv.set_defaults(func=_cmd_handbook_verify)
+
+    sk = sub.add_parser("skill", help="skill self-evolution: eval / evolve / verify / snapshot")
+    ssub = sk.add_subparsers(dest="skill_cmd")
+    ske = ssub.add_parser("eval", help="evaluate a skill's rules against the regression set")
+    ske.add_argument("--skill", required=True)
+    ske.add_argument("--regression", required=True)
+    ske.add_argument("--root", default=None)
+    ske.add_argument("--json", action="store_true")
+    ske.set_defaults(func=_cmd_skill_eval)
+
+    skv = ssub.add_parser("evolve", help="propose rules from failure evidence, gate with citation + regression, record ledger")
+    skv.add_argument("--skill", required=True)
+    skv.add_argument("--target-snapshot", required=True, help="evidence snapshot JSON of the failing case")
+    skv.add_argument("--regression", required=True, help="regression manifest JSON")
+    skv.add_argument("--cards", default=None, help="compiled knowledge cards JSON (manual grounding)")
+    skv.add_argument("--root", default=None)
+    skv.add_argument("--apply", action="store_true", help="write rules/SKILL.md/CHANGELOG/evidence/ledger")
+    skv.add_argument("--json", action="store_true")
+    skv.set_defaults(func=_cmd_skill_evolve)
+
+    skf = ssub.add_parser("verify", help="verify skill ledger hash chain, artifacts and rule citations")
+    skf.add_argument("--skill", required=True)
+    skf.add_argument("--root", default=None)
+    skf.add_argument("--json", action="store_true")
+    skf.set_defaults(func=_cmd_skill_verify)
+
+    sks = ssub.add_parser("snapshot", help="turn a recorded run or handbook output into an evidence snapshot")
+    sks.add_argument("--run", default=None)
+    sks.add_argument("--handbook", default=None)
+    sks.add_argument("--case", required=True)
+    sks.add_argument("--out", required=True)
+    sks.add_argument("--root", default=None)
+    sks.add_argument("--json", action="store_true")
+    sks.set_defaults(func=_cmd_skill_snapshot)
+
+    dbb = sub.add_parser("db", help="SQLite index/query layer (stdlib sqlite3): sync / query / verify / stats / search")
+    dbsub = dbb.add_subparsers(dest="db_cmd")
+    dbs = dbsub.add_parser("sync", help="rebuild the SQLite index from runs/handbooks/cards/skills (files remain source of truth)")
+    dbs.add_argument("--db", default="runs/agentlens.db")
+    dbs.add_argument("--runs", action="append", default=None, help="runs dir (recursively finds trace.jsonl dirs); repeatable")
+    dbs.add_argument("--handbooks", action="append", default=None, help="handbook dir or parent dir; repeatable")
+    dbs.add_argument("--cards", action="append", default=None, help="cards.json file or dir containing it; repeatable")
+    dbs.add_argument("--skills", action="append", default=None, help="skill dir (rules.json) or parent; repeatable")
+    dbs.add_argument("--root", default=None)
+    dbs.add_argument("--embedder", default="hashed", choices=["hashed", "none"], help="hashed = deterministic offline n-gram vectors + FTS5; none = FTS5 only")
+    dbs.add_argument("--json", action="store_true")
+    dbs.set_defaults(func=_cmd_db_sync)
+
+    dbq = dbsub.add_parser("query", help="query a table (whitelisted tables/columns)")
+    dbq.add_argument("--db", required=True)
+    dbq.add_argument("--table", required=True)
+    dbq.add_argument("--where", action="append", default=None, help="COL=VALUE filter; repeatable")
+    dbq.add_argument("--limit", type=int, default=50)
+    dbq.add_argument("--offset", type=int, default=0)
+    dbq.add_argument("--json", action="store_true")
+    dbq.set_defaults(func=_cmd_db_query)
+
+    dbv = dbsub.add_parser("verify", help="verify artifacts sha256, card quote hashes, check evidence hashes, skill ledger chain, FTS/embedding sync")
+    dbv.add_argument("--db", required=True)
+    dbv.add_argument("--root", default=None)
+    dbv.add_argument("--json", action="store_true")
+    dbv.set_defaults(func=_cmd_db_verify)
+
+    dbst = dbsub.add_parser("stats", help="show schema/meta and table row counts")
+    dbst.add_argument("--db", default="runs/agentlens.db")
+    dbst.add_argument("--json", action="store_true")
+    dbst.set_defaults(func=_cmd_db_stats)
+
+    dbse = dbsub.add_parser("search", help="semantic/lexical search over cards, handbook checks, rules, failures (citations re-verified)")
+    dbse.add_argument("--db", default="runs/agentlens.db")
+    dbse.add_argument("--q", required=True)
+    dbse.add_argument("--kind", default=None, help="card|handbook_check|skill_rule|run|failure|anti_pattern")
+    dbse.add_argument("--mode", default="hybrid", choices=["hybrid", "fts", "vector"])
+    dbse.add_argument("--top-k", type=int, default=5)
+    dbse.add_argument("--root", default=None)
+    dbse.add_argument("--json", action="store_true")
+    dbse.set_defaults(func=_cmd_search_query)
+
+    se = sub.add_parser("search", help="semantic retrieval over the SQLite index: query / propose (gated rule proposals)")
+    sesub = se.add_subparsers(dest="search_cmd")
+    seq = sesub.add_parser("query", help="hybrid FTS5 + deterministic vector search; every manual hit re-verified by the citation gate")
+    seq.add_argument("--db", default="runs/agentlens.db")
+    seq.add_argument("--q", required=True)
+    seq.add_argument("--kind", default=None)
+    seq.add_argument("--mode", default="hybrid", choices=["hybrid", "fts", "vector"])
+    seq.add_argument("--top-k", type=int, default=5)
+    seq.add_argument("--root", default=None)
+    seq.add_argument("--json", action="store_true")
+    seq.set_defaults(func=_cmd_search_query)
+
+    sep = sesub.add_parser("propose", help="recall cards for a failure code and gate the candidate rule (citation + regression)")
+    sep.add_argument("--db", default="runs/agentlens.db")
+    sep.add_argument("--code", required=True)
+    sep.add_argument("--q", default=None, help="semantic recall query (default: humanized code)")
+    sep.add_argument("--cards", default=None, help="cards.json for building the candidate rule")
+    sep.add_argument("--skill", default=None, help="skill dir for the regression gate")
+    sep.add_argument("--regression", default=None, help="regression manifest for the regression gate")
+    sep.add_argument("--top-k", type=int, default=3)
+    sep.add_argument("--root", default=None)
+    sep.add_argument("--json", action="store_true")
+    sep.set_defaults(func=_cmd_search_propose)
 
     return p
 

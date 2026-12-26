@@ -1,0 +1,21 @@
+{
+  "case": "tc1-clean",
+  "codes": [],
+  "details": {
+    "anti_patterns": [],
+    "failures": [],
+    "first_bad_step": null,
+    "recovered": false
+  },
+  "diagnose_status": "CLEAN",
+  "format": "agentlens-evidence-v1",
+  "kind": "run",
+  "source": {
+    "diagnose_sha256": "98e4f37fa4db04cd41d15cbc9cb5d92bcd67ae86fd9bebcf45c57a99b1e53a30",
+    "kind": "run",
+    "run": "examples/skill_regression/runs/tc1_clean",
+    "trace_sha256": "eb56a523d9062a72cd32094c757148a47f0033a2f3ea44a3baae56ee2a63f11a",
+    "verify_sha256": "e52b1b52647de98c376375bba7ebc7c43da6bced17af4edb4fd7715b102fad8c"
+  },
+  "verify_status": "PASS"
+}

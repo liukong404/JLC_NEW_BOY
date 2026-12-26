@@ -82,6 +82,54 @@ TOOLS = [
             "required": ["netlists"],
         },
     },
+    {
+        "name": "agentlens_db_query",
+        "description": "Query the AgentLens SQLite index (stdlib sqlite3; files remain the evidence source). Tables: runs, run_steps, verifies, failures, anti_patterns, artifacts, handbooks, handbook_checks, knowledge_cards, skill_rules, skill_ledger, documents, search_docs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "db": {"type": "string", "description": "SQLite DB path (default: runs/agentlens.db)"},
+                "table": {"type": "string"},
+                "filters": {"type": "object", "description": "Column equality filters (whitelisted columns)"},
+                "limit": {"type": "integer", "default": 50},
+            },
+            "required": ["table"],
+        },
+    },
+    {
+        "name": "agentlens_search",
+        "description": "Semantic retrieval over cards/handbook checks/skill rules/failures: FTS5 trigram + deterministic hashed n-gram vectors (hybrid). Manual hits return doc/page/section/quote + hashes and are re-verified by the verbatim citation gate.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "db": {"type": "string", "description": "SQLite DB path (default: runs/agentlens.db)"},
+                "kind": {"type": "string", "enum": ["card", "handbook_check", "skill_rule", "run", "failure", "anti_pattern"]},
+                "top_k": {"type": "integer", "default": 5},
+                "mode": {"type": "string", "enum": ["hybrid", "fts", "vector"], "default": "hybrid"},
+                "root": {"type": "string", "description": "Project root for citation re-verification (default: cwd)"},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "agentlens_propose_rule",
+        "description": "Recall candidate manual cards for a failure code and gate the proposed rule: verbatim citation gate + regression gate (fail-closed). Recall only proposes; adoption still goes through `skill evolve`.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "code": {"type": "string"},
+                "query": {"type": "string"},
+                "db": {"type": "string"},
+                "cards": {"type": "string"},
+                "skill": {"type": "string"},
+                "regression": {"type": "string"},
+                "root": {"type": "string"},
+                "top_k": {"type": "integer", "default": 3},
+            },
+            "required": ["code"],
+        },
+    },
 ]
 
 
@@ -161,6 +209,34 @@ def call_tool(name: str, args: dict, cli: str | None = None) -> dict:
 
         d = netlist_mod.drift(_load_netlists(paths))
         return {"drift": d, "exit_code": 0 if d["unstable_count"] == 0 else 1}
+    if name in ("agentlens_db_query", "agentlens_search", "agentlens_propose_rule"):
+        from . import db as db_mod, search as search_mod
+
+        db_path = args.get("db") or os.environ.get("AGENTLENS_DB") or os.path.join(os.getcwd(), "runs", "agentlens.db")
+        if not os.path.exists(db_path):
+            raise ToolError(f"db not found: {db_path} (run `agentlens db sync --db {db_path}` first)")
+        root = args.get("root") or os.getcwd()
+        if name == "agentlens_db_query":
+            table = args.get("table")
+            if not table:
+                raise ToolError("table is required")
+            filters = args.get("filters") if isinstance(args.get("filters"), dict) else {}
+            return db_mod.query_db(db_path, table, filters=filters, limit=int(args.get("limit") or 50))
+        if name == "agentlens_search":
+            q = args.get("query")
+            if not q:
+                raise ToolError("query is required")
+            return search_mod.search_db(
+                db_path, q, kind=args.get("kind"), top_k=int(args.get("top_k") or 5),
+                mode=args.get("mode") or "hybrid", root=root,
+            )
+        code = args.get("code")
+        if not code:
+            raise ToolError("code is required")
+        return search_mod.propose(
+            db_path, code, query=args.get("query"), cards_path=args.get("cards"), skill_dir=args.get("skill"),
+            regression_manifest=args.get("regression"), root=root, top_k=int(args.get("top_k") or 3),
+        )
     raise ToolError(f"unknown tool: {name}")
 
 
